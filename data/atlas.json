@@ -1,0 +1,205 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [10.4787, 59.9547] },
+      "properties": {
+        "id": "birth-lommedalen",
+        "type": "birth",
+        "name": "Lommedalen skisenter",
+        "address": "Slalåmveien 40, 1350 Lommedalen",
+        "period_label": "",
+        "description": "Fødested. Oppvekst i Lommedalen med tilhørighet i Lommedalens IL alpinklubb.",
+        "tags": ["fødested", "lommedalen", "bærum", "alpint", "lommedalens-il"],
+        "urls": [],
+        "needs_review": false
+      }
+    },
+
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [10.489, 59.906] },
+      "properties": {
+        "id": "res-gjettum",
+        "type": "residence",
+        "name": "Gjettum, Bærum",
+        "address": "Gjettum, 1346 Bærum",
+        "period_label": "2022–",
+        "description": "Nåværende bosted.",
+        "current": true,
+        "tags": ["bosted", "bærum", "gjettum"],
+        "urls": [],
+        "needs_review": false
+      }
+    },
+
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [10.491, 59.908] },
+      "properties": {
+        "id": "edu-donski",
+        "type": "education",
+        "name": "Dønski videregående skole",
+        "address": "Rudsveien 73, 1346 Gjettum",
+        "period_label": "2008–2012",
+        "degree": "Videregående (+ påbyggsår)",
+        "field": "Studiespesialisering",
+        "description": "Studiespesialisering parallelt med aktiv satsing i Dønski alpinklubb. Inkluderer ett ekstra påbyggsår.",
+        "tags": ["vgs", "alpint", "studiespesialisering", "bærum", "dønski"],
+        "urls": ["https://www.donski.vgs.no"],
+        "needs_review": false
+      }
+    },
+
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-111.842, 40.766] },
+      "properties": {
+        "id": "edu-utah",
+        "type": "education",
+        "name": "Universitetet i Utah",
+        "address": "201 Presidents Cir, Salt Lake City, UT 84112, USA",
+        "period_label": "2014–2018",
+        "degree": "Bachelor of Science, Civil and Environmental Engineering",
+        "field": "Structures emphasis",
+        "description": "Ingeniørutdanning med vekt på konstruksjon og strukturer. Konkurrerte på Utah Ski Team (NCAA Division I / RMISA) i alpine grener frem til og med 2017. 2015 All-American honors, giant slalom, NCAA Championships (6. plass). National Collegiate All-Academic Ski Team.",
+        "tags": ["bachelor", "konstruksjon", "strukturer", "ncaa", "alpint", "rmisa", "utah", "usa", "all-american"],
+        "urls": [
+          "https://www.utah.edu",
+          "https://utahutes.com/sports/alpine-skiing"
+        ],
+        "needs_review": false
+      }
+    },
+
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [10.4060, 63.4155] },
+      "properties": {
+        "id": "edu-ntnu",
+        "type": "education",
+        "name": "NTNU Gløshaugen",
+        "address": "Høgskoleringen 1, 7491 Trondheim",
+        "period_label": "2019–2021",
+        "degree": "Sivilingeniør, Master i Teknologi",
+        "field": "Konstruksjon, geoteknikk",
+        "description": "Toårig sivilingeniørutdanning med spesialisering i geoteknikk innenfor konstruksjonsfaget.",
+        "tags": ["master", "sivilingeniør", "geoteknikk", "konstruksjon", "ntnu", "trondheim"],
+        "urls": ["https://www.ntnu.no/studier/mtbygg"],
+        "needs_review": false
+      }
+    },
+
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [10.715, 59.952] },
+      "properties": {
+        "id": "work-rikshospitalet",
+        "type": "work",
+        "name": "Rikshospitalet (Oslo universitetssykehus)",
+        "address": "Sognsvannsveien 20, 0372 Oslo",
+        "period_label": "2010–2011",
+        "title": "Gartnervikar",
+        "employment_type": "deltid",
+        "description": "Deltidsarbeid som gartnervikar ved Rikshospitalet i 2010 og 2011.",
+        "tags": ["gartneri", "deltid", "oslo", "rikshospitalet"],
+        "urls": ["https://www.oslo-universitetssykehus.no"],
+        "needs_review": false
+      }
+    },
+
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [-111.8394, 40.7678] },
+      "properties": {
+        "id": "work-utah-ski",
+        "type": "work",
+        "name": "Utah Ski Team — Spence Eccles Ski Team Building",
+        "address": "112 S Wasatch Dr, Salt Lake City, UT 84112, USA",
+        "period_label": "2017–2018",
+        "title": "Assistenttrener, Utah Ski Team",
+        "employment_type": "deltid",
+        "description": "Assistenttrener for Utah Ski Team (NCAA Division I / RMISA alpine) i siste studieår ved Universitetet i Utah.",
+        "tags": ["coaching", "alpint", "ncaa", "rmisa", "utah", "usa", "assistenttrener"],
+        "urls": ["https://utahutes.com/sports/alpine-skiing"],
+        "needs_review": false
+      }
+    },
+
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [10.4872, 59.9061] },
+      "properties": {
+        "id": "work-arnesen",
+        "type": "work",
+        "name": "Arnesen Frøhaug Betongentreprenør AS",
+        "address": "Løxaveien 11, 1351 Rud",
+        "period_label": "2017–2019",
+        "title": "Betongarbeider",
+        "employment_type": "Sommerjobb 2017; fast ansatt 2018–2019",
+        "description": "Betongarbeider med spesialisering innen forskaling, armering og støp. Sommerjobb 2017, deretter fast ansatt fra 2018. Hadde ansvar for to lærlinger.",
+        "tags": ["betong", "entreprise", "byggearbeid", "forskaling", "armering", "bærum"],
+        "urls": ["https://www.arnesenfrohaug.no"],
+        "needs_review": false
+      }
+    },
+
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [10.6996, 59.9541] },
+      "properties": {
+        "id": "work-heming",
+        "type": "work",
+        "name": "Heming alpin",
+        "address": "Gulleråsveien 5, 0779 Oslo",
+        "period_label": "2020–2021",
+        "title": "Alpintrener U14",
+        "employment_type": "deltid",
+        "description": "Alpintrener for juniorgruppe U14 i Heming alpin.",
+        "tags": ["alpint", "coaching", "barneidrett", "u14", "oslo", "heming"],
+        "urls": ["https://www.heming.no"],
+        "needs_review": false
+      }
+    },
+
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [10.7969, 59.9270] },
+      "properties": {
+        "id": "work-cowi",
+        "type": "work",
+        "name": "COWI",
+        "address": "Karvesvingen 2, Oslo",
+        "period_label": "2021–2023",
+        "title": "Geotekniker",
+        "employment_type": "fast",
+        "description": "Geoteknisk rådgivning og prosjektering.",
+        "tags": ["geoteknikk", "rådgivende ingeniør", "oslo", "cowi"],
+        "urls": ["https://www.cowi.com/no"],
+        "needs_review": false
+      }
+    },
+
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [10.6803, 59.9231] },
+      "properties": {
+        "id": "work-multiconsult",
+        "type": "work",
+        "name": "Multiconsult Norge AS",
+        "address": "Nedre Skøyenvei 2, Oslo",
+        "period_label": "2020, 2023–",
+        "title": "Geotekniker",
+        "employment_type": "fast",
+        "current": true,
+        "description": "Sommerjobb i faggruppe geoteknikk samferdsel 2020. Fast ansatt fra 2023 i faggruppe geoteknikk industri og energi. Nåværende arbeidsgiver.",
+        "tags": ["geoteknikk", "industri", "energi", "samferdsel", "oslo", "multiconsult"],
+        "urls": ["https://www.multiconsult.no"],
+        "needs_review": false
+      }
+    }
+
+  ]
+}

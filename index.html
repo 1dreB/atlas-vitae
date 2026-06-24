@@ -8,12 +8,9 @@
   <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #1a1a2e; }
+    body { font-family: 'Helvetica Neue', Arial, sans-serif; }
 
-    #map {
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-    }
+    #map { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
 
     #sidebar {
       position: absolute;
@@ -25,84 +22,63 @@
       box-shadow: 0 4px 20px rgba(0,0,0,0.2);
       z-index: 1;
     }
-
-    #sidebar h1 {
-      font-size: 1.05em;
-      font-weight: 700;
-      color: #1a1a2e;
-      letter-spacing: 0.01em;
-    }
-
+    #sidebar h1 { font-size: 1.05em; font-weight: 700; color: #1a1a2e; }
     #sidebar .subtitle {
-      font-size: 0.72em;
-      color: #999;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-top: 2px;
-      margin-bottom: 18px;
+      font-size: 0.72em; color: #999;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      margin-top: 2px; margin-bottom: 18px;
     }
-
-    .legend-divider {
-      border: none;
-      border-top: 1px solid #eee;
-      margin: 12px 0;
-    }
-
     .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 6px;
-      cursor: pointer;
-      font-size: 0.85em;
-      color: #333;
-      padding: 5px 6px;
-      border-radius: 5px;
-      transition: background 0.12s;
-      user-select: none;
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 6px; cursor: pointer;
+      font-size: 0.85em; color: #333;
+      padding: 5px 6px; border-radius: 5px;
+      transition: background 0.12s; user-select: none;
     }
-
     .legend-item:hover { background: #f4f4f4; }
-
     .legend-item.inactive { opacity: 0.3; }
-
     .legend-icon { width: 22px; height: 22px; flex-shrink: 0; }
 
+    #error-msg {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      background: #fff3cd; border: 1px solid #ffc107;
+      border-radius: 8px; padding: 20px 24px;
+      font-size: 0.9em; color: #664d03;
+      text-align: center; z-index: 10;
+      display: none;
+    }
+    #error-msg code { background: #eee; padding: 2px 6px; border-radius: 3px; }
+
     .maplibregl-popup-content {
-      border-radius: 8px;
-      padding: 13px 16px;
+      border-radius: 8px; padding: 13px 16px;
       font-family: 'Helvetica Neue', Arial, sans-serif;
-      min-width: 170px;
-      max-width: 240px;
+      min-width: 170px; max-width: 260px;
       box-shadow: 0 3px 14px rgba(0,0,0,0.18);
     }
-
-    .popup-type {
-      font-size: 0.68em;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #999;
-      margin-bottom: 4px;
+    .popup-type { font-size: 0.68em; text-transform: uppercase; letter-spacing: 0.1em; color: #999; margin-bottom: 4px; }
+    .popup-name { font-size: 0.98em; font-weight: 700; color: #1a1a2e; margin-bottom: 3px; }
+    .popup-period { font-size: 0.78em; color: #666; margin-bottom: 4px; }
+    .popup-meta { font-size: 0.78em; color: #555; margin-bottom: 3px; }
+    .popup-desc { font-size: 0.8em; color: #444; line-height: 1.45; margin-top: 4px; }
+    .popup-review {
+      font-size: 0.7em; color: #c07000;
+      background: #fffbe6; border: 1px solid #f0c040;
+      border-radius: 3px; padding: 2px 6px; margin-top: 6px;
+      display: inline-block;
     }
-
-    .popup-name {
-      font-size: 0.98em;
-      font-weight: 700;
-      color: #1a1a2e;
-      margin-bottom: 3px;
+    .popup-atlas-link {
+      display: block; margin-bottom: 8px;
+      font-size: 0.72em; color: #4f86c6;
+      text-decoration: none; letter-spacing: 0.03em;
     }
-
-    .popup-period {
-      font-size: 0.78em;
-      color: #666;
-      margin-bottom: 6px;
+    .popup-atlas-link:hover { text-decoration: underline; }
+    .popup-urls { margin-top: 8px; }
+    .popup-urls a {
+      display: inline-block; margin-right: 6px;
+      font-size: 0.72em; color: #4f86c6; text-decoration: none;
     }
-
-    .popup-desc {
-      font-size: 0.8em;
-      color: #444;
-      line-height: 1.45;
-    }
+    .popup-urls a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -112,21 +88,42 @@
     <p class="subtitle">Atlas Vitae</p>
     <div id="legend"></div>
   </div>
+  <div id="error-msg">
+    <strong>Kan ikke laste data lokalt.</strong><br>
+    Kjør en lokal server:<br>
+    <code>python3 -m http.server 8000</code><br>
+    og åpne <code>localhost:8000</code>
+  </div>
 
   <script>
+  const ATLAS_URL = 'https://1dreb.github.io/atlas-vitae/';
+
   // ── Layer config ──────────────────────────────────────────────────────────
   const LAYERS = {
+    birth:     { fill: '#f5a623', stroke: '#8b5800', label: 'Fødested' },
     residence: { fill: '#e07b39', stroke: '#7a3510', label: 'Bosted' },
     education: { fill: '#4f86c6', stroke: '#1e4080', label: 'Utdanning' },
     work:      { fill: '#3a9068', stroke: '#1a4830', label: 'Arbeid' },
     ski:       { fill: '#c0392b', stroke: '#6b1010', label: 'Skikarriere' },
   };
 
-  // ── Icon path functions (SVG 20×20 viewBox) ───────────────────────────────
+  const TYPE_LABELS = {
+    birth:     'Fødested',
+    residence: 'Bosted',
+    education: 'Utdanning',
+    work:      'Arbeid',
+    ski:       'Skikarriere',
+  };
+
+  // ── Icon paths (SVG 20×20 viewBox) ────────────────────────────────────────
   const ICONS = {
+    birth: (f, s) =>
+      `<polygon points="10,1 12.4,7.2 19,7.2 13.7,11.2 15.8,17.5 10,13.6 4.2,17.5 6.3,11.2 1,7.2 7.6,7.2" fill="${f}" stroke="${s}" stroke-width="1.1"/>`,
+
     residence: (f, s) =>
       `<polygon points="10,1.5 18,8.5 18,18.5 2,18.5 2,8.5" fill="${f}" stroke="${s}" stroke-width="1.2"/>` +
-      `<line x1="2" y1="8.5" x2="18" y2="8.5" stroke="${s}" stroke-width="1"/>`,
+      `<line x1="2" y1="8.5" x2="18" y2="8.5" stroke="${s}" stroke-width="1"/>` +
+      `<rect x="7.5" y="12" width="5" height="6.5" fill="${s}" opacity="0.35"/>`,
 
     education: (f, s) =>
       `<path d="M10,4 L10,16" stroke="${s}" stroke-width="1.2"/>` +
@@ -140,7 +137,7 @@
       `<rect x="5.5" y="12" width="3" height="3" fill="${s}"/>` +
       `<rect x="11.5" y="12" width="3" height="3" fill="${s}"/>`,
 
-    // Mountain peak — distinct from everymap's result-based ski icons
+    // Mountain peak — different from everymap result icons
     ski: (f, s) =>
       `<polygon points="10,2 19,18 1,18" fill="${f}" stroke="${s}" stroke-width="1.2"/>` +
       `<polyline points="4,18 8,11 11,14 14,9 17,18" fill="none" stroke="${s}" stroke-width="0.9" opacity="0.7"/>`,
@@ -159,66 +156,6 @@
     });
   }
 
-  // ── Life data ─────────────────────────────────────────────────────────────
-  // Edit this section to populate your map.
-  // coordinates: [longitude, latitude]
-  const ATLAS_DATA = {
-    type: 'FeatureCollection',
-    features: [
-
-      // ── BOSTED ──────────────────────────────────────────────────────────
-      {
-        type: 'Feature',
-        geometry: { type: 'Point', coordinates: [10.75, 59.91] },
-        properties: {
-          type: 'residence',
-          name: 'Oslo',
-          period: '2010–',
-          description: 'Nåværende bosted.',
-          current: true,
-        }
-      },
-
-      // ── UTDANNING ────────────────────────────────────────────────────────
-      {
-        type: 'Feature',
-        geometry: { type: 'Point', coordinates: [10.72, 59.94] },
-        properties: {
-          type: 'education',
-          name: '[Fyll inn: Skole / Universitet]',
-          period: '[YYYY–YYYY]',
-          description: '[Grad og studieretning]',
-        }
-      },
-
-      // ── ARBEID ───────────────────────────────────────────────────────────
-      {
-        type: 'Feature',
-        geometry: { type: 'Point', coordinates: [10.77, 59.90] },
-        properties: {
-          type: 'work',
-          name: '[Fyll inn: Arbeidsgiver]',
-          period: '[YYYY–]',
-          description: '[Tittel / Rolle]',
-          current: true,
-        }
-      },
-
-      // ── SKIKARRIERE ──────────────────────────────────────────────────────
-      {
-        type: 'Feature',
-        geometry: { type: 'Point', coordinates: [8.3, 61.2] },
-        properties: {
-          type: 'ski',
-          name: '[Fyll inn: Rennsted]',
-          period: '[YYYY]',
-          description: '[Renn / Klasse / Plassering]',
-        }
-      },
-
-    ]
-  };
-
   // ── Map ───────────────────────────────────────────────────────────────────
   const map = new maplibregl.Map({
     container: 'map',
@@ -226,64 +163,99 @@
     center: [14, 62],
     zoom: 4,
   });
-
   map.addControl(new maplibregl.NavigationControl(), 'top-right');
 
-  map.on('load', async () => {
-    // Load icons
-    await Promise.all(
-      Object.entries(ICONS).map(([type, fn]) => {
-        const { fill, stroke } = LAYERS[type];
-        return loadIcon(map, `icon-${type}`, makeSvg(fn, fill, stroke, 32));
-      })
-    );
+  // ── Load data and initialize layers ───────────────────────────────────────
+  const skiPromise = fetch('./data/ski.json').then(r => r.ok ? r.json() : null).catch(() => null);
 
-    // Source
-    map.addSource('atlas', { type: 'geojson', data: ATLAS_DATA });
+  fetch('./data/atlas.json')
+    .then(r => {
+      if (!r.ok) throw new Error(r.statusText);
+      return r.json();
+    })
+    .then(async atlasData => {
+      const skiData = await skiPromise;
+      // Merge ski features into atlas data if ski.json exists
+      const data = skiData
+        ? { ...atlasData, features: [...atlasData.features, ...skiData.features] }
+        : atlasData;
+      map.on('load', async () => {
+        await Promise.all(
+          Object.entries(ICONS).map(([type, fn]) => {
+            const { fill, stroke } = LAYERS[type];
+            return loadIcon(map, `icon-${type}`, makeSvg(fn, fill, stroke, 32));
+          })
+        );
 
-    // One symbol layer per type (enables independent toggle)
-    Object.keys(LAYERS).forEach(type => {
-      map.addLayer({
-        id: `lyr-${type}`,
-        type: 'symbol',
-        source: 'atlas',
-        filter: ['==', ['get', 'type'], type],
-        layout: {
-          'icon-image': `icon-${type}`,
-          'icon-size': 1.1,
-          'icon-allow-overlap': true,
-          'icon-anchor': 'bottom',
-        },
+        map.addSource('atlas', { type: 'geojson', data });
+
+        Object.keys(LAYERS).forEach(type => {
+          map.addLayer({
+            id: `lyr-${type}`,
+            type: 'symbol',
+            source: 'atlas',
+            filter: ['==', ['get', 'type'], type],
+            layout: {
+              'icon-image': `icon-${type}`,
+              'icon-size': 1.1,
+              'icon-allow-overlap': true,
+              'icon-anchor': 'bottom',
+            },
+          });
+        });
+
+        Object.keys(LAYERS).forEach(type => {
+          map.on('click', `lyr-${type}`, e => {
+            const p = e.features[0].properties;
+            const coords = e.features[0].geometry.coordinates.slice();
+
+            let meta = '';
+            if (p.title)  meta += `<div class="popup-meta">📌 ${p.title}</div>`;
+            if (p.degree) meta += `<div class="popup-meta">🎓 ${p.degree}${p.field ? ' — ' + p.field : ''}</div>`;
+            if (p.employment_type && !p.employment_type.startsWith('['))
+                          meta += `<div class="popup-meta" style="font-size:0.75em;color:#888">${p.employment_type}</div>`;
+
+            // URLs — parse stored as JSON string or array
+            let urlsHtml = '';
+            try {
+              const raw = p.urls;
+              const arr = typeof raw === 'string' ? JSON.parse(raw) : (raw || []);
+              if (arr.length) {
+                urlsHtml = '<div class="popup-urls">' +
+                  arr.map(u => `<a href="${u}" target="_blank" rel="noopener">${new URL(u).hostname.replace('www.','')}</a>`).join('') +
+                  '</div>';
+              }
+            } catch (_) {}
+
+            new maplibregl.Popup({ offset: 14, closeButton: false })
+              .setLngLat(coords)
+              .setHTML(`
+                <a class="popup-atlas-link" href="${ATLAS_URL}" target="_blank" rel="noopener">🗺 Atlas Vitae — Endre Bjertness</a>
+                <div class="popup-type">${TYPE_LABELS[p.type] || p.type}</div>
+                <div class="popup-name">${p.name}</div>
+                ${p.period_label && !p.period_label.startsWith('[') ? `<div class="popup-period">${p.period_label}</div>` : ''}
+                ${meta}
+                ${p.description ? `<div class="popup-desc">${p.description}</div>` : ''}
+                ${urlsHtml}
+                ${p.needs_review ? `<div class="popup-review">⚠ geometri ikke bekreftet</div>` : ''}
+              `)
+              .addTo(map);
+          });
+          map.on('mouseenter', `lyr-${type}`, () => { map.getCanvas().style.cursor = 'pointer'; });
+          map.on('mouseleave', `lyr-${type}`, () => { map.getCanvas().style.cursor = ''; });
+        });
+
+        buildLegend();
       });
+    })
+    .catch(() => {
+      document.getElementById('error-msg').style.display = 'block';
     });
-
-    // Popups
-    Object.keys(LAYERS).forEach(type => {
-      map.on('click', `lyr-${type}`, e => {
-        const p = e.features[0].properties;
-        const coords = e.features[0].geometry.coordinates.slice();
-        new maplibregl.Popup({ offset: 14, closeButton: false })
-          .setLngLat(coords)
-          .setHTML(`
-            <div class="popup-type">${LAYERS[type].label}</div>
-            <div class="popup-name">${p.name}</div>
-            ${p.period   ? `<div class="popup-period">${p.period}</div>` : ''}
-            ${p.description ? `<div class="popup-desc">${p.description}</div>` : ''}
-          `)
-          .addTo(map);
-      });
-      map.on('mouseenter', `lyr-${type}`, () => { map.getCanvas().style.cursor = 'pointer'; });
-      map.on('mouseleave', `lyr-${type}`, () => { map.getCanvas().style.cursor = ''; });
-    });
-
-    buildLegend();
-  });
 
   // ── Legend with visibility toggle ─────────────────────────────────────────
   function buildLegend() {
     const el = document.getElementById('legend');
     const active = Object.fromEntries(Object.keys(LAYERS).map(t => [t, true]));
-
     Object.entries(LAYERS).forEach(([type, cfg]) => {
       const item = document.createElement('div');
       item.className = 'legend-item';
