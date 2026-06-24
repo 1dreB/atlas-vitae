@@ -1,0 +1,1592 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.7115594,
+              59.9477459
+            ],
+            [
+              10.7127291,
+              59.9473871
+            ],
+            [
+              10.7119391,
+              59.9466081
+            ],
+            [
+              10.7104694,
+              59.9470958
+            ],
+            [
+              10.7115594,
+              59.9477459
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.7123145,
+              59.9487694
+            ],
+            [
+              10.7120615,
+              59.9487547
+            ],
+            [
+              10.7127134,
+              59.9475268
+            ],
+            [
+              10.7124993,
+              59.9471078
+            ],
+            [
+              10.7130442,
+              59.9471029
+            ],
+            [
+              10.713054,
+              59.9475902
+            ],
+            [
+              10.7128788,
+              59.9485062
+            ],
+            [
+              10.7128788,
+              59.9485062
+            ],
+            [
+              10.7123145,
+              59.9487694
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.7134042,
+              59.948935
+            ],
+            [
+              10.7129664,
+              59.9482188
+            ],
+            [
+              10.7130929,
+              59.9476048
+            ],
+            [
+              10.7131707,
+              59.9473368
+            ],
+            [
+              10.7137448,
+              59.9471516
+            ],
+            [
+              10.714494,
+              59.9477266
+            ],
+            [
+              10.7149805,
+              59.9479118
+            ],
+            [
+              10.7146594,
+              59.9479508
+            ],
+            [
+              10.714601,
+              59.9486865
+            ],
+            [
+              10.7134042,
+              59.948935
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.7152646,
+              59.9478876
+            ],
+            [
+              10.7153305,
+              59.9476367
+            ],
+            [
+              10.7149482,
+              59.9476829
+            ],
+            [
+              10.7142318,
+              59.9472867
+            ],
+            [
+              10.7141175,
+              59.9473968
+            ],
+            [
+              10.7147021,
+              59.9477841
+            ],
+            [
+              10.7152646,
+              59.9478876
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.7174313,
+              59.9473572
+            ],
+            [
+              10.7167193,
+              59.9474496
+            ],
+            [
+              10.7167018,
+              59.9474188
+            ],
+            [
+              10.7174709,
+              59.9472977
+            ],
+            [
+              10.7174313,
+              59.9473572
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.7174577,
+              59.9473528
+            ],
+            [
+              10.7175807,
+              59.9472317
+            ],
+            [
+              10.7175588,
+              59.9469786
+            ],
+            [
+              10.7171017,
+              59.9471327
+            ],
+            [
+              10.7166754,
+              59.9468729
+            ],
+            [
+              10.7172116,
+              59.9466903
+            ],
+            [
+              10.7177961,
+              59.9468333
+            ],
+            [
+              10.7180818,
+              59.9469632
+            ],
+            [
+              10.7180071,
+              59.9472823
+            ],
+            [
+              10.7174577,
+              59.9473528
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.7180246,
+              59.9467739
+            ],
+            [
+              10.7178488,
+              59.9467849
+            ],
+            [
+              10.7170314,
+              59.9461136
+            ],
+            [
+              10.7172116,
+              59.9458869
+            ],
+            [
+              10.717506,
+              59.9459089
+            ],
+            [
+              10.7180246,
+              59.9467739
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.7196926,
+              59.9474049
+            ],
+            [
+              10.7203116,
+              59.9474713
+            ],
+            [
+              10.7215793,
+              59.9482464
+            ],
+            [
+              10.7230975,
+              59.9486376
+            ],
+            [
+              10.7230975,
+              59.9485933
+            ],
+            [
+              10.7206212,
+              59.9474196
+            ],
+            [
+              10.7196483,
+              59.9473015
+            ],
+            [
+              10.7196926,
+              59.9474049
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.7218594,
+              59.9472351
+            ],
+            [
+              10.7222721,
+              59.9480028
+            ],
+            [
+              10.7216677,
+              59.9478478
+            ],
+            [
+              10.7208718,
+              59.946962
+            ],
+            [
+              10.7218594,
+              59.9472351
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.7147688,
+          59.9510441
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.7151571,
+              59.9516318
+            ],
+            [
+              10.7137456,
+              59.9514957
+            ],
+            [
+              10.7139129,
+              59.9513962
+            ],
+            [
+              10.7153454,
+              59.9514172
+            ],
+            [
+              10.7151571,
+              59.9516318
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.6803456,
+          59.9232413
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.7962632,
+          59.926934
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.6993596,
+          59.9544166
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.4790875,
+          59.9548228
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.8405533,
+          40.7669581
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.8455582,
+          40.7670137
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.4069479,
+          63.4147949
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.830129,
+          60.0455031
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.064168,
+          60.0995389
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.2865626,
+              59.7183091
+            ],
+            [
+              11.2988903,
+              59.7142876
+            ],
+            [
+              11.2970327,
+              59.7118391
+            ],
+            [
+              11.28613,
+              59.7160197
+            ],
+            [
+              11.2865626,
+              59.7183091
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.1554568,
+          59.3144975
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.6942764,
+              59.4777522
+            ],
+            [
+              10.6992847,
+              59.4792113
+            ],
+            [
+              10.6999385,
+              59.4836155
+            ],
+            [
+              10.7043269,
+              59.4912063
+            ],
+            [
+              10.7006889,
+              59.4922661
+            ],
+            [
+              10.6972348,
+              59.4876113
+            ],
+            [
+              10.6942764,
+              59.4777522
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.808183,
+          59.7616
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.8053397,
+              59.7620186
+            ],
+            [
+              10.8048544,
+              59.7609674
+            ],
+            [
+              10.8067244,
+              59.760605
+            ],
+            [
+              10.8086314,
+              59.7613311
+            ],
+            [
+              10.8111001,
+              59.7619892
+            ],
+            [
+              10.8120787,
+              59.7618866
+            ],
+            [
+              10.8120225,
+              59.7621361
+            ],
+            [
+              10.8113601,
+              59.7623715
+            ],
+            [
+              10.8112742,
+              59.7627849
+            ],
+            [
+              10.8078153,
+              59.7621067
+            ],
+            [
+              10.8053397,
+              59.7620186
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.6218579,
+              60.1794901
+            ],
+            [
+              9.6204595,
+              60.1803815
+            ],
+            [
+              9.6191113,
+              60.1798144
+            ],
+            [
+              9.6217593,
+              60.1789132
+            ],
+            [
+              9.6218579,
+              60.1794901
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.9603965,
+          60.2670756
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.3154639,
+              61.4830006
+            ],
+            [
+              9.3102809,
+              61.4847833
+            ],
+            [
+              9.3076358,
+              61.4824235
+            ],
+            [
+              9.3116033,
+              61.4816706
+            ],
+            [
+              9.3154639,
+              61.4830006
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            10.5780253,
+            60.9804569
+          ],
+          [
+            10.5960656,
+            60.9711684
+          ],
+          [
+            10.6033957,
+            60.9675748
+          ],
+          [
+            10.6150345,
+            60.9648391
+          ],
+          [
+            10.6201911,
+            60.9625209
+          ],
+          [
+            10.6233703,
+            60.9577165
+          ],
+          [
+            10.6275717,
+            60.9530007
+          ],
+          [
+            10.6366732,
+            60.950565
+          ],
+          [
+            10.6410439,
+            60.9480914
+          ],
+          [
+            10.643982,
+            60.9410722
+          ],
+          [
+            10.6506769,
+            60.9352997
+          ],
+          [
+            10.6545451,
+            60.9301011
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.6912802,
+              60.9189952
+            ],
+            [
+              10.6629454,
+              60.916956
+            ],
+            [
+              10.6534127,
+              60.9275115
+            ],
+            [
+              10.6534716,
+              60.9298697
+            ],
+            [
+              10.6850267,
+              60.9274345
+            ],
+            [
+              10.6954868,
+              60.9216521
+            ],
+            [
+              10.6912802,
+              60.9189952
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            11.2691371,
+            60.595658
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.2718581,
+            60.5830246
+          ],
+          [
+            11.2702628,
+            60.5863808
+          ],
+          [
+            11.2686987,
+            60.5897053
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.4386988,
+          59.8416327
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.45927,
+          59.8542449
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.4994574,
+          59.8631498
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.5066984,
+          59.8608922
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.4594193,
+          59.8821332
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.4972323,
+          59.8854385
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.5421071,
+          59.8921706
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.4872889,
+          59.9059895
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.4731942,
+          59.9342872
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.5100754,
+          59.9415166
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.524389,
+          59.9396551
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.477843,
+          59.9644428
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.4731731,
+          59.9594051
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.4693314,
+          59.9596054
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.508846,
+          59.9500625
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.7320741,
+              59.934748
+            ],
+            [
+              10.7322163,
+              59.9347509
+            ],
+            [
+              10.7322917,
+              59.9344849
+            ],
+            [
+              10.7321524,
+              59.9344718
+            ],
+            [
+              10.7320741,
+              59.934748
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.6552902,
+          59.9674612
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.6700515,
+          59.9613794
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.6463101,
+          59.92499
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            10.6166111,
+            59.9166684
+          ],
+          [
+            10.6168708,
+            59.916749
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.682729,
+          59.9428101
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.5637804,
+              59.9191252
+            ],
+            [
+              10.5640454,
+              59.9192743
+            ],
+            [
+              10.5638352,
+              59.9193466
+            ],
+            [
+              10.5635858,
+              59.9191862
+            ],
+            [
+              10.5637804,
+              59.9191252
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.616556,
+              59.9166747
+            ],
+            [
+              10.6166286,
+              59.9166228
+            ],
+            [
+              10.6165186,
+              59.9165841
+            ],
+            [
+              10.6164404,
+              59.9166228
+            ],
+            [
+              10.616556,
+              59.9166747
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          10.602061,
+          59.92189
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "label": "Underhaugsveien 55a - Underhaugsveien 55a, 1358 Jar, Norway"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          10.409886,
+          59.842369
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "label": "Hanevoldveien 26e - Hanevoldveien 26e, 1384 Asker, Norway"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          10.727863,
+          59.938602
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "label": "Hasselhaugveien - 0851 Oslo, Norway"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          10.735467,
+          59.953406
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "label": "Konvallveien 21 - Konvallveien 21, 0855 Oslo, Norway"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          10.602767,
+          59.902228
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "label": "Michelets Vei 82 - Michelets Vei 82, 1368 Stabekk, Norway"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.7123731,
+          59.9125103
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.6416924,
+          59.6631237
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          10.592189,
+          59.901404
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "label": "Fagerstrandveien 33 - Fagerstrandveien 33, 1368 Stabekk, Norway"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          10.663113,
+          59.95306
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "label": "Arnebråtveien 81 - Arnebråtveien 81, 0771 Oslo, Norway"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          10.661205,
+          59.922964
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "label": "Ullernveien 7b - Ullernveien 7b, 0280 Oslo, Norway"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          10.637584,
+          59.941733
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "label": "Melumveien 13 - Melumveien 13, 0751 Oslo, Norway"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          10.799352,
+          59.889269
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "label": "Vestengsvingen 8 - Vestengsvingen 8, 1182 Oslo, Norway"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          10.387436,
+          59.805068
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "label": "Heggedalsveien 56 - Heggedalsveien 56, 1385 Asker, Norway"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          10.8006483,
+          59.9452538
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "label": "Sophus Aars’ Vei - 0588 Oslo, Norway"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          10.73834,
+          59.954581
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "label": "Borgestadveien 1b - Borgestadveien 1b, 0875 Oslo, Norway"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.7523088,
+          59.9592851
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.1502705,
+            59.3172626
+          ],
+          [
+            11.0946041,
+            59.3350323
+          ],
+          [
+            10.9581868,
+            59.4161336
+          ],
+          [
+            10.8910728,
+            59.4607536
+          ],
+          [
+            10.7800242,
+            59.5033182
+          ],
+          [
+            10.7500232,
+            59.5159276
+          ],
+          [
+            10.6548097,
+            59.5656766
+          ],
+          [
+            10.612408,
+            59.5745872
+          ],
+          [
+            10.4471367,
+            59.612558
+          ],
+          [
+            10.3903935,
+            59.617185
+          ],
+          [
+            10.2596697,
+            59.6525852
+          ],
+          [
+            10.1571209,
+            59.6875187
+          ],
+          [
+            9.9259169,
+            59.7158443
+          ],
+          [
+            9.8485166,
+            59.7175276
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.7534099,
+              59.5139424
+            ],
+            [
+              10.7560646,
+              59.5161473
+            ],
+            [
+              10.7592578,
+              59.5168666
+            ],
+            [
+              10.7611626,
+              59.51516
+            ],
+            [
+              10.7600544,
+              59.5138945
+            ],
+            [
+              10.7568671,
+              59.5122433
+            ],
+            [
+              10.7534099,
+              59.5139424
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.7415069,
+              59.5155191
+            ],
+            [
+              10.7385983,
+              59.5154558
+            ],
+            [
+              10.738402,
+              59.5173527
+            ],
+            [
+              10.7407344,
+              59.517097
+            ],
+            [
+              10.7415069,
+              59.5155191
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.9467954,
+              59.9235761
+            ],
+            [
+              10.9475995,
+              59.9235904
+            ],
+            [
+              10.9488885,
+              59.9235382
+            ],
+            [
+              10.9488269,
+              59.9233318
+            ],
+            [
+              10.9465666,
+              59.9234673
+            ],
+            [
+              10.9467954,
+              59.9235761
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.8050036,
+              59.9374193
+            ],
+            [
+              10.8022707,
+              59.937357
+            ],
+            [
+              10.8000297,
+              59.9364136
+            ],
+            [
+              10.8012488,
+              59.9352828
+            ],
+            [
+              10.8050871,
+              59.9349746
+            ],
+            [
+              10.8050036,
+              59.9374193
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {},
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.5929133,
+          59.8883036
+        ]
+      }
+    }
+  ]
+}
