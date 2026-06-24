@@ -19,13 +19,14 @@ ATLAS_URL = "https://1dreb.github.io/atlas-vitae/"
 ATHLETE_NAME = "Endre BJERTNESS"
 
 DISC_LABELS = {
-    "SL": "Slalåm",
-    "GS": "Storslalåm",
-    "DH": "Utfor",
-    "SG": "Super-G",
-    "AC": "Alpine kombinert",
-    "KO": "City event",
-    "TE": "Team event",
+    "Slalom": "Slalåm",
+    "Giant Slalom": "Storslalåm",
+    "Downhill": "Utfor",
+    "Super G": "Super-G",
+    "Super Combined": "Superkombinasjon",
+    "Combined": "Kombinasjon",
+    "City Event": "City event",
+    "Team Event": "Lagkonkurranse",
 }
 
 def best_result_label(rank):
@@ -62,7 +63,7 @@ def export():
             v.name,
             v.lat,
             v.lng,
-            COUNT(rr.raw_id)              AS race_count,
+            COUNT(rr.result_id)          AS race_count,
             MIN(rr.date)                  AS first_date,
             MAX(rr.date)                  AS last_date,
             MIN(rr.rank)                  AS best_rank,

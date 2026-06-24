@@ -1,0 +1,2830 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.59416,
+          59.8787
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-249",
+        "type": "ski",
+        "name": "Rjukan",
+        "period_label": "2007",
+        "race_count": 2,
+        "best_rank": null,
+        "best_result": null,
+        "disciplines": "Slalåm",
+        "categories": "FIS",
+        "description": "2 renn (Slalåm).",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.20897,
+          60.53372
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-213",
+        "type": "ski",
+        "name": "Geilo",
+        "period_label": "2007–2012",
+        "race_count": 27,
+        "best_rank": 2,
+        "best_result": "2. plass 🥈",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "FIS, Junior, National Championships, National Junior Race",
+        "description": "27 renn (Storslalåm, Slalåm). Beste resultat: 2. plass 🥈.",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.36702,
+          61.35615
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-193",
+        "type": "ski",
+        "name": "Trysil",
+        "period_label": "2007–2013",
+        "race_count": 12,
+        "best_rank": 4,
+        "best_result": "Topp 10 (4.)",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "European Cup, FIS, National Championships",
+        "description": "12 renn (Storslalåm, Slalåm). Beste resultat: Topp 10 (4.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.52695,
+          61.22967
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-19",
+        "type": "ski",
+        "name": "Hafjell",
+        "period_label": "2008–2010",
+        "race_count": 11,
+        "best_rank": 3,
+        "best_result": "3. plass 🥉",
+        "disciplines": "Utfor, Storslalåm, Slalåm, Superkombinasjon, Super-G",
+        "categories": "FIS, National Championships",
+        "description": "11 renn (Utfor, Storslalåm, Slalåm, Superkombinasjon, Super-G). Beste resultat: 3. plass 🥉.",
+        "tags": [
+          "alpint",
+          "fis",
+          "downhill",
+          "giant slalom",
+          "slalom",
+          "super combined",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.86798,
+          57.08644
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-236",
+        "type": "ski",
+        "name": "Aal",
+        "period_label": "2008–2010",
+        "race_count": 14,
+        "best_rank": 2,
+        "best_result": "2. plass 🥈",
+        "disciplines": "Utfor, Storslalåm, Superkombinasjon, Super-G",
+        "categories": "Entry League FIS, FIS",
+        "description": "14 renn (Utfor, Storslalåm, Superkombinasjon, Super-G). Beste resultat: 2. plass 🥈.",
+        "tags": [
+          "alpint",
+          "fis",
+          "downhill",
+          "giant slalom",
+          "super combined",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.2061,
+          62.25784
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-235",
+        "type": "ski",
+        "name": "Bjorli",
+        "period_label": "2008–2010",
+        "race_count": 14,
+        "best_rank": 9,
+        "best_result": "Topp 10 (9.)",
+        "disciplines": "Utfor, Storslalåm, Slalåm, Superkombinasjon, Super-G",
+        "categories": "FIS, National Junior Championships",
+        "description": "14 renn (Utfor, Storslalåm, Slalåm, Superkombinasjon, Super-G). Beste resultat: Topp 10 (9.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "downhill",
+          "giant slalom",
+          "slalom",
+          "super combined",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.73897,
+          59.91333
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-64",
+        "type": "ski",
+        "name": "Oslo",
+        "period_label": "2008–2011",
+        "race_count": 6,
+        "best_rank": 4,
+        "best_result": "Topp 10 (4.)",
+        "disciplines": "Storslalåm",
+        "categories": "FIS",
+        "description": "6 renn (Storslalåm). Beste resultat: Topp 10 (4.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.49971,
+          59.92896
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-232",
+        "type": "ski",
+        "name": "Baerum",
+        "period_label": "2008–2011",
+        "race_count": 6,
+        "best_rank": 1,
+        "best_result": "1. plass 🥇",
+        "disciplines": "Slalåm",
+        "categories": "FIS",
+        "description": "6 renn (Slalåm). Beste resultat: 1. plass 🥇.",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.72638,
+          46.96811
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-248",
+        "type": "ski",
+        "name": "Innerkrems",
+        "period_label": "2008",
+        "race_count": 3,
+        "best_rank": 79,
+        "best_result": "79. plass",
+        "disciplines": "Superkombinasjon, Super-G",
+        "categories": "FIS",
+        "description": "3 renn (Superkombinasjon, Super-G). Beste resultat: 79. plass.",
+        "tags": [
+          "alpint",
+          "fis",
+          "super combined",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.40638,
+          47.51636
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-247",
+        "type": "ski",
+        "name": "Oberjoch",
+        "period_label": "2008",
+        "race_count": 2,
+        "best_rank": null,
+        "best_result": null,
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "National Junior Race",
+        "description": "2 renn (Storslalåm, Slalåm).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.82945,
+          60.11734
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-181",
+        "type": "ski",
+        "name": "Hakadal",
+        "period_label": "2008–2014",
+        "race_count": 8,
+        "best_rank": 4,
+        "best_result": "Topp 10 (4.)",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "FIS, National Junior Championships",
+        "description": "8 renn (Storslalåm, Slalåm). Beste resultat: Topp 10 (4.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.97596,
+          60.42702
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-233",
+        "type": "ski",
+        "name": "Hurdal",
+        "period_label": "2008–2011",
+        "race_count": 7,
+        "best_rank": 8,
+        "best_result": "Topp 10 (8.)",
+        "disciplines": "Slalåm",
+        "categories": "FIS",
+        "description": "7 renn (Slalåm). Beste resultat: Topp 10 (8.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.55,
+          59.5581
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-56",
+        "type": "ski",
+        "name": "Hovden",
+        "period_label": "2008–2010",
+        "race_count": 6,
+        "best_rank": 15,
+        "best_result": "Topp 30 (15.)",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "FIS, National Junior Championships",
+        "description": "6 renn (Storslalåm, Slalåm). Beste resultat: Topp 30 (15.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.38349,
+          60.92824
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-1",
+        "type": "ski",
+        "name": "Hemsedal",
+        "period_label": "2008–2014",
+        "race_count": 26,
+        "best_rank": 1,
+        "best_result": "1. plass 🥇",
+        "disciplines": "Utfor, Storslalåm, Slalåm, Superkombinasjon, Super-G",
+        "categories": "FIS, National Championships, Training",
+        "description": "26 renn (Utfor, Storslalåm, Slalåm, Superkombinasjon, Super-G). Beste resultat: 1. plass 🥇.",
+        "tags": [
+          "alpint",
+          "fis",
+          "downhill",
+          "giant slalom",
+          "slalom",
+          "super combined",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.62338,
+          62.53518
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-197",
+        "type": "ski",
+        "name": "Oppdal",
+        "period_label": "2009–2013",
+        "race_count": 16,
+        "best_rank": 2,
+        "best_result": "2. plass 🥈",
+        "disciplines": "Utfor, Storslalåm, Slalåm, Superkombinasjon, Super-G",
+        "categories": "FIS, National Championships",
+        "description": "16 renn (Utfor, Storslalåm, Slalåm, Superkombinasjon, Super-G). Beste resultat: 2. plass 🥈.",
+        "tags": [
+          "alpint",
+          "fis",
+          "downhill",
+          "giant slalom",
+          "slalom",
+          "super combined",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.40501,
+          60.3518
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-224",
+        "type": "ski",
+        "name": "Norefjell",
+        "period_label": "2009–2012",
+        "race_count": 6,
+        "best_rank": 2,
+        "best_result": "2. plass 🥈",
+        "disciplines": "Storslalåm",
+        "categories": "FIS",
+        "description": "6 renn (Storslalåm). Beste resultat: 2. plass 🥈.",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.01095,
+          49.69649
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-246",
+        "type": "ski",
+        "name": "Szczyrk",
+        "period_label": "2009",
+        "race_count": 2,
+        "best_rank": 9,
+        "best_result": "Topp 10 (9.)",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "European Youth Olympic Festival",
+        "description": "2 renn (Storslalåm, Slalåm). Beste resultat: Topp 10 (9.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.61793,
+          45.85671
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-245",
+        "type": "ski",
+        "name": "Megeve",
+        "period_label": "2009",
+        "race_count": 5,
+        "best_rank": 63,
+        "best_result": "63. plass",
+        "disciplines": "Utfor, Superkombinasjon, Super-G",
+        "categories": "FIS",
+        "description": "5 renn (Utfor, Superkombinasjon, Super-G). Beste resultat: 63. plass.",
+        "tags": [
+          "alpint",
+          "fis",
+          "downhill",
+          "super combined",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.46278,
+          47.38467
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-226",
+        "type": "ski",
+        "name": "Radstadt",
+        "period_label": "2009–2012",
+        "race_count": 6,
+        "best_rank": 11,
+        "best_result": "Topp 30 (11.)",
+        "disciplines": "Superkombinasjon, Super-G",
+        "categories": "FIS, National Junior Championships",
+        "description": "6 renn (Superkombinasjon, Super-G). Beste resultat: Topp 30 (11.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "super combined",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.02802,
+          58.6834
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-180",
+        "type": "ski",
+        "name": "Kvitfjell",
+        "period_label": "2009–2014",
+        "race_count": 12,
+        "best_rank": 1,
+        "best_result": "1. plass 🥇",
+        "disciplines": "Utfor, Super-G",
+        "categories": "FIS, Training, World Cup",
+        "description": "12 renn (Utfor, Super-G). Beste resultat: 1. plass 🥇.",
+        "tags": [
+          "alpint",
+          "fis",
+          "downhill",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.63724,
+          64.5308
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-244",
+        "type": "ski",
+        "name": "Grong",
+        "period_label": "2009",
+        "race_count": 2,
+        "best_rank": 3,
+        "best_result": "3. plass 🥉",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "National Junior Championships",
+        "description": "2 renn (Storslalåm, Slalåm). Beste resultat: 3. plass 🥉.",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.01374,
+          58.50243
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-76",
+        "type": "ski",
+        "name": "Are",
+        "period_label": "2009",
+        "race_count": 3,
+        "best_rank": 14,
+        "best_result": "Topp 30 (14.)",
+        "disciplines": "Storslalåm, Super-G",
+        "categories": "FIS",
+        "description": "3 renn (Storslalåm, Super-G). Beste resultat: Topp 30 (14.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.14756,
+          47.84098
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-243",
+        "type": "ski",
+        "name": "Lackenhof/Ötscher",
+        "period_label": "2010",
+        "race_count": 2,
+        "best_rank": 32,
+        "best_result": "32. plass",
+        "disciplines": "Slalåm",
+        "categories": "FIS",
+        "description": "2 renn (Slalåm). Beste resultat: 32. plass.",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.76813,
+          46.82987
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-242",
+        "type": "ski",
+        "name": "Lienz",
+        "period_label": "2010",
+        "race_count": 2,
+        "best_rank": 52,
+        "best_result": "52. plass",
+        "disciplines": "Storslalåm",
+        "categories": "FIS",
+        "description": "2 renn (Storslalåm). Beste resultat: 52. plass.",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.18774,
+          46.51414
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-241",
+        "type": "ski",
+        "name": "Kope - Slovenj Gradec",
+        "period_label": "2010",
+        "race_count": 2,
+        "best_rank": 23,
+        "best_result": "Topp 30 (23.)",
+        "disciplines": "Super-G",
+        "categories": "FIS",
+        "description": "2 renn (Super-G). Beste resultat: Topp 30 (23.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.7524,
+          47.61555
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-240",
+        "type": "ski",
+        "name": "Spital am Semmering",
+        "period_label": "2010",
+        "race_count": 3,
+        "best_rank": 51,
+        "best_result": "51. plass",
+        "disciplines": "Superkombinasjon, Super-G",
+        "categories": "FIS",
+        "description": "3 renn (Superkombinasjon, Super-G). Beste resultat: 51. plass.",
+        "tags": [
+          "alpint",
+          "fis",
+          "super combined",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.0995,
+          50.34786
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-239",
+        "type": "ski",
+        "name": "Annaberg",
+        "period_label": "2010",
+        "race_count": 1,
+        "best_rank": 22,
+        "best_result": "Topp 30 (22.)",
+        "disciplines": "Slalåm",
+        "categories": "FIS",
+        "description": "1 renn (Slalåm). Beste resultat: Topp 30 (22.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.93809,
+          47.64957
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-238",
+        "type": "ski",
+        "name": "Goetschen",
+        "period_label": "2010",
+        "race_count": 3,
+        "best_rank": 57,
+        "best_result": "57. plass",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "FIS",
+        "description": "3 renn (Storslalåm, Slalåm). Beste resultat: 57. plass.",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.4272,
+          68.43838
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-140",
+        "type": "ski",
+        "name": "Narvik",
+        "period_label": "2010",
+        "race_count": 6,
+        "best_rank": 8,
+        "best_result": "Topp 10 (8.)",
+        "disciplines": "Utfor, Storslalåm, Slalåm, Superkombinasjon, Super-G",
+        "categories": "FIS, National Championships",
+        "description": "6 renn (Utfor, Storslalåm, Slalåm, Superkombinasjon, Super-G). Beste resultat: Topp 10 (8.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "downhill",
+          "giant slalom",
+          "slalom",
+          "super combined",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.36492,
+          62.29072
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-175",
+        "type": "ski",
+        "name": "Nolby",
+        "period_label": "2010–2014",
+        "race_count": 2,
+        "best_rank": null,
+        "best_result": null,
+        "disciplines": "Slalåm",
+        "categories": "FIS",
+        "description": "2 renn (Slalåm).",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.18671,
+          63.34605
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-237",
+        "type": "ski",
+        "name": "Getberget",
+        "period_label": "2010",
+        "race_count": 1,
+        "best_rank": 63,
+        "best_result": "63. plass",
+        "disciplines": "Slalåm",
+        "categories": "FIS",
+        "description": "1 renn (Slalåm). Beste resultat: 63. plass.",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.3071,
+          62.39076
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-174",
+        "type": "ski",
+        "name": "Sundsvall",
+        "period_label": "2010–2014",
+        "race_count": 3,
+        "best_rank": 3,
+        "best_result": "3. plass 🥉",
+        "disciplines": "Slalåm",
+        "categories": "FIS",
+        "description": "3 renn (Slalåm). Beste resultat: 3. plass 🥉.",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.79856,
+          47.40463
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-234",
+        "type": "ski",
+        "name": "Wiesing/Hochfuegen",
+        "period_label": "2011",
+        "race_count": 2,
+        "best_rank": 2,
+        "best_result": "2. plass 🥈",
+        "disciplines": "Slalåm",
+        "categories": "National Junior Race",
+        "description": "2 renn (Slalåm). Beste resultat: 2. plass 🥈.",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.46901,
+          46.30692
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-185",
+        "type": "ski",
+        "name": "Crans Montana",
+        "period_label": "2011–2014",
+        "race_count": 10,
+        "best_rank": 16,
+        "best_result": "Topp 30 (16.)",
+        "disciplines": "Kombinasjon, Utfor, Storslalåm, Slalåm, Superkombinasjon, Super-G",
+        "categories": "European Cup, European Cup Speed Event, FIS Junior World Ski Championships, Training",
+        "description": "10 renn (Kombinasjon, Utfor, Storslalåm, Slalåm, Superkombinasjon, Super-G). Beste resultat: Topp 30 (16.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "combined",
+          "downhill",
+          "giant slalom",
+          "slalom",
+          "super combined",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.86282,
+          62.44517
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-230",
+        "type": "ski",
+        "name": "Vemdalen",
+        "period_label": "2011",
+        "race_count": 2,
+        "best_rank": 11,
+        "best_result": "Topp 30 (11.)",
+        "disciplines": "Storslalåm",
+        "categories": "FIS",
+        "description": "2 renn (Storslalåm). Beste resultat: Topp 30 (11.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -95.72415,
+          48.77246
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-229",
+        "type": "ski",
+        "name": "Malung",
+        "period_label": "2011",
+        "race_count": 1,
+        "best_rank": 11,
+        "best_result": "Topp 30 (11.)",
+        "disciplines": "Slalåm",
+        "categories": "FIS",
+        "description": "1 renn (Slalåm). Beste resultat: Topp 30 (11.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -115.15244,
+          50.9424
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-228",
+        "type": "ski",
+        "name": "Nakiska,  AB",
+        "period_label": "2011",
+        "race_count": 4,
+        "best_rank": 13,
+        "best_result": "Topp 30 (13.)",
+        "disciplines": "Superkombinasjon, Super-G",
+        "categories": "FIS, Nor-Am Cup",
+        "description": "4 renn (Superkombinasjon, Super-G). Beste resultat: Topp 30 (13.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "super combined",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.20607,
+          49.39728
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-160",
+        "type": "ski",
+        "name": "Panorama, BC",
+        "period_label": "2011–2016",
+        "race_count": 11,
+        "best_rank": 15,
+        "best_result": "Topp 30 (15.)",
+        "disciplines": "Storslalåm, Slalåm, Superkombinasjon, Super-G",
+        "categories": "Nor-Am Cup",
+        "description": "11 renn (Storslalåm, Slalåm, Superkombinasjon, Super-G). Beste resultat: Topp 30 (15.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom",
+          "super combined",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.0234,
+          47.21362
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-227",
+        "type": "ski",
+        "name": "Kühtai",
+        "period_label": "2012",
+        "race_count": 1,
+        "best_rank": 20,
+        "best_result": "Topp 30 (20.)",
+        "disciplines": "Slalåm",
+        "categories": "FIS",
+        "description": "1 renn (Slalåm). Beste resultat: Topp 30 (20.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.95373,
+          47.79798
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-205",
+        "type": "ski",
+        "name": "Kirchberg",
+        "period_label": "2012–2013",
+        "race_count": 4,
+        "best_rank": 5,
+        "best_result": "Topp 10 (5.)",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "European Cup, FIS",
+        "description": "4 renn (Storslalåm, Slalåm). Beste resultat: Topp 10 (5.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.83697,
+          48.57326
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-225",
+        "type": "ski",
+        "name": "Westendorf",
+        "period_label": "2012",
+        "race_count": 1,
+        "best_rank": null,
+        "best_result": null,
+        "disciplines": "Slalåm",
+        "categories": "FIS",
+        "description": "1 renn (Slalåm).",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15.20469,
+          47.96224
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-223",
+        "type": "ski",
+        "name": "St. Anton a.A.",
+        "period_label": "2012",
+        "race_count": 1,
+        "best_rank": 14,
+        "best_result": "Topp 30 (14.)",
+        "disciplines": "Super-G",
+        "categories": "National Junior Championships",
+        "description": "1 renn (Super-G). Beste resultat: Topp 30 (14.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.4952,
+          46.41215
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-222",
+        "type": "ski",
+        "name": "S. Caterina Valfurva",
+        "period_label": "2012",
+        "race_count": 2,
+        "best_rank": 46,
+        "best_result": "46. plass",
+        "disciplines": "Super-G",
+        "categories": "European Cup",
+        "description": "2 renn (Super-G). Beste resultat: 46. plass.",
+        "tags": [
+          "alpint",
+          "fis",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.83608,
+          60.09333
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-221",
+        "type": "ski",
+        "name": "Varingskollen, Hakadal",
+        "period_label": "2012",
+        "race_count": 2,
+        "best_rank": 3,
+        "best_result": "3. plass 🥉",
+        "disciplines": "Storslalåm",
+        "categories": "FIS",
+        "description": "2 renn (Storslalåm). Beste resultat: 3. plass 🥉.",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.48136,
+          59.90406
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-220",
+        "type": "ski",
+        "name": "Baerum  Kirkerudbakken",
+        "period_label": "2012",
+        "race_count": 2,
+        "best_rank": 7,
+        "best_result": "Topp 10 (7.)",
+        "disciplines": "Slalåm",
+        "categories": "FIS",
+        "description": "2 renn (Slalåm). Beste resultat: Topp 10 (7.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.47412,
+          46.38947
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-219",
+        "type": "ski",
+        "name": "Sella Nevea",
+        "period_label": "2012",
+        "race_count": 3,
+        "best_rank": 13,
+        "best_result": "Topp 30 (13.)",
+        "disciplines": "Superkombinasjon, Super-G",
+        "categories": "European Cup, European Cup Speed Event",
+        "description": "3 renn (Superkombinasjon, Super-G). Beste resultat: Topp 30 (13.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "super combined",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.06612,
+          41.83195
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-218",
+        "type": "ski",
+        "name": "Roccaraso",
+        "period_label": "2012",
+        "race_count": 6,
+        "best_rank": 11,
+        "best_result": "Topp 30 (11.)",
+        "disciplines": "Utfor, Storslalåm, Slalåm, Super-G",
+        "categories": "FIS Junior World Ski Championships, Training",
+        "description": "6 renn (Utfor, Storslalåm, Slalåm, Super-G). Beste resultat: Topp 30 (11.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "downhill",
+          "giant slalom",
+          "slalom",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.84341,
+          46.45021
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-217",
+        "type": "ski",
+        "name": "Kranjska Gora",
+        "period_label": "2012",
+        "race_count": 1,
+        "best_rank": 47,
+        "best_result": "47. plass",
+        "disciplines": "Storslalåm",
+        "categories": "European Cup",
+        "description": "1 renn (Storslalåm). Beste resultat: 47. plass.",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.05487,
+          45.53326
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-202",
+        "type": "ski",
+        "name": "La Thuile",
+        "period_label": "2012–2013",
+        "race_count": 3,
+        "best_rank": 39,
+        "best_result": "39. plass",
+        "disciplines": "Utfor, Super-G",
+        "categories": "European Cup, Training",
+        "description": "3 renn (Utfor, Super-G). Beste resultat: 39. plass.",
+        "tags": [
+          "alpint",
+          "fis",
+          "downhill",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.05487,
+          45.53326
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-216",
+        "type": "ski",
+        "name": "La  Thuile",
+        "period_label": "2012",
+        "race_count": 3,
+        "best_rank": 25,
+        "best_result": "Topp 30 (25.)",
+        "disciplines": "Utfor, Super-G",
+        "categories": "European Cup, Training",
+        "description": "3 renn (Utfor, Super-G). Beste resultat: Topp 30 (25.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "downhill",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.63131,
+          59.99037
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-214",
+        "type": "ski",
+        "name": "Oslo Wyllerloypa",
+        "period_label": "2012",
+        "race_count": 2,
+        "best_rank": 3,
+        "best_result": "3. plass 🥉",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "National Junior Championships",
+        "description": "2 renn (Storslalåm, Slalåm). Beste resultat: 3. plass 🥉.",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.40791,
+          60.68371
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-116",
+        "type": "ski",
+        "name": "Voss",
+        "period_label": "2012",
+        "race_count": 4,
+        "best_rank": 6,
+        "best_result": "Topp 10 (6.)",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "FIS, National Junior Championships",
+        "description": "4 renn (Storslalåm, Slalåm). Beste resultat: Topp 10 (6.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.18702,
+          61.15445
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-176",
+        "type": "ski",
+        "name": "Lindvallen",
+        "period_label": "2012–2014",
+        "race_count": 3,
+        "best_rank": 3,
+        "best_result": "3. plass 🥉",
+        "disciplines": "Slalåm",
+        "categories": "FIS",
+        "description": "3 renn (Slalåm). Beste resultat: 3. plass 🥉.",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.85339,
+          58.49469
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-212",
+        "type": "ski",
+        "name": "Levi",
+        "period_label": "2012",
+        "race_count": 5,
+        "best_rank": 10,
+        "best_result": "Topp 10 (10.)",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "European Cup, FIS",
+        "description": "5 renn (Storslalåm, Slalåm). Beste resultat: Topp 10 (10.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.779,
+          47.60413
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-211",
+        "type": "ski",
+        "name": "Reiteralm",
+        "period_label": "2012",
+        "race_count": 3,
+        "best_rank": 14,
+        "best_result": "Topp 30 (14.)",
+        "disciplines": "Utfor, Super-G",
+        "categories": "European Cup, Training",
+        "description": "3 renn (Utfor, Super-G). Beste resultat: Topp 30 (14.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "downhill",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.52597,
+          46.385
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-209",
+        "type": "ski",
+        "name": "Obereggen",
+        "period_label": "2012",
+        "race_count": 1,
+        "best_rank": null,
+        "best_result": null,
+        "disciplines": "Slalåm",
+        "categories": "European Cup",
+        "description": "1 renn (Slalåm).",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.08425,
+          45.86398
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-190",
+        "type": "ski",
+        "name": "Pozza",
+        "period_label": "2012–2013",
+        "race_count": 2,
+        "best_rank": 28,
+        "best_result": "Topp 30 (28.)",
+        "disciplines": "Slalåm",
+        "categories": "European Cup",
+        "description": "2 renn (Slalåm). Beste resultat: Topp 30 (28.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.19398,
+          45.60812
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-191",
+        "type": "ski",
+        "name": "San Vigilio",
+        "period_label": "2012–2013",
+        "race_count": 3,
+        "best_rank": 9,
+        "best_result": "Topp 10 (9.)",
+        "disciplines": "City event, Slalåm",
+        "categories": "European Cup, European Cup Speed Event, FIS",
+        "description": "3 renn (City event, Slalåm). Beste resultat: Topp 10 (9.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "city event",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.94705,
+          46.60486
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-208",
+        "type": "ski",
+        "name": "Zuoz-St. Moritz",
+        "period_label": "2012",
+        "race_count": 2,
+        "best_rank": 29,
+        "best_result": "Topp 30 (29.)",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "European Cup",
+        "description": "2 renn (Storslalåm, Slalåm). Beste resultat: Topp 30 (29.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.87,
+          45.9231
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-207",
+        "type": "ski",
+        "name": "Chamonix",
+        "period_label": "2013",
+        "race_count": 2,
+        "best_rank": 47,
+        "best_result": "47. plass",
+        "disciplines": "Slalåm",
+        "categories": "European Cup",
+        "description": "2 renn (Slalåm). Beste resultat: 47. plass.",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.92433,
+          46.65772
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-188",
+        "type": "ski",
+        "name": "Wengen",
+        "period_label": "2013–2014",
+        "race_count": 6,
+        "best_rank": 6,
+        "best_result": "Topp 10 (6.)",
+        "disciplines": "Utfor",
+        "categories": "European Cup, Training",
+        "description": "6 renn (Utfor). Beste resultat: Topp 10 (6.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "downhill"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.15542,
+          47.6998
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-206",
+        "type": "ski",
+        "name": "Hinterstoder",
+        "period_label": "2013",
+        "race_count": 4,
+        "best_rank": 24,
+        "best_result": "Topp 30 (24.)",
+        "disciplines": "Utfor",
+        "categories": "European Cup, FIS, Training",
+        "description": "4 renn (Utfor). Beste resultat: Topp 30 (24.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "downhill"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.97874,
+          45.44956
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-186",
+        "type": "ski",
+        "name": "Val d'Isère",
+        "period_label": "2013–2014",
+        "race_count": 11,
+        "best_rank": 13,
+        "best_result": "Topp 30 (13.)",
+        "disciplines": "Utfor, Super-G",
+        "categories": "European Cup, FIS, Training",
+        "description": "11 renn (Utfor, Super-G). Beste resultat: Topp 30 (13.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "downhill",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.38739,
+          46.69536
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-184",
+        "type": "ski",
+        "name": "Sarntal",
+        "period_label": "2013–2014",
+        "race_count": 11,
+        "best_rank": 19,
+        "best_result": "Topp 30 (19.)",
+        "disciplines": "Utfor, Superkombinasjon, Super-G",
+        "categories": "European Cup, European Cup Speed Event, Training",
+        "description": "11 renn (Utfor, Superkombinasjon, Super-G). Beste resultat: Topp 30 (19.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "downhill",
+          "super combined",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -56.08431,
+          -15.57994
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-204",
+        "type": "ski",
+        "name": "Mt. Pora",
+        "period_label": "2013",
+        "race_count": 1,
+        "best_rank": 44,
+        "best_result": "44. plass",
+        "disciplines": "Storslalåm",
+        "categories": "European Cup",
+        "description": "1 renn (Storslalåm). Beste resultat: 44. plass.",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.5389,
+          45.32427
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-203",
+        "type": "ski",
+        "name": "Les Menuires",
+        "period_label": "2013",
+        "race_count": 2,
+        "best_rank": null,
+        "best_result": null,
+        "disciplines": "Storslalåm",
+        "categories": "European Cup",
+        "description": "2 renn (Storslalåm).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.59817,
+          47.27962
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-201",
+        "type": "ski",
+        "name": "Le Massif",
+        "period_label": "2013",
+        "race_count": 3,
+        "best_rank": 8,
+        "best_result": "Topp 10 (8.)",
+        "disciplines": "Utfor, Super-G",
+        "categories": "FIS Junior World Ski Championships, Training",
+        "description": "3 renn (Utfor, Super-G). Beste resultat: Topp 10 (8.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "downhill",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.89744,
+          45.64808
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-200",
+        "type": "ski",
+        "name": "Mont St Anne",
+        "period_label": "2013",
+        "race_count": 2,
+        "best_rank": 8,
+        "best_result": "Topp 10 (8.)",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "FIS Junior World Ski Championships",
+        "description": "2 renn (Storslalåm, Slalåm). Beste resultat: Topp 10 (8.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.82587,
+          52.47609
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-199",
+        "type": "ski",
+        "name": "Quebec",
+        "period_label": "2013",
+        "race_count": 1,
+        "best_rank": 3,
+        "best_result": "3. plass 🥉",
+        "disciplines": "Kombinasjon",
+        "categories": "FIS Junior World Ski Championships",
+        "description": "1 renn (Kombinasjon). Beste resultat: 3. plass 🥉.",
+        "tags": [
+          "alpint",
+          "fis",
+          "combined"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.66827,
+          42.57689
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-179",
+        "type": "ski",
+        "name": "Soldeu",
+        "period_label": "2013–2014",
+        "race_count": 4,
+        "best_rank": 45,
+        "best_result": "45. plass",
+        "disciplines": "Storslalåm, Super-G",
+        "categories": "European Cup",
+        "description": "4 renn (Storslalåm, Super-G). Beste resultat: 45. plass.",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.92234,
+          -12.09018
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-198",
+        "type": "ski",
+        "name": "La Molina",
+        "period_label": "2013",
+        "race_count": 1,
+        "best_rank": 34,
+        "best_result": "34. plass",
+        "disciplines": "Slalåm",
+        "categories": "European Cup",
+        "description": "1 renn (Slalåm). Beste resultat: 34. plass.",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          39.72311,
+          43.58548
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-102",
+        "type": "ski",
+        "name": "Sochi",
+        "period_label": "2013",
+        "race_count": 2,
+        "best_rank": 23,
+        "best_result": "Topp 30 (23.)",
+        "disciplines": "Storslalåm, Super-G",
+        "categories": "European Cup",
+        "description": "2 renn (Storslalåm, Super-G). Beste resultat: Topp 30 (23.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.90759,
+          45.46973
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-195",
+        "type": "ski",
+        "name": "Tignes",
+        "period_label": "2013",
+        "race_count": 1,
+        "best_rank": 15,
+        "best_result": "Topp 30 (15.)",
+        "disciplines": "Super-G",
+        "categories": "FIS",
+        "description": "1 renn (Super-G). Beste resultat: Topp 30 (15.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.6268,
+          46.13629
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-194",
+        "type": "ski",
+        "name": "Zinal",
+        "period_label": "2013",
+        "race_count": 1,
+        "best_rank": null,
+        "best_result": null,
+        "disciplines": "Storslalåm",
+        "categories": "FIS",
+        "description": "1 renn (Storslalåm).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.17705,
+          62.50252
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-192",
+        "type": "ski",
+        "name": "Klövsjö / Vemdalen",
+        "period_label": "2013",
+        "race_count": 1,
+        "best_rank": null,
+        "best_result": null,
+        "disciplines": "Slalåm",
+        "categories": "European Cup",
+        "description": "1 renn (Slalåm).",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.82702,
+          46.22699
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-189",
+        "type": "ski",
+        "name": "Madonna di Campiglio",
+        "period_label": "2013",
+        "race_count": 3,
+        "best_rank": 15,
+        "best_result": "Topp 30 (15.)",
+        "disciplines": "Utfor",
+        "categories": "European Cup, Training",
+        "description": "3 renn (Utfor). Beste resultat: Topp 30 (15.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "downhill"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.79632,
+          47.32396
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-187",
+        "type": "ski",
+        "name": "Zell am See",
+        "period_label": "2014",
+        "race_count": 1,
+        "best_rank": null,
+        "best_result": null,
+        "disciplines": "Slalåm",
+        "categories": "European Cup",
+        "description": "1 renn (Slalåm).",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.49971,
+          59.92896
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-183",
+        "type": "ski",
+        "name": "Bærum",
+        "period_label": "2014",
+        "race_count": 2,
+        "best_rank": 4,
+        "best_result": "Topp 10 (4.)",
+        "disciplines": "Slalåm",
+        "categories": "FIS",
+        "description": "2 renn (Slalåm). Beste resultat: Topp 10 (4.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.62701,
+          59.99177
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-182",
+        "type": "ski",
+        "name": "Wyller",
+        "period_label": "2014",
+        "race_count": 2,
+        "best_rank": 9,
+        "best_result": "Topp 10 (9.)",
+        "disciplines": "Storslalåm",
+        "categories": "FIS",
+        "description": "2 renn (Storslalåm). Beste resultat: Topp 10 (9.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.50374,
+          60.69727
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-178",
+        "type": "ski",
+        "name": "Ål",
+        "period_label": "2014",
+        "race_count": 5,
+        "best_rank": 3,
+        "best_result": "3. plass 🥉",
+        "disciplines": "Storslalåm, Superkombinasjon, Super-G",
+        "categories": "FIS",
+        "description": "5 renn (Storslalåm, Superkombinasjon, Super-G). Beste resultat: 3. plass 🥉.",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "super combined",
+          "super g"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          13.18702,
+          61.15445
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-177",
+        "type": "ski",
+        "name": "Saelen, Lindvallen",
+        "period_label": "2014",
+        "race_count": 2,
+        "best_rank": 9,
+        "best_result": "Topp 10 (9.)",
+        "disciplines": "Storslalåm",
+        "categories": "FIS",
+        "description": "2 renn (Storslalåm). Beste resultat: Topp 10 (9.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.6573,
+          40.58075
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-173",
+        "type": "ski",
+        "name": "Snowbird, UT",
+        "period_label": "2015",
+        "race_count": 2,
+        "best_rank": 2,
+        "best_result": "2. plass 🥈",
+        "disciplines": "Slalåm",
+        "categories": "FIS",
+        "description": "2 renn (Slalåm). Beste resultat: 2. plass 🥈.",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.498,
+          40.64609
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-172",
+        "type": "ski",
+        "name": "Park City, UT",
+        "period_label": "2015",
+        "race_count": 4,
+        "best_rank": 4,
+        "best_result": "Topp 10 (4.)",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "FIS, University",
+        "description": "4 renn (Storslalåm, Slalåm). Beste resultat: Topp 10 (4.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -105.58292,
+          39.95692
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-171",
+        "type": "ski",
+        "name": "Eldora, Colorado",
+        "period_label": "2015",
+        "race_count": 3,
+        "best_rank": 10,
+        "best_result": "Topp 10 (10.)",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "University",
+        "description": "3 renn (Storslalåm, Slalåm). Beste resultat: Topp 10 (10.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -105.40696,
+          36.70656
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-162",
+        "type": "ski",
+        "name": "Red River, NM",
+        "period_label": "2015–2016",
+        "race_count": 4,
+        "best_rank": 12,
+        "best_result": "Topp 30 (12.)",
+        "disciplines": "Slalåm",
+        "categories": "University",
+        "description": "4 renn (Slalåm). Beste resultat: Topp 30 (12.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -149.10912,
+          60.96082
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-170",
+        "type": "ski",
+        "name": "Alyeska, AK",
+        "period_label": "2015",
+        "race_count": 3,
+        "best_rank": 7,
+        "best_result": "Topp 10 (7.)",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "FIS, University",
+        "description": "3 renn (Storslalåm, Slalåm). Beste resultat: Topp 10 (7.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -114.3531,
+          43.69622
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-169",
+        "type": "ski",
+        "name": "Sun Valley, ID",
+        "period_label": "2015",
+        "race_count": 3,
+        "best_rank": 1,
+        "best_result": "1. plass 🥇",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "FIS",
+        "description": "3 renn (Storslalåm, Slalåm). Beste resultat: 1. plass 🥇.",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -110.76181,
+          43.47996
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-168",
+        "type": "ski",
+        "name": "Jackson, WY",
+        "period_label": "2015",
+        "race_count": 2,
+        "best_rank": 9,
+        "best_result": "Topp 10 (9.)",
+        "disciplines": "Slalåm",
+        "categories": "Nor-Am Cup",
+        "description": "2 renn (Slalåm). Beste resultat: Topp 10 (9.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -106.16289,
+          39.47809
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-167",
+        "type": "ski",
+        "name": "Copper Mountain, CO",
+        "period_label": "2015",
+        "race_count": 2,
+        "best_rank": 38,
+        "best_result": "38. plass",
+        "disciplines": "Storslalåm",
+        "categories": "Nor-Am Cup",
+        "description": "2 renn (Storslalåm). Beste resultat: 38. plass.",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -51.8574,
+          -21.36117
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-148",
+        "type": "ski",
+        "name": "Panorama",
+        "period_label": "2015",
+        "race_count": 4,
+        "best_rank": 6,
+        "best_result": "Topp 10 (6.)",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "Nor-Am Cup",
+        "description": "4 renn (Storslalåm, Slalåm). Beste resultat: Topp 10 (6.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.5624,
+          40.65415
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-165",
+        "type": "ski",
+        "name": "Park City Mountain Resort, UT",
+        "period_label": "2016",
+        "race_count": 2,
+        "best_rank": 14,
+        "best_result": "Topp 30 (14.)",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "FIS, University",
+        "description": "2 renn (Storslalåm, Slalåm). Beste resultat: Topp 30 (14.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.8038,
+          40.63306
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-166",
+        "type": "ski",
+        "name": "Snowbird Ski Resort, UT",
+        "period_label": "2016",
+        "race_count": 1,
+        "best_rank": 13,
+        "best_result": "Topp 30 (13.)",
+        "disciplines": "Slalåm",
+        "categories": "FIS",
+        "description": "1 renn (Slalåm). Beste resultat: Topp 30 (13.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.41119,
+          45.28121
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-164",
+        "type": "ski",
+        "name": "Big Sky Resort, MT",
+        "period_label": "2016",
+        "race_count": 3,
+        "best_rank": 5,
+        "best_result": "Topp 10 (5.)",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "University",
+        "description": "3 renn (Storslalåm, Slalåm). Beste resultat: Topp 10 (5.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -106.83173,
+          40.4848
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-163",
+        "type": "ski",
+        "name": "Steamboat Springs, CO",
+        "period_label": "2016",
+        "race_count": 3,
+        "best_rank": 1,
+        "best_result": "1. plass 🥇",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "University",
+        "description": "3 renn (Storslalåm, Slalåm). Beste resultat: 1. plass 🥇.",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -114.3531,
+          43.69622
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-161",
+        "type": "ski",
+        "name": "Sun Valley Resort",
+        "period_label": "2016",
+        "race_count": 2,
+        "best_rank": 15,
+        "best_result": "Topp 30 (15.)",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "National Championships",
+        "description": "2 renn (Storslalåm, Slalåm). Beste resultat: Topp 30 (15.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.41119,
+          45.28121
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-159",
+        "type": "ski",
+        "name": "Big Sky Resort",
+        "period_label": "2017",
+        "race_count": 3,
+        "best_rank": 4,
+        "best_result": "Topp 10 (4.)",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "University",
+        "description": "3 renn (Storslalåm, Slalåm). Beste resultat: Topp 10 (4.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.86525,
+          41.20037
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-158",
+        "type": "ski",
+        "name": "Snowbasin Resort",
+        "period_label": "2017",
+        "race_count": 3,
+        "best_rank": 8,
+        "best_result": "Topp 10 (8.)",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "University",
+        "description": "3 renn (Storslalåm, Slalåm). Beste resultat: Topp 10 (8.).",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -149.09856,
+          60.9703
+        ]
+      },
+      "properties": {
+        "id": "ski-venue-157",
+        "type": "ski",
+        "name": "Alyeska Resort",
+        "period_label": "2017",
+        "race_count": 4,
+        "best_rank": 3,
+        "best_result": "3. plass 🥉",
+        "disciplines": "Storslalåm, Slalåm",
+        "categories": "University",
+        "description": "4 renn (Storslalåm, Slalåm). Beste resultat: 3. plass 🥉.",
+        "tags": [
+          "alpint",
+          "fis",
+          "giant slalom",
+          "slalom"
+        ],
+        "urls": []
+      }
+    }
+  ]
+}
