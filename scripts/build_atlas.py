@@ -1,0 +1,293 @@
+"""
+Bygg atlas-vitae/data/atlas.json — den kanoniske datakilden kartet rendrer.
+
+Spine: Karriere/karriere_lokasjoner.geojson (committet, 24 features, rikt norsk
+skjema med alle 15 oppdragene). Vi LESER den committede filen — ingen Python-import
+på tvers av repoer.
+
+På toppen av spinen:
+  - PORTRETT-EKSTRAER  : fødested, bosted og gartnervikar-jobben (finnes kun i den
+                         opprinnelige prototypen data/atlas.json, ikke i Karriere).
+  - ENRICH             : rikere beskrivelser + urls portet fra prototypen for de
+                         overlappende oppføringene (NCAA-honnør, lærlingansvar osv.).
+  - Beregnede felt     : sektor, normalisert oppdragstype, logo-slug.
+
+Dublett-/kollisjonsregel (KRITISK): aldri dedupe på koordinat. Gartnervikar
+Rikshospitalet (2010–2011) og oppdraget «Nye Rikshospitalet» (2023–) ligger nær
+hverandre — begge skal overleve som egne punkter.
+
+Kjør fra hvor som helst:  python3 atlas-vitae/scripts/build_atlas.py
+"""
+
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+KARRIERE_SRC = HERE / "../../Karriere/karriere_lokasjoner.geojson"
+OUT_PATH = HERE / "../data/atlas.json"
+
+# ---------------------------------------------------------------------------
+# Sektor pr. oppdrag (B4 — bekreftes av ENB).
+#   Domene = hva som bygges/undersøkes, ikke fagdisiplin.
+# ---------------------------------------------------------------------------
+SEKTOR_PR_ID = {
+    "P01": "bygg",        # Nye Rikshospitalet (sykehus)
+    "P02": "energi",      # Øvre Vinstra trafostasjon
+    "P03": "energi",      # Nore transformatorstasjon
+    "P04": "bygg",        # Skårerbyen BT 7/8 – rig (boligbygg)
+    "P05": "samferdsel",  # E6 Moelv–Roterud
+    "P06": "samferdsel",  # Tangenvika jernbanebru
+    "P07": "bygg",        # Refstad flerbrukshall
+    "P08": "VA",          # Vannledning Sandvika–Fornebu
+    "P09": "samferdsel",  # Tussebekken bru
+    "P10": "samferdsel",  # Kirkebyveien bru
+    "P11": "bygg",        # Grunnundersøkelser Krødsherad samfunnshus
+    "P12": "VA",          # Grunnundersøkelser MOVAR vannledning
+    "P13": "geofare",     # Kvikkleireskred Kråkneset
+    "P14": "bygg",        # Høn Landås – infrastruktur boligutbygging  (UAVKLART, jf. B4)
+    "P15": "samferdsel",  # Little Cottonwood Canyon mobilitetsstudie
+}
+
+# ---------------------------------------------------------------------------
+# Normaliser fritekst-type_oppdrag → 5 bøtter for oppdragstype-visningen.
+# ---------------------------------------------------------------------------
+OPPDRAGSTYPE_NORM = {
+    "Detaljprosjektering": "Detaljprosjektering",
+    "Forprosjekt og detaljprosjektering": "Detaljprosjektering",
+    "Forprosjekt": "Forprosjekt",
+    "Forprosjekt / mulighetsstudie": "Forprosjekt",
+    "Detaljreguleringsplan med KU": "Reguleringsplan",
+    "Grunnundersøkelser": "Grunnundersøkelser",
+    "Forskning og utvikling": "FoU",
+}
+
+# ---------------------------------------------------------------------------
+# Logo-slug pr. oppdragsgiver (assets/logos/<slug>.png — kan mangle, da fallback).
+# ---------------------------------------------------------------------------
+LOGO_PR_OPPDRAGSGIVER = {
+    "Sykehusbygg HF": "sykehusbygg",
+    "Statnett SF": "statnett",
+    "Veidekke Bygg AS": "veidekke",
+    "Nye Veier AS": "nye-veier",
+    "Bane NOR SF": "banenor",
+    "Oslobygg KF": "oslobygg",
+    "Bærum kommune": "baerum-kommune",
+    "Nordre Follo kommune": "nordre-follo",
+    "Krødsherad kommune": "krodsherad",
+    "MOVAR IKS": "movar",
+    "Selvaag Bolig Landås AS": "selvaag",
+    "Utah Department of Transportation (UDOT)": "udot",
+    "Faggruppe Kvikkleireskredet på Kråkneset": None,
+}
+
+# ---------------------------------------------------------------------------
+# Enrichment portet fra prototypen data/atlas.json, nøklet på Karriere-id.
+#   beskrivelse (valgfri) overstyrer; urls legges til.
+# ---------------------------------------------------------------------------
+ENRICH = {
+    "U01": {  # NTNU
+        "urls": ["https://www.ntnu.no/studier/mtbygg"],
+    },
+    "U02": {  # University of Utah — port NCAA-innholdet
+        "beskrivelse": (
+            "B.Sc. Civil and Environmental Engineering, vekt på konstruksjon. "
+            "Konkurrerte på Utah Ski Team (NCAA Division I / RMISA) i alpine grener "
+            "t.o.m. 2017. 2015 All-American, storslalåm, NCAA Championships (6. plass). "
+            "National Collegiate All-Academic Ski Team."
+        ),
+        "urls": ["https://www.utah.edu", "https://utahutes.com/sports/alpine-skiing"],
+    },
+    "U03": {  # Dønski VGS
+        "urls": ["https://www.donski.vgs.no"],
+    },
+    "A01": {"urls": ["https://www.multiconsult.no"]},  # Multiconsult fast
+    "A02": {"urls": ["https://www.cowi.com/no"]},      # Cowi
+    "A03": {  # Heming Alpin — port U14-detalj
+        "beskrivelse": "Alpintrener for juniorgruppe U14 ved siden av studier.",
+        "urls": ["https://www.heming.no"],
+    },
+    "A04": {"urls": ["https://www.multiconsult.no"]},  # Multiconsult sommervikar
+    "A05": {  # Arnesen Frøhaug — port lærling-/forskalingsdetalj
+        "beskrivelse": (
+            "Betongarbeider med forskaling, armering og støp. Sommerjobb 2017, "
+            "deretter fast ansatt 2018–2019. Ansvar for to lærlinger."
+        ),
+        "urls": ["https://www.arnesenfrohaug.no"],
+    },
+    "A06": {"urls": ["https://utahutes.com/sports/alpine-skiing"]},  # Utah Ski Team
+}
+
+# ---------------------------------------------------------------------------
+# Portrett-ekstraer — finnes kun i prototypen, ikke i Karriere-kilden.
+#   Kanonisk norsk skjema. Lon/lat fra prototypen data/atlas.json.
+# ---------------------------------------------------------------------------
+PORTRETT_EKSTRAER = [
+    {
+        "id": "F01",
+        "kategori": "fødested",
+        "navn": "Lommedalen skisenter",
+        "sted": "Lommedalen, Bærum",
+        "land": "Norge",
+        "lon": 10.4787,
+        "lat": 59.9547,
+        "start": None,          # fødselsår ikke i datakilden; håndteres som opprinnelse
+        "slutt": None,
+        "oppdragsgiver": None,
+        "arbeidsgiver": None,
+        "rolle": None,
+        "type_oppdrag": None,
+        "beskrivelse": "Fødested. Oppvekst i Lommedalen med tilhørighet i Lommedalens IL alpinklubb.",
+        "urls": [],
+    },
+    {
+        "id": "B01",
+        "kategori": "bosted",
+        "navn": "Gjettum, Bærum",
+        "sted": "Gjettum, Bærum",
+        "land": "Norge",
+        "lon": 10.489,
+        "lat": 59.906,
+        "start": 2022,
+        "slutt": None,
+        "oppdragsgiver": None,
+        "arbeidsgiver": None,
+        "rolle": None,
+        "type_oppdrag": None,
+        "beskrivelse": "Nåværende bosted.",
+        "urls": [],
+    },
+    {
+        # Ungdomsjobb — bevisst navngitt for å skille den fra oppdraget «Nye Rikshospitalet».
+        "id": "A07",
+        "kategori": "arbeidsplass",
+        "navn": "Rikshospitalet (gartnervikar)",
+        "sted": "Oslo",
+        "land": "Norge",
+        "lon": 10.715,
+        "lat": 59.952,
+        "start": 2010,
+        "slutt": 2011,
+        "oppdragsgiver": None,
+        "arbeidsgiver": "Oslo universitetssykehus",
+        "rolle": "Gartnervikar",
+        "type_oppdrag": None,
+        "beskrivelse": "Deltidsarbeid som gartnervikar ved Rikshospitalet i 2010 og 2011.",
+        "urls": ["https://www.oslo-universitetssykehus.no"],
+    },
+]
+
+
+def kanonisk_properties(p: dict) -> dict:
+    """Bygg kanonisk properties-objekt fra et Karriere-properties-dict."""
+    fid = p["id"]
+    kategori = p["kategori"]
+    er_prosjekt = kategori == "prosjekt"
+
+    enrich = ENRICH.get(fid, {})
+    beskrivelse = enrich.get("beskrivelse", p.get("beskrivelse"))
+    urls = list(enrich.get("urls", []))
+
+    oppdragstype = None
+    if er_prosjekt:
+        raw = p.get("type_oppdrag")
+        oppdragstype = OPPDRAGSTYPE_NORM.get(raw, raw)
+
+    return {
+        "id":            fid,
+        "kategori":      kategori,
+        "navn":          p["navn"],
+        "sted":          p.get("sted"),
+        "land":          p.get("land"),
+        "start":         p.get("start"),
+        "slutt":         p.get("slutt"),
+        "sektor":        SEKTOR_PR_ID.get(fid) if er_prosjekt else None,
+        "oppdragstype":  oppdragstype,
+        "oppdragsgiver": p.get("oppdragsgiver"),
+        "arbeidsgiver":  p.get("arbeidsgiver"),
+        "rolle":         p.get("rolle"),
+        "beskrivelse":   beskrivelse,
+        "urls":          urls,
+        "logo":          LOGO_PR_OPPDRAGSGIVER.get(p.get("oppdragsgiver")) if er_prosjekt else None,
+        "needs_review":  False,
+    }
+
+
+def ekstra_properties(loc: dict) -> dict:
+    """Bygg kanonisk properties fra en PORTRETT_EKSTRAER-record."""
+    return {
+        "id":            loc["id"],
+        "kategori":      loc["kategori"],
+        "navn":          loc["navn"],
+        "sted":          loc["sted"],
+        "land":          loc["land"],
+        "start":         loc["start"],
+        "slutt":         loc["slutt"],
+        "sektor":        None,
+        "oppdragstype":  None,
+        "oppdragsgiver": loc["oppdragsgiver"],
+        "arbeidsgiver":  loc["arbeidsgiver"],
+        "rolle":         loc["rolle"],
+        "beskrivelse":   loc["beskrivelse"],
+        "urls":          list(loc["urls"]),
+        "logo":          None,
+        "needs_review":  False,
+    }
+
+
+def bygg() -> dict:
+    spine = json.loads(KARRIERE_SRC.read_text(encoding="utf-8"))
+    features = []
+
+    # 1) Spine fra Karriere (beholder geometri, kanoniserer properties).
+    for f in spine["features"]:
+        features.append({
+            "type": "Feature",
+            "geometry": f["geometry"],
+            "properties": kanonisk_properties(f["properties"]),
+        })
+
+    # 2) Portrett-ekstraer.
+    for loc in PORTRETT_EKSTRAER:
+        features.append({
+            "type": "Feature",
+            "geometry": {"type": "Point", "coordinates": [loc["lon"], loc["lat"]]},
+            "properties": ekstra_properties(loc),
+        })
+
+    return {
+        "type": "FeatureCollection",
+        "name": "Endre Bjertness – Atlas Vitae",
+        "crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}},
+        "features": features,
+    }
+
+
+def main():
+    geojson = bygg()
+    OUT_PATH.write_text(json.dumps(geojson, ensure_ascii=False, indent=2), encoding="utf-8")
+    feats = geojson["features"]
+
+    # ── Oppsummering + verifisering ─────────────────────────────────────────
+    from collections import Counter
+    kat = Counter(f["properties"]["kategori"] for f in feats)
+    sek = Counter(f["properties"]["sektor"] for f in feats if f["properties"]["sektor"])
+
+    print(f"Skrev {len(feats)} features til {OUT_PATH.name}")
+    print("  Kategori:", dict(kat))
+    print("  Sektor:  ", dict(sek))
+
+    # Verifiser kollisjonsregelen: begge Rikshospitalet-punktene finnes.
+    riks = [f["properties"]["navn"] for f in feats if "Rikshospitalet" in f["properties"]["navn"]]
+    print("  Rikshospitalet-punkter:", riks)
+    assert len(riks) == 2, "FEIL: forventet både gartnervikar og oppdrag-Rikshospitalet"
+
+    # Verifiser at alle oppdrag har sektor + oppdragstype.
+    mangler = [f["properties"]["id"] for f in feats
+               if f["properties"]["kategori"] == "prosjekt"
+               and (not f["properties"]["sektor"] or not f["properties"]["oppdragstype"])]
+    assert not mangler, f"FEIL: oppdrag uten sektor/oppdragstype: {mangler}"
+    print("  Alle oppdrag har sektor + oppdragstype ✓")
+
+
+if __name__ == "__main__":
+    main()
