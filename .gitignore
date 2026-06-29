@@ -1,2 +1,8 @@
 data/map.geojson
 data/map_1.geojson
+
+# Strava-eksport — rådata med treningsspor (inkl. hjemmeadresse). Aldri commit.
+strava_export/*
+!strava_export/README.md
+# Lokale personvernsoner (kan inneholde private koordinater).
+scripts/heatmap_config.json

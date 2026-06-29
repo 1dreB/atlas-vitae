@@ -32,5 +32,18 @@ Repo: `github.com/1dreB/atlas-vitae` (public — kreves for Pages på gratis pla
 Aktiver under: Settings → Pages → Deploy from branch → main → / (root)
 URL: `https://1dreB.github.io/atlas-vitae/`
 
+## Heatmap (treningsspor)
+Eget på/av-lag (`🔥 Treningsspor`, oransje) ved siden av ski-toggle. Vektet
+punkt-heatmap (MapLibre `type: 'heatmap'`) bygget av egen Strava-bulk-eksport.
+
+- **Kilde:** Strava bulk-eksport (Settings → My Account → Download). IKKE API-et:
+  Strava-API-avtalen (11. nov. 2024) forbyr å vise en brukers data til andre i et
+  offentlig heatmap. Bulk-eksport av egne data er ikke omfattet.
+- **Bygg:** `python3 scripts/build_heatmap.py` leser `strava_export/`
+  (gitignored) → `data/heatmap.json`. GPX/TCX via stdlib; FIT krever `fitparse`.
+- **Personvern:** scriptet klipper bort alle punkter innenfor 400 m av bosted i
+  `atlas.json`. Ekstra soner i `scripts/heatmap_config.json` (gitignored).
+- Kartet laster `data/heatmap.json` valgfritt; mangler den, skjules knappen.
+
 ## Pipeline (fremtidig)
 Ski-data kan genereres fra everymap-pipeline og injectes i ATLAS_DATA.
