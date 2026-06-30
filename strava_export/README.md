@@ -10,8 +10,13 @@ heatmap-laget av treningssporene.
 3. Du får en e-post med en zip (kan ta noen timer).
 4. Pakk ut og legg `activities/`-mappa (eller bare filene) her inne.
 
-Filene er `.gpx`, `.tcx` eller `.fit(.gz)`. GPX/TCX leses rett ut; FIT krever
-`pip install fitparse`.
+Filene er `.gpx`, `.tcx` eller `.fit(.gz)`. De fleste Strava-filer er `.fit.gz`
+(binært) og krever `fitparse`. Bruk et venv (system-Python mangler ofte pip):
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install fitparse
+```
 
 ## Personvern
 
@@ -33,7 +38,9 @@ Filene er `.gpx`, `.tcx` eller `.fit(.gz)`. GPX/TCX leses rett ut; FIT krever
 ## Bygg
 
 ```bash
-python3 scripts/build_heatmap.py
+.venv/bin/python scripts/build_heatmap.py
 ```
 
-Skriver `data/heatmap.json` — det eneste som committes og lastes av kartet.
+Skriver `data/heatmap.json` (kompakt `[lon,lat,n]`-format) — det eneste som
+committes og lastes av kartet. Første kjøring tar ~12 min (FIT-parsing) og
+bygger en cache; senere kjøringer går på sekunder.

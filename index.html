@@ -279,19 +279,35 @@
         if (skiData) map.addSource('ski', { type: 'geojson', data: skiData });
 
         // Heatmap-lag FØRST → markører tegnes oppå glødene.
-        if (heatmapData) {
-          map.addSource('heatmap', { type: 'geojson', data: heatmapData });
+        // Kompakt format fra build_heatmap.py: { points: [[lon,lat,n], …] }.
+        // Vi bygger GeoJSON her i nettleseren (mye mindre fil enn rå Feature-objekter).
+        const heatmapFC = heatmapData && heatmapData.points ? {
+          type: 'FeatureCollection',
+          features: heatmapData.points.map(p => ({
+            type: 'Feature',
+            geometry: { type: 'Point', coordinates: [p[0], p[1]] },
+            properties: { n: p[2] },
+          })),
+        } : null;
+        if (heatmapFC) {
+          map.addSource('heatmap', { type: 'geojson', data: heatmapFC });
           map.addLayer({
             id: 'view-heatmap',
             type: 'heatmap',
             source: 'heatmap',
             layout: { 'visibility': 'none' },
             paint: {
-              // Vekt fra antall passeringer (property "n").
-              'heatmap-weight': ['interpolate', ['linear'], ['get', 'n'], 1, 0.4, 5, 0.8, 20, 1],
-              // Sterkere glød jo lenger inn man zoomer.
-              'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 4, 1, 14, 3],
-              'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 4, 2, 9, 6, 13, 14, 16, 26],
+              // Vekt fra antall passeringer (property "n"). Kraftig høyreskjev
+              // fordeling (median ~7, maks ~5000) → kurve som sprer dynamikken.
+              'heatmap-weight': ['interpolate', ['linear'], ['get', 'n'],
+                1, 0.15, 7, 0.35, 34, 0.6, 100, 0.85, 300, 1],
+              // Flat intensitet — unngår utblåsing i tette områder.
+              'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 4, 1, 14, 1.4],
+              // Radius holdes LAV gjennom z4–z12 (mange punkter synlige → overdraw-
+              // kost) og vokser først ved z14+ der få punkter gjenstår. Synlig
+              // allerede ved lav zoom, men uten å kvele GPU-en over tette Oslo.
+              'heatmap-radius': ['interpolate', ['linear'], ['zoom'],
+                4, 6, 8, 6, 11, 7, 14, 11, 17, 22],
               'heatmap-opacity': 0.82,
               'heatmap-color': ['interpolate', ['linear'], ['heatmap-density'],
                 0,    'rgba(0,0,0,0)',
@@ -339,7 +355,7 @@
           attachPopup('view-ski');
         }
 
-        if (heatmapData) document.getElementById('heatmap-toggle').hidden = false;
+        if (heatmapFC) document.getElementById('heatmap-toggle').hidden = false;
 
         buildSwitcher();
         renderLegend();

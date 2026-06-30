@@ -36,11 +36,15 @@ HERE = Path(__file__).resolve().parent
 INPUT_DIR = HERE / "../strava_export"
 ATLAS_PATH = HERE / "../data/atlas.json"
 CONFIG_PATH = HERE / "heatmap_config.json"        # valgfri, gitignored
+CACHE_PATH = INPUT_DIR / ".tracks_cache.json.gz"  # parse-cache (gitignored)
 OUT_PATH = HERE / "../data/heatmap.json"
 
 # ── Parametre ───────────────────────────────────────────────────────────────
+# 60 m hele verden: ~126k punkter, ~2,4 MB. FIT-parsing er treg (~12 min for
+# ~1000 aktiviteter), så vi cacher de parsede sporene i .tracks_cache.json.gz —
+# endrer du GRID_M/soner senere, bygges output på sekunder fra cachen.
 CLIP_RADIUS_M = 400      # personvern-radius rundt bosted/ekstra soner (meter)
-GRID_M = 15              # rutenett-cellestørrelse (meter) — bestemmer oppløsning
+GRID_M = 60              # rutenett-cellestørrelse (meter) — bestemmer oppløsning
 STEP_M = GRID_M          # interpoleringssteg langs sporet (meter)
 COORD_DECIMALS = 5       # ~1 m presisjon; holder filstørrelsen nede
 MAX_SEGMENT_M = 500      # hopp over interpolering over urealistiske GPS-hopp
@@ -210,23 +214,69 @@ def bin_tracks(tracks, zones):
                         if in_clip_zone(ilon, ilat, zones):
                             clipped += 1
                             continue
-                        _add_cell(grid, ilon, ilat)
+                        grid[_cell_key(ilon, ilat)] += 1
             else:
                 if in_clip_zone(lon, lat, zones):
                     clipped += 1
                 else:
-                    _add_cell(grid, lon, lat)
+                    grid[_cell_key(lon, lat)] += 1
             prev = (lon, lat)
     return grid, clipped
 
 
-def _add_cell(grid, lon, lat):
-    # rutenett-celle: meter-rutenett projisert tilbake til grader
+# Rutenett: snapp breddegrad FØRST, beregn så dlon fra den snappede raden, så
+# alle punkter i samme rad deler samme lengdegrad-rutenett (ellers forskyves
+# kolonnegrensene per punkt og samme celle splittes i mange nøkler). Nøkkel =
+# heltalls (rad, kolonne) — ingen flyttalls-avrundingsfeil.
+def _cell_key(lon, lat):
     dlat = GRID_M / M_PER_DEG_LAT
-    dlon = GRID_M / m_per_deg_lon(lat)
-    clat = round(lat / dlat) * dlat
-    clon = round(lon / dlon) * dlon
-    grid[(round(clon, COORD_DECIMALS), round(clat, COORD_DECIMALS))] += 1
+    row = round(lat / dlat)
+    dlon = GRID_M / m_per_deg_lon(row * dlat)
+    col = round(lon / dlon)
+    return (row, col)
+
+
+def _cell_center(row, col):
+    dlat = GRID_M / M_PER_DEG_LAT
+    clat = row * dlat
+    dlon = GRID_M / m_per_deg_lon(clat)
+    return col * dlon, clat
+
+
+# ── Parse-cache: FIT-parsing er treg, så vi mellomlagrer de parsede sporene ───
+def cache_is_fresh():
+    """Cachen er gyldig hvis den finnes og er nyere enn alle aktivitetsfiler."""
+    if not CACHE_PATH.exists():
+        return False
+    cache_mtime = CACHE_PATH.stat().st_mtime
+    for p in INPUT_DIR.rglob("*"):
+        if p.is_file() and p != CACHE_PATH and p.stat().st_mtime > cache_mtime:
+            return False
+    return True
+
+
+def load_or_parse_tracks():
+    if cache_is_fresh():
+        print(f"Laster parse-cache {CACHE_PATH.name} (slipper FIT-parsing) …")
+        with gzip.open(CACHE_PATH, "rt") as fh:
+            tracks = json.load(fh)
+        print(f"  {len(tracks)} spor fra cache")
+        return [[tuple(pt) for pt in t] for t in tracks]
+
+    print(f"Leser spor fra {INPUT_DIR.resolve()} (bygger cache) …")
+    tracks, counts, fit_missing = load_tracks(INPUT_DIR)
+    n_pts = sum(len(t) for t in tracks)
+    print(f"  {len(tracks)} spor, {n_pts} rå GPS-punkter ({dict(counts)})")
+    if fit_missing:
+        print("  ⚠ Noen .fit-filer ble hoppet over (pip install fitparse "
+              "for å ta dem med).")
+    # Skriv cache (koordinater rundet til 5 desimaler ≈ 1 m for å spare plass).
+    rounded = [[[round(lo, 5), round(la, 5)] for lo, la in t] for t in tracks]
+    with gzip.open(CACHE_PATH, "wt") as fh:
+        json.dump(rounded, fh, separators=(",", ":"))
+    print(f"  cache skrevet: {CACHE_PATH.name} "
+          f"({CACHE_PATH.stat().st_size / 1048576:.0f} MB)")
+    return tracks
 
 
 def build():
@@ -235,15 +285,7 @@ def build():
         print("→ Last ned Strava-arkivet ditt og pakk activities/ inn hit.")
         sys.exit(1)
 
-    print(f"Leser spor fra {INPUT_DIR.resolve()} …")
-    tracks, counts, fit_missing = load_tracks(INPUT_DIR)
-    n_pts = sum(len(t) for t in tracks)
-    print(f"  {len(tracks)} spor, {n_pts} rå GPS-punkter "
-          f"({dict(counts)})")
-
-    if fit_missing:
-        print("  ⚠ Noen .fit-filer ble hoppet over (pip install fitparse "
-              "for å ta dem med).")
+    tracks = load_or_parse_tracks()
 
     zones = load_clip_zones()
     print(f"  {len(zones)} personvernsone(r) (radius {CLIP_RADIUS_M} m) "
@@ -253,19 +295,19 @@ def build():
     print(f"  klippet bort {clipped} punkter nær bosted/soner")
     print(f"  {len(grid)} rutenett-celler (cellestørrelse {GRID_M} m)")
 
-    features = [
-        {
-            "type": "Feature",
-            "geometry": {"type": "Point", "coordinates": [lon, lat]},
-            "properties": {"n": n},
-        }
-        for (lon, lat), n in grid.items()
-    ]
-    fc = {"type": "FeatureCollection", "features": features}
+    # Kompakt format: [lon, lat, n] med 4 desimaler. Kartet bygger GeoJSON i
+    # nettleseren — ~4× mindre fil enn fulle Feature-objekter.
+    points = []
+    for (row, col), n in grid.items():
+        clon, clat = _cell_center(row, col)
+        points.append([round(clon, 4), round(clat, 4), n])
+    max_n = max((p[2] for p in points), default=0)
+    out = {"grid_m": GRID_M, "max_n": max_n, "points": points}
 
-    OUT_PATH.write_text(json.dumps(fc, separators=(",", ":")))
+    OUT_PATH.write_text(json.dumps(out, separators=(",", ":")))
     kb = OUT_PATH.stat().st_size / 1024
-    print(f"✓ Skrev {OUT_PATH.resolve()} ({kb:.0f} kB, {len(features)} punkter)")
+    print(f"✓ Skrev {OUT_PATH.resolve()} "
+          f"({kb / 1024:.1f} MB, {len(points)} punkter, max_n={max_n})")
 
 
 if __name__ == "__main__":
