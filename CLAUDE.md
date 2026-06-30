@@ -39,10 +39,21 @@ punkt-heatmap (MapLibre `type: 'heatmap'`) bygget av egen Strava-bulk-eksport.
 - **Kilde:** Strava bulk-eksport (Settings → My Account → Download). IKKE API-et:
   Strava-API-avtalen (11. nov. 2024) forbyr å vise en brukers data til andre i et
   offentlig heatmap. Bulk-eksport av egne data er ikke omfattet.
-- **Bygg:** `python3 scripts/build_heatmap.py` leser `strava_export/`
-  (gitignored) → `data/heatmap.json`. GPX/TCX via stdlib; FIT krever `fitparse`.
+- **Bygg:** `.venv/bin/python scripts/build_heatmap.py` leser `strava_export/`
+  (gitignored) → `data/heatmap.json`. GPX/TCX via stdlib; FIT (de fleste Strava-
+  filer) krever `fitparse` → eget venv: `python3 -m venv .venv && .venv/bin/pip
+  install fitparse`.
+- **Parse-cache:** FIT-parsing tar ~12 min for ~1000 aktiviteter. Scriptet cacher
+  parsede spor i `strava_export/.tracks_cache.json.gz` (gitignored) — endrer du
+  `GRID_M` eller soner, bygges output på sekunder. Cachen forkastes automatisk når
+  nye aktivitetsfiler legges til.
+- **Format:** kompakt `{grid_m, max_n, points:[[lon,lat,n],…]}` (~4× mindre enn
+  GeoJSON); kartet bygger FeatureCollection i nettleseren. 60 m rutenett, hele
+  verden ≈ 126k punkter / 2,4 MB (~0,6 MB gzip over nett).
 - **Personvern:** scriptet klipper bort alle punkter innenfor 400 m av bosted i
-  `atlas.json`. Ekstra soner i `scripts/heatmap_config.json` (gitignored).
+  `atlas.json` + soner i `scripts/heatmap_config.json` (gitignored). Merk:
+  Strava-bulk-eksport gir originalsporene UTEN privacy-zone-filteret — vi må
+  klippe selv.
 - Kartet laster `data/heatmap.json` valgfritt; mangler den, skjules knappen.
 
 ## Pipeline (fremtidig)
