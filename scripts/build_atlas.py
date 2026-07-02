@@ -115,6 +115,33 @@ ENRICH = {
         "urls": ["https://www.arnesenfrohaug.no"],
     },
     "A06": {"urls": ["https://utahutes.com/sports/alpine-skiing"]},  # Utah Ski Team
+
+    # Prosjekter — autoritative offentlige prosjektsider (verifisert live 2026-07).
+    # Lar prosjekter uten en ren offentlig side stå uten lenke (P02, P07–P12, P14).
+    "P01": {  # Nye Rikshospitalet — Sykehusbygg HF
+        "urls": ["https://www.sykehusbygg.no/byggeprosjekt/prosjekter-i-helse-sor-ost-rhf/nye-rikshospitalet/"],
+    },
+    "P03": {  # Nore transformatorstasjon — Statnett
+        "urls": ["https://www.statnett.no/vare-prosjekter/region-ost/nore-transformatorstasjon/"],
+    },
+    "P04": {  # Skårerbyen BT7/8 — Selvaag Bolig (utbygger)
+        "urls": ["https://www.selvaagbolig.no/akershus/skarerbyen/"],
+    },
+    "P05": {  # E6 Moelv–Roterud — Nye Veier + medvirkningsportal
+        "urls": [
+            "https://www.nyeveier.no/strekninger/innlandet/e6-moelv-roterud/",
+            "https://e6mr.no/",
+        ],
+    },
+    "P06": {  # Tangenvika jernbanebru / dobbeltspor Stange — Bane NOR
+        "urls": ["https://www.banenor.no/prosjekter/alle-prosjekter/dobbeltspor-gjennom-stange-kommune/"],
+    },
+    "P13": {  # Kvikkleireskredet på Kråknes, Alta — NVE ekstern granskingsrapport
+        "urls": ["https://publikasjoner.nve.no/eksternrapport/2021/eksternrapport2021_04.pdf"],
+    },
+    "P15": {  # Little Cottonwood Canyon — UDOT offisiell EIS-side
+        "urls": ["https://littlecottonwoodeis.udot.utah.gov/"],
+    },
 }
 
 # ---------------------------------------------------------------------------
