@@ -2,6 +2,10 @@
 
 Interactive resume map — livshistorie som kart. Lenkes fra LinkedIn-profil.
 
+## Arbeidsflyt (ENB)
+- **Modell:** ENB foretrekker **Fable**-modellen for arbeid i dette repoet
+  (2026-07-02). Minn ENB på det ved oppstart av arbeid her — bytt med `/model`.
+
 ## Tech stack
 - MapLibre GL JS (CDN) — WebGL vector map
 - OpenFreeMap tiles (`tiles.openfreemap.org/styles/liberty`) — ingen API-nøkkel
