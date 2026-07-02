@@ -89,8 +89,9 @@
     }
     .ski-chip:hover { border-color: #999; }
     .ski-chip.on { color: #333; border-color: #bbb; background: #fafafa; }
-    .ski-chip:not(.on) .ski-chip-dot { opacity: 0.3; }
-    .ski-chip-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .ski-chip:not(.on) .ski-chip-icon { opacity: 0.3; }
+    .ski-chip-icon { width: 16px; height: 16px; flex-shrink: 0; display: flex; }
+    .ski-chip-icon svg { width: 16px; height: 16px; }
 
     #error-msg {
       position: absolute; top: 50%; left: 50%;
@@ -194,6 +195,13 @@
     mountain: (f, s) =>
       `<polygon points="10,2 19,18 1,18" fill="${f}" stroke="${s}" stroke-width="1.2"/>` +
       `<polyline points="4,18 8,11 11,14 14,9 17,18" fill="none" stroke="${s}" stroke-width="0.9" opacity="0.7"/>`,
+
+    // Fartsdisipliner — nedadvendte chevroner (fart/utfor), tydelig ≠ fjell.
+    utfor: (f, s) =>   // Utfor: dobbel chevron
+      `<polygon points="2,4 10,10 18,4 18,7.5 10,13.5 2,7.5" fill="${f}" stroke="${s}" stroke-width="1"/>` +
+      `<polygon points="2,9.5 10,15.5 18,9.5 18,13 10,19 2,13" fill="${f}" stroke="${s}" stroke-width="1"/>`,
+    superg: (f, s) =>  // Super-G: enkel chevron
+      `<polygon points="2,6 10,12 18,6 18,10 10,16 2,10" fill="${f}" stroke="${s}" stroke-width="1.1"/>`,
   };
 
   // ══════════════════════════════════════════════════════════════════════════
@@ -281,9 +289,10 @@
       source: 'disciplines',
       fallback: '_annet',
       priority: ['Utfor', 'Super-G', 'Superkombinasjon', 'Kombinasjon', 'Storslalåm', 'Slalåm', 'City event'],
+      // Fartsdisiplinene får egne symboler; teknisk (GS/SL) beholder fjell (skilles på farge).
       cats: {
-        'Utfor':            { color: '#7a1420', label: 'Utfor' },
-        'Super-G':          { color: '#c0392b', label: 'Super-G' },
+        'Utfor':            { color: '#7a1420', label: 'Utfor',   shape: 'utfor' },
+        'Super-G':          { color: '#c0392b', label: 'Super-G', shape: 'superg' },
         'Superkombinasjon': { color: '#8e44ad', label: 'Superkombinasjon' },
         'Kombinasjon':      { color: '#9b59b6', label: 'Kombinasjon' },
         'Storslalåm':       { color: '#2e86c1', label: 'Storslalåm' },
@@ -467,10 +476,11 @@
         jobs.push(loadIcon(map, iconId(key, cat), svg));
       });
     });
-    // Ski: ett fjell-raster pr. (dimensjon, kategori) — farge pr. verdi.
+    // Ski: ett raster pr. (dimensjon, kategori) — farge pr. verdi, form pr. cat
+    // (fartsdisipliner har egen form; ellers fjell).
     Object.entries(SKI_DIM).forEach(([dimKey, dim]) => {
       Object.entries(dim.cats).forEach(([cat, c]) => {
-        const svg = makeSvg(SHAPES[SKI_SHAPE], c.color, darken(c.color));
+        const svg = makeSvg(SHAPES[c.shape || SKI_SHAPE], c.color, darken(c.color));
         jobs.push(loadIcon(map, iconId(dimKey, cat), svg));
       });
     });
@@ -569,7 +579,7 @@
       const chip = document.createElement('button');
       chip.className = 'ski-chip' + (on ? ' on' : '');
       chip.innerHTML =
-        `<span class="ski-chip-dot" style="background:${c.color}"></span>` +
+        `<span class="ski-chip-icon">${makeSvg(SHAPES[c.shape || SKI_SHAPE], c.color, darken(c.color), 16)}</span>` +
         `<span>${c.label}</span>`;
       chip.addEventListener('click', () => {
         const s = selectedSki[activeSkiDim];
