@@ -76,6 +76,22 @@
     #heatmap-toggle.active { background: #e8730c; color: #fff; }
     #heatmap-toggle[hidden] { display: none; }
 
+    /* ── Ski: dimensjonsbryter + filter-chips ────────────────────────────── */
+    #ski-controls[hidden] { display: none; }
+    #ski-dim-switcher { display: flex; gap: 5px; margin: 10px 0 8px; }
+    #ski-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
+    .ski-chip {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.72em; padding: 4px 8px;
+      border: 1px solid #d8d8d8; border-radius: 12px;
+      background: #fff; color: #999; cursor: pointer;
+      user-select: none; transition: all 0.12s;
+    }
+    .ski-chip:hover { border-color: #999; }
+    .ski-chip.on { color: #333; border-color: #bbb; background: #fafafa; }
+    .ski-chip:not(.on) .ski-chip-dot { opacity: 0.3; }
+    .ski-chip-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
     #error-msg {
       position: absolute; top: 50%; left: 50%;
       transform: translate(-50%,-50%);
@@ -120,8 +136,15 @@
     <div class="view-label">Visning</div>
     <div id="view-switcher"></div>
     <div id="legend"></div>
-    <button id="ski-toggle">⛰ Ekstrakurrikulært</button>
-    <button id="heatmap-toggle" hidden>🔥 Treningsspor</button>
+    <div id="sport-section">
+      <div class="view-label" style="margin-top:16px">Sport og fritid</div>
+      <button id="ski-toggle">⛰ Alpint</button>
+      <div id="ski-controls" hidden>
+        <div id="ski-dim-switcher"></div>
+        <div id="ski-chips"></div>
+      </div>
+      <button id="heatmap-toggle" hidden>🔥 Treningsspor</button>
+    </div>
   </div>
   <div id="error-msg">
     <strong>Kan ikke laste data lokalt.</strong><br>
@@ -209,11 +232,66 @@
     },
   };
 
-  // Ski er ikke en «visning» men et eget på/av-lag (Ekstrakurrikulært).
-  const SKI = {
-    field: 'best_rank',
-    color: '#c0392b', strokeDark: '#6b1010',
-    shape: 'mountain',
+  // Ski er ikke en «visning» men et eget på/av-lag (Sport og fritid → Alpint).
+  // To dimensjoner å organisere venuene etter: renntype og disiplin. Hver er
+  // formet som en VIEWS-oppføring slik at iconExpr()/buildIcons() gjenbrukes.
+  // Venuene er MULTI-verdi (categories/disciplines er komma-joinede strenger),
+  // så farge settes av en forhåndsberegnet PRIMÆRverdi (høyeste prioritet) og
+  // filtrering skjer mot et pipe-innpakket token-felt (unngår delstreng-kollisjon).
+  const SKI_SHAPE = 'mountain';
+  const SKI_DIM = {
+    renntype: {
+      label: 'Renntype',
+      default: true,
+      field: '_catPrimary',   // forhåndsberegnet → iconExpr() virker uendret
+      token: '_catTok',       // pipe-innpakket streng for filtrering
+      source: 'categories',   // rå komma-joinet felt i ski.json
+      fallback: '_annet',
+      // Prioritet HØY→LAV: primærverdi = første tilstede; også fargenivå-rekkefølge.
+      priority: [
+        'World Cup', 'FIS Junior World Ski Championships', 'European Cup Speed Event',
+        'European Cup', 'Nor-Am Cup', 'European Youth Olympic Festival',
+        'National Championships', 'National Junior Championships',
+        'FIS', 'Entry League FIS', 'University', 'National Junior Race', 'Junior', 'Training',
+      ],
+      // Tierte farger (~5 prestisjenivåer) — 14 verdier kan ikke skilles perseptuelt,
+      // men hver verdi får egen chip for filtrering.
+      cats: {
+        'World Cup':                          { color: '#7a1420', label: 'World Cup' },
+        'FIS Junior World Ski Championships': { color: '#7a1420', label: 'FIS Junior-VM' },
+        'European Cup Speed Event':           { color: '#c0392b', label: 'European Cup (fart)' },
+        'European Cup':                       { color: '#c0392b', label: 'European Cup' },
+        'Nor-Am Cup':                         { color: '#c0392b', label: 'Nor-Am Cup' },
+        'European Youth Olympic Festival':    { color: '#c0392b', label: 'EYOF' },
+        'National Championships':             { color: '#e08e0b', label: 'NM' },
+        'National Junior Championships':      { color: '#e08e0b', label: 'Junior-NM' },
+        'FIS':                                { color: '#2e86c1', label: 'FIS' },
+        'Entry League FIS':                   { color: '#2e86c1', label: 'Entry League FIS' },
+        'University':                         { color: '#8e44ad', label: 'Universitet (RMISA)' },
+        'National Junior Race':               { color: '#16a085', label: 'Junior-renn' },
+        'Junior':                             { color: '#16a085', label: 'Junior' },
+        'Training':                           { color: '#b8b8b8', label: 'Trening' },
+        _annet:                               { color: '#cfcfcf', label: 'Annet' },
+      },
+    },
+    disiplin: {
+      label: 'Disiplin',
+      field: '_disPrimary',
+      token: '_disTok',
+      source: 'disciplines',
+      fallback: '_annet',
+      priority: ['Utfor', 'Super-G', 'Superkombinasjon', 'Kombinasjon', 'Storslalåm', 'Slalåm', 'City event'],
+      cats: {
+        'Utfor':            { color: '#7a1420', label: 'Utfor' },
+        'Super-G':          { color: '#c0392b', label: 'Super-G' },
+        'Superkombinasjon': { color: '#8e44ad', label: 'Superkombinasjon' },
+        'Kombinasjon':      { color: '#9b59b6', label: 'Kombinasjon' },
+        'Storslalåm':       { color: '#2e86c1', label: 'Storslalåm' },
+        'Slalåm':           { color: '#16a085', label: 'Slalåm' },
+        'City event':       { color: '#e08e0b', label: 'City event' },
+        _annet:             { color: '#cfcfcf', label: 'Annet' },
+      },
+    },
   };
 
   // ── Stroke = mørkere variant av fyllfargen (enkel utledning) ──────────────
@@ -261,6 +339,8 @@
   let activeView = Object.keys(VIEWS).find(k => VIEWS[k].default) || Object.keys(VIEWS)[0];
   let skiOn = false;
   let heatmapOn = false;
+  let activeSkiDim = Object.keys(SKI_DIM).find(k => SKI_DIM[k].default) || Object.keys(SKI_DIM)[0];
+  const selectedSki = {};   // dim → Set av valgte (PÅ) verdier; fylles i initSkiState()
 
   // ── Last data ─────────────────────────────────────────────────────────────
   const skiPromise = fetch('./data/ski.json').then(r => r.ok ? r.json() : null).catch(() => null);
@@ -276,7 +356,11 @@
         await buildIcons();
 
         map.addSource('career', { type: 'geojson', data: atlasData });
-        if (skiData) map.addSource('ski', { type: 'geojson', data: skiData });
+        if (skiData) {
+          prepSkiData(skiData);   // legg til token- og primærfelt før kilden bakes
+          initSkiState();
+          map.addSource('ski', { type: 'geojson', data: skiData });
+        }
 
         // Heatmap-lag FØRST → markører tegnes oppå glødene.
         // Kompakt format fra build_heatmap.py: { points: [[lon,lat,n], …] }.
@@ -345,7 +429,7 @@
             type: 'symbol',
             source: 'ski',
             layout: {
-              'icon-image': iconId('ski', 'rank'),
+              'icon-image': iconExpr(activeSkiDim, SKI_DIM[activeSkiDim]),
               'icon-size': 0.7,
               'icon-allow-overlap': true,
               'icon-anchor': 'center',
@@ -359,6 +443,7 @@
 
         buildSwitcher();
         renderLegend();
+        if (skiData) { buildSkiDimSwitcher(); renderSkiChips(); }
       });
     })
     .catch(() => { document.getElementById('error-msg').style.display = 'block'; });
@@ -382,9 +467,39 @@
         jobs.push(loadIcon(map, iconId(key, cat), svg));
       });
     });
-    // Ski-ikon (midlertidig: ett fjell; rank-skala kommer i symbolikk-runde).
-    jobs.push(loadIcon(map, iconId('ski', 'rank'), makeSvg(SHAPES[SKI.shape], SKI.color, SKI.strokeDark)));
+    // Ski: ett fjell-raster pr. (dimensjon, kategori) — farge pr. verdi.
+    Object.entries(SKI_DIM).forEach(([dimKey, dim]) => {
+      Object.entries(dim.cats).forEach(([cat, c]) => {
+        const svg = makeSvg(SHAPES[SKI_SHAPE], c.color, darken(c.color));
+        jobs.push(loadIcon(map, iconId(dimKey, cat), svg));
+      });
+    });
     await Promise.all(jobs);
+  }
+
+  // ── Ski: forbered data (token-felt + primærverdi) og filter-tilstand ──────
+  function primaryFrom(values, priority, fallback) {
+    for (const v of priority) if (values.includes(v)) return v;
+    return fallback;
+  }
+  function prepSkiData(fc) {
+    for (const f of fc.features) {
+      const p = f.properties;
+      const cats = (p.categories || '').split(',').map(s => s.trim()).filter(Boolean);
+      const dis  = (p.disciplines || '').split(',').map(s => s.trim()).filter(Boolean);
+      // Pipe-innpakket token-streng: "FIS, Junior" → "|FIS|Junior|". «|» finnes i
+      // null verdier, så ['in','|FIS|',tok] blir en eksakt-token-test (ingen
+      // delstreng-kollisjon med «Entry League FIS» / «Storslalåm»).
+      p._catTok = cats.length ? '|' + cats.join('|') + '|' : '';
+      p._disTok = dis.length  ? '|' + dis.join('|')  + '|' : '';
+      p._catPrimary = primaryFrom(cats, SKI_DIM.renntype.priority, SKI_DIM.renntype.fallback);
+      p._disPrimary = primaryFrom(dis,  SKI_DIM.disiplin.priority, SKI_DIM.disiplin.fallback);
+    }
+  }
+  function initSkiState() {
+    Object.entries(SKI_DIM).forEach(([k, dim]) => {
+      selectedSki[k] = new Set(Object.keys(dim.cats).filter(c => c !== dim.fallback));
+    });
   }
 
   // ══════════════════════════════════════════════════════════════════════════
@@ -395,7 +510,7 @@
     Object.keys(VIEWS).forEach(k => {
       map.setLayoutProperty(`view-${k}`, 'visibility', k === key ? 'visible' : 'none');
     });
-    document.querySelectorAll('.view-btn').forEach(b =>
+    document.querySelectorAll('#view-switcher .view-btn').forEach(b =>
       b.classList.toggle('active', b.dataset.view === key));
     renderLegend();
   }
@@ -405,6 +520,65 @@
     skiOn = !skiOn;
     map.setLayoutProperty('view-ski', 'visibility', skiOn ? 'visible' : 'none');
     document.getElementById('ski-toggle').classList.toggle('active', skiOn);
+    document.getElementById('ski-controls').hidden = !skiOn;
+  }
+
+  // ══════════════════════════════════════════════════════════════════════════
+  //  Ski: dimensjonsbryter, filter-chips
+  // ══════════════════════════════════════════════════════════════════════════
+  function skiFilter() {
+    const dim = SKI_DIM[activeSkiDim];
+    const all = Object.keys(dim.cats).filter(c => c !== dim.fallback);
+    const sel = selectedSki[activeSkiDim];
+    if (sel.size === all.length) return null;                       // alle → vis alt
+    if (sel.size === 0) return ['==', ['get', 'type'], '__none__']; // ingen → skjul alt
+    const clauses = [...sel].map(v => ['in', `|${v}|`, ['get', dim.token]]);
+    return ['any', ...clauses];   // venue vises hvis NOEN av verdiene er valgt
+  }
+  function applySki() {
+    if (!map.getLayer('view-ski')) return;
+    map.setFilter('view-ski', skiFilter());
+    map.setLayoutProperty('view-ski', 'icon-image', iconExpr(activeSkiDim, SKI_DIM[activeSkiDim]));
+  }
+  function setSkiDim(key) {
+    activeSkiDim = key;
+    document.querySelectorAll('#ski-dim-switcher .view-btn').forEach(b =>
+      b.classList.toggle('active', b.dataset.dim === key));
+    applySki();
+    renderSkiChips();
+  }
+  function buildSkiDimSwitcher() {
+    const el = document.getElementById('ski-dim-switcher');
+    el.innerHTML = '';
+    Object.entries(SKI_DIM).forEach(([key, dim]) => {
+      const b = document.createElement('button');
+      b.className = 'view-btn' + (key === activeSkiDim ? ' active' : '');
+      b.dataset.dim = key;
+      b.textContent = dim.label;
+      b.addEventListener('click', () => setSkiDim(key));
+      el.appendChild(b);
+    });
+  }
+  function renderSkiChips() {
+    const dim = SKI_DIM[activeSkiDim];
+    const el = document.getElementById('ski-chips');
+    el.innerHTML = '';
+    Object.entries(dim.cats).forEach(([cat, c]) => {
+      if (cat === dim.fallback) return;
+      const on = selectedSki[activeSkiDim].has(cat);
+      const chip = document.createElement('button');
+      chip.className = 'ski-chip' + (on ? ' on' : '');
+      chip.innerHTML =
+        `<span class="ski-chip-dot" style="background:${c.color}"></span>` +
+        `<span>${c.label}</span>`;
+      chip.addEventListener('click', () => {
+        const s = selectedSki[activeSkiDim];
+        s.has(cat) ? s.delete(cat) : s.add(cat);
+        chip.classList.toggle('on');
+        applySki();
+      });
+      el.appendChild(chip);
+    });
   }
 
   function toggleHeatmap() {
