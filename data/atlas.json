@@ -31,7 +31,9 @@
         "arbeidsgiver": "Multiconsult Norge AS",
         "rolle": "Prosjektingeniør Geoteknikk",
         "beskrivelse": "Nytt sykehusanlegg 140 000 m². Geoteknisk prosjektering.",
-        "urls": [],
+        "urls": [
+          "https://www.sykehusbygg.no/byggeprosjekt/prosjekter-i-helse-sor-ost-rhf/nye-rikshospitalet/"
+        ],
         "logo": "sykehusbygg",
         "needs_review": false
       }
@@ -87,7 +89,9 @@
         "arbeidsgiver": "Multiconsult Norge AS",
         "rolle": "Disiplinleder Geoteknikk",
         "beskrivelse": "Geoteknisk forprosjektering for ny transformatorstasjon.",
-        "urls": [],
+        "urls": [
+          "https://www.statnett.no/vare-prosjekter/region-ost/nore-transformatorstasjon/"
+        ],
         "logo": "statnett",
         "needs_review": false
       }
@@ -115,7 +119,9 @@
         "arbeidsgiver": "Multiconsult Norge AS",
         "rolle": "Geoteknisk rådgiver",
         "beskrivelse": "Geoteknisk rådgivning for rigg og tilrigging, 700 kNOK.",
-        "urls": [],
+        "urls": [
+          "https://www.selvaagbolig.no/akershus/skarerbyen/"
+        ],
         "logo": "veidekke",
         "needs_review": false
       }
@@ -143,7 +149,10 @@
         "arbeidsgiver": "Cowi Norge AS",
         "rolle": "Saksbehandler Geoteknikk",
         "beskrivelse": "12 km ny E6 inkl. Mjøsbru. Geoteknisk fagansvar i reguleringsplan.",
-        "urls": [],
+        "urls": [
+          "https://www.nyeveier.no/strekninger/innlandet/e6-moelv-roterud/",
+          "https://e6mr.no/"
+        ],
         "logo": "nye-veier",
         "needs_review": false
       }
@@ -171,7 +180,9 @@
         "arbeidsgiver": "Cowi Norge AS",
         "rolle": "Saksbehandler Geoteknikk",
         "beskrivelse": "Geoteknisk prosjektering ny jernbanebru, ca. 1 000 m.",
-        "urls": [],
+        "urls": [
+          "https://www.banenor.no/prosjekter/alle-prosjekter/dobbeltspor-gjennom-stange-kommune/"
+        ],
         "logo": "banenor",
         "needs_review": false
       }
@@ -367,7 +378,9 @@
         "arbeidsgiver": "Multiconsult Norge AS",
         "rolle": "Analytiker",
         "beskrivelse": "Analyse av årsaksforhold for kvikkleireskred ved Kråkneset, Alta.",
-        "urls": [],
+        "urls": [
+          "https://publikasjoner.nve.no/eksternrapport/2021/eksternrapport2021_04.pdf"
+        ],
         "logo": null,
         "needs_review": false
       }
@@ -423,7 +436,9 @@
         "arbeidsgiver": "University of Utah",
         "rolle": "Student",
         "beskrivelse": "Mobilitetsanalyse for tilgang til Snowbird og Alta skisenter i Wasatch Range. Bacheloroppgave-relatert prosjekt.",
-        "urls": [],
+        "urls": [
+          "https://littlecottonwoodeis.udot.utah.gov/"
+        ],
         "logo": "udot",
         "needs_review": false
       }
