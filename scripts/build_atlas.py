@@ -46,7 +46,11 @@ SEKTOR_PR_ID = {
     "P13": "geofare",     # Kvikkleireskred Kråkneset
     "P14": "bygg",        # Høn Landås – infrastruktur boligutbygging  (UAVKLART, jf. B4)
     "P15": "samferdsel",  # Little Cottonwood Canyon mobilitetsstudie
+    "P16": "energi",      # Eiker–Langerud–Hasle / Tegneby trafostasjon
 }
+
+# Features der innholdet (rolle/arbeidsgiver/omfang) ikke er bekreftet av ENB.
+NEEDS_REVIEW_IDS = {"P16"}
 
 # ---------------------------------------------------------------------------
 # Normaliser fritekst-type_oppdrag → 5 bøtter for oppdragstype-visningen.
@@ -142,6 +146,15 @@ ENRICH = {
     "P15": {  # Little Cottonwood Canyon — UDOT offisiell EIS-side
         "urls": ["https://littlecottonwoodeis.udot.utah.gov/"],
     },
+    "P16": {  # Eiker–Langerud–Hasle — Statnett prosjektside (verifisert 2026-07-04)
+        "urls": ["https://www.statnett.no/vare-prosjekter/region-ost/eiker-langerud-hasle/"],
+    },
+    # P02 Øvre Vinstra: ingen egen prosjektside funnet; Statnett-nyhet om
+    # Innlandet-oppgraderingen omtaler stasjonen. NVE-konsesjonssak søkes opp
+    # manuelt i NVE-databasen (jf. CV-sporsmal_Statnett.md).
+    "P02": {
+        "urls": ["https://www.statnett.no/om-statnett/nyheter-og-pressemeldinger/nyhetsarkiv-2025/okt-behov-for-a-fornye-og-oppgradere-stromnettet-i-innlandet/"],
+    },
 }
 
 # ---------------------------------------------------------------------------
@@ -235,7 +248,7 @@ def kanonisk_properties(p: dict) -> dict:
         "beskrivelse":   beskrivelse,
         "urls":          urls,
         "logo":          LOGO_PR_OPPDRAGSGIVER.get(p.get("oppdragsgiver")) if er_prosjekt else None,
-        "needs_review":  False,
+        "needs_review":  fid in NEEDS_REVIEW_IDS,
     }
 
 

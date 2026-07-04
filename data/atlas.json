@@ -61,7 +61,9 @@
         "arbeidsgiver": "Multiconsult Norge AS",
         "rolle": "Disiplinleder Geoteknikk",
         "beskrivelse": "Geoteknisk prosjektering for utvidelse av eksisterende trafostasjon.",
-        "urls": [],
+        "urls": [
+          "https://www.statnett.no/om-statnett/nyheter-og-pressemeldinger/nyhetsarkiv-2025/okt-behov-for-a-fornye-og-oppgradere-stromnettet-i-innlandet/"
+        ],
         "logo": "statnett",
         "needs_review": false
       }
@@ -441,6 +443,36 @@
         ],
         "logo": "udot",
         "needs_review": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.7473,
+          59.5161
+        ]
+      },
+      "properties": {
+        "id": "P16",
+        "kategori": "prosjekt",
+        "navn": "Eiker–Langerud–Hasle (Tegneby trafostasjon)",
+        "sted": "Vestby, Akershus",
+        "land": "Norge",
+        "start": 2026,
+        "slutt": null,
+        "sektor": "energi",
+        "oppdragstype": "Grunnundersøkelser",
+        "oppdragsgiver": "Statnett SF",
+        "arbeidsgiver": "Multiconsult Norge AS",
+        "rolle": "Geotekniker",
+        "beskrivelse": "Tidligfase grunnlagsdata og boreprogram for stasjonsområdet Tegneby/Langerud i Vestby — del av ny 420 kV-forbindelse Eiker–Langerud–Hasle (melding til NVE juni 2026, ferdig 2035).",
+        "urls": [
+          "https://www.statnett.no/vare-prosjekter/region-ost/eiker-langerud-hasle/"
+        ],
+        "logo": "statnett",
+        "needs_review": true
       }
     },
     {
