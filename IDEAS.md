@@ -74,5 +74,15 @@ P/A/U-id-er), så overstyrer originalkoordinatene navne-genererte punkter i
   Magnor–Kongsvinger (original ~12.06, 60.10). Trolig NTNU-feltarbeid —
   ENB bekrefter navn/periode.
 
+### Logoer hentet (2026-07-04) — ENB KS-er
+`assets/logos/` har nå 21 logoer (script: `scripts/hent_logoer.py` —
+apple-touch-icon → unavatar → DDG; Wikimedia for utahutes/oslobygg).
+- KS-punkter: `oslobygg.png` = Oslo byvåpen (stand-in, Oslobygg KF har eget
+  merke); `donski.png` usikker (skjold — riktig?); `arnesen-frohaug.png` kun
+  32 px (favicon); `statnett.png`/`ntnu.png` er favicon-varianter, ikke
+  primærlogo — bytt til presselogo ved behov.
+- Kartet bruker i dag logo KUN for prosjekter (oppdragsgiver-slug i
+  `build_atlas.py`); utvidelse til arbeidsplasser/utdanning er mulig.
+
 ## Backlog
 - Ski-data fra everymap-pipeline injectes i ATLAS_DATA (fra CLAUDE.md).
