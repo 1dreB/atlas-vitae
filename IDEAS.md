@@ -37,6 +37,25 @@ fasit-oppslag med avstandsmåling. Kilde å rette i: `Karriere/lag_geojson.py`
 3. *Kommune-mismatch* fanger de groveste: reverse-kommune ≠ sted-kommune
    (P06→Ringsaker, P11→Modum). Kandidat for automatisk `qa_atlas.py` etter
    mønster fra `qa_venues.py` (fasit + regresjonstest).
+
+### Årsak funnet (2026-07-04): ENBs geojson.io-originaler ble ALDRI brukt
+`data/locations.geojson` (77 features: 49 punkter, 24 polygoner, 4 linjer,
+64 av dem uten navn/properties) er ENBs håndplasserte geojson.io-data — og
+de er RIKTIGE: Tangenvika-linja 0,4 km fra brustedet, Refstad-polygon
+0,2 km, Rødberg-punkt 0,7 km, Noresund-polygon treffer. Men Karriere-commit
+`5b34e14` (14. mai) heter «Lag GeoJSON fra CV» — koordinatene i
+`lag_geojson.py` ble avledet fra STEDSNAVN i CV-dokumentet, ikke hentet fra
+locations.geojson. Alt er WGS84 — ingen CRS-feil; originalfilen er urørt.
+
+**Riktig fiks:** ikke flikk på enkeltpunkter — koble `locations.geojson`
+inn som koordinat-fasit: ENB navngir features (eller matcher dem mot
+P/A/U-id-er), så overstyrer originalkoordinatene navne-genererte punkter i
+`lag_geojson.py`. (Samme MANUAL-fasit-mønster som everymap fix_geocoding.)
+- NB: original-polygon nær Perslåa/Skåbu (idx 27, centroid 9.312, 61.483)
+  kan være ENBs egentlige Øvre Vinstra-område → P02 kan være ~28 km feil,
+  ikke riktig-ved-Kvam som antatt. ENB avklarer.
+- 13 navngitte punkter i locations.geojson er adresse-søk (Jar/Stabekk/
+  Oslo/Asker) — trolig boligjakt, ikke karrieredata; holdes utenfor.
 - Push til GitHub Pages HOLDES til ENB har gjennomgått features (P16
   needs_review + generell QA). Lokale commits er trygge.
 
