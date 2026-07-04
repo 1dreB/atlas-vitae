@@ -58,6 +58,21 @@ P/A/U-id-er), så overstyrer originalkoordinatene navne-genererte punkter i
   Oslo/Asker) — trolig boligjakt, ikke karrieredata; holdes utenfor.
 - Push til GitHub Pages HOLDES til ENB har gjennomgått features (P16
   needs_review + generell QA). Lokale commits er trygge.
+- **Verifiseringsfil klar (2026-07-04):** `data/locations_merket.geojson` —
+  ENBs 77 geojson.io-originaler med auto-foreslåtte matcher mot atlas-id-ene
+  (23 matchet, 9 usikre, 54 umatchet/`UKJENT`). ENB åpner i geojson.io,
+  retter `name`/`match_id`, så kobles originalene inn som koordinat-fasit i
+  `lag_geojson.py`.
+- **AF-adressepunktene er PROSJEKTER (ENB 2026-07-04):** de 13 navngitte
+  adressepunktene i locations.geojson (Jar/Stabekk/Oslo/Asker) er stort sett
+  betongprosjekter for Arnesen Frøhaug — IKKE boligjakt. Noen kan høre til
+  Cowi/Multiconsult. ENB fordeler arbeidsgiver ved verifisering.
+- **Ny tag `kontekst` (ENB 2026-07-04):** skill akademiske/FoU-prosjekter fra
+  profesjonelle oppdrag i visningen. Gjelder minst: P15 Little Cottonwood
+  Canyon, P13 Kråkneset — pluss to NYE features som mangler i atlaset:
+  forsøksfelt Nordmarka (original ~10.83, 60.05) og forsøksfelt
+  Magnor–Kongsvinger (original ~12.06, 60.10). Trolig NTNU-feltarbeid —
+  ENB bekrefter navn/periode.
 
 ## Backlog
 - Ski-data fra everymap-pipeline injectes i ATLAS_DATA (fra CLAUDE.md).
