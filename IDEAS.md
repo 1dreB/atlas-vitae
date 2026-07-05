@@ -84,5 +84,13 @@ apple-touch-icon → unavatar → DDG; Wikimedia for utahutes/oslobygg).
 - Kartet bruker i dag logo KUN for prosjekter (oppdragsgiver-slug i
   `build_atlas.py`); utvidelse til arbeidsplasser/utdanning er mulig.
 
+### Symbolbeslutninger (ENB 2026-07-05)
+- **AF-betongprosjekter: betongbil-markør GODKJENT** —
+  `skills/map-icons/af_betongbil_uxwing.svg` (UXWing, fri kommersiell bruk
+  uten attribusjon). Farges betonggrå (#6e6e6e) ved implementering; grå blir
+  samtidig kandidat-farge for kontekst «utførelse/håndverk».
+- Alpine disiplinsymboler v2 godkjent (se toppnivå-IDEAS) — implementeres
+  sammen med AF-markøren i icons.js ETTER koordinat-fasit-KS.
+
 ## Backlog
 - Ski-data fra everymap-pipeline injectes i ATLAS_DATA (fra CLAUDE.md).
