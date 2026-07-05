@@ -570,9 +570,12 @@
         ]
       },
       "properties": {
-        "name": "ÅPEN: forsøksfelt Nordmarka? (idx 18)",
-        "status": "åpen - ENB bekrefter navn/år",
-        "original_idx": 18
+        "name": "Feltarbeid forsøksfelt Nordmarka",
+        "status": "fasit",
+        "original_idx": 18,
+        "beskrivelse": "Feltarbeid 2021; forsøkene utført på 1960-tallet.",
+        "aar": 2021,
+        "kontekst": "akademisk"
       }
     },
     {
@@ -586,8 +589,11 @@
       },
       "properties": {
         "name": "Feltarbeid forsøksfelt Magnor–Kongsvinger",
-        "status": "ny feature (akademisk feltarbeid) - år?",
-        "original_idx": 19
+        "status": "fasit",
+        "original_idx": 19,
+        "beskrivelse": "Feltarbeid 2021; forsøkene utført på 1960-tallet.",
+        "aar": 2021,
+        "kontekst": "akademisk"
       }
     },
     {
@@ -621,8 +627,11 @@
       },
       "properties": {
         "name": "Båstad – grunnundersøkelser ny overvannsløsning",
-        "status": "ny feature - arbeidsgiver+år?",
-        "original_idx": 20
+        "status": "fasit",
+        "original_idx": 20,
+        "arbeidsgiver": "Cowi Norge AS",
+        "oppdragsgiver": "Statens vegvesen",
+        "aar": 2023
       }
     },
     {
@@ -907,8 +916,8 @@
         ]
       },
       "properties": {
-        "name": "ÅPEN: linje langs Mjøsa vest (idx 28) - E6 Moelv-Roterud-strekningen?",
-        "status": "åpen - ENB bekrefter",
+        "name": "P05 E6 Moelv–Roterud – strekningen",
+        "status": "fasit (delgeometri)",
         "original_idx": 28,
         "match_id": "P05"
       }
@@ -1538,11 +1547,11 @@
         ]
       },
       "properties": {
-        "name": "Oreveien (Nesodden?)",
-        "status": "ny feature - arbeidsgiver+hva?",
+        "name": "AFB prosjekt Oreveien (betong)",
+        "status": "fasit",
         "original_idx": 61,
-        "match_kategori": "prosjekt",
-        "label": "Oreveien"
+        "label": "Oreveien",
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør"
       }
     },
     {
