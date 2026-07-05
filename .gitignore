@@ -11,3 +11,4 @@ scripts/heatmap_config.json
 .venv/
 __pycache__/
 *.pyc
+atlas_bundle.html
