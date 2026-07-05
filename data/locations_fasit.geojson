@@ -220,10 +220,9 @@
         ]
       },
       "properties": {
-        "name": "ÅPEN: NRH-delområde uten navn (idx 4)",
-        "status": "åpen - navngis av ENB",
-        "original_idx": 4,
-        "match_id": "P01"
+        "name": "NRH-delområde (utelates fra atlaset)",
+        "status": "utelates - ENB 2026-07-05",
+        "original_idx": 4
       }
     },
     {
@@ -692,22 +691,6 @@
         "status": "fasit",
         "original_idx": 22,
         "match_id": "P12"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          10.808183,
-          59.7616
-        ]
-      },
-      "properties": {
-        "name": "SLETTES? dublett av Tussebekken-punkt (P09 = polygon)",
-        "status": "dublett - foreslås slettet",
-        "original_idx": 23,
-        "match_id": "P09"
       }
     },
     {
