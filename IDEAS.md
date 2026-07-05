@@ -37,10 +37,10 @@ regenerert (klippesone følger nå Leirfivelveien 23).
 (vegvesen.png hentet til assets/logos); forsøksfeltene = feltarbeid 2021,
 forsøkene fra 1960-tallet (akademisk); idx 28 = E6-strekningen (P05);
 Oreveien = betong for AFB.
-**Gjenstående åpne (ENB):**
-1. idx 4 — NRH-delområde uten navn
-2. idx 23 — Tussebekken-punkt = dublett, foreslås slettet
-3. NYE features som skal INN i atlaset (venter kategorisering/år):
+**Avklart 2026-07-05 (runde 2):** idx 23 Tussebekken-dublett SLETTET;
+idx 4 NRH-delområde UTELATES fra atlaset. → QA-punktlisten er TOM.
+**Gjenstående arbeid:**
+1. NYE features som skal INN i atlaset (venter implementering):
    NRH-delgeometrier, ~25 AFB-prosjekter, ELH-delgeometrier
    (Hasle/Langerud/korridor), forsøksfeltene, Båstad, Oreveien —
    krever polygon/linje-støtte eller sentroid-punkter i datamodellen.
