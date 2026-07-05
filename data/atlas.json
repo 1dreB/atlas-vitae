@@ -13,8 +13,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          10.7158,
-          59.9494
+          10.713852,
+          59.948046
         ]
       },
       "properties": {
@@ -43,15 +43,15 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          9.7519,
-          61.6778
+          9.31209,
+          61.482976
         ]
       },
       "properties": {
         "id": "P02",
         "kategori": "prosjekt",
         "navn": "Øvre Vinstra trafostasjon – utvidelse",
-        "sted": "Vinstra, Innlandet",
+        "sted": "Nord-Fron, Innlandet",
         "land": "Norge",
         "start": 2025,
         "slutt": 2026,
@@ -73,8 +73,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          8.9806,
-          60.1638
+          8.960397,
+          60.267076
         ]
       },
       "properties": {
@@ -103,8 +103,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          10.9576,
-          59.919
+          10.947579,
+          59.923513
         ]
       },
       "properties": {
@@ -133,8 +133,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          10.712,
-          60.935
+          10.676129,
+          60.923059
         ]
       },
       "properties": {
@@ -164,8 +164,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          11.08,
-          60.88
+          11.269137,
+          60.595658
         ]
       },
       "properties": {
@@ -194,8 +194,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          10.784,
-          59.9356
+          10.803108,
+          59.936478
         ]
       },
       "properties": {
@@ -222,8 +222,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          10.6148,
-          59.8936
+          10.5933,
+          59.888184
         ]
       },
       "properties": {
@@ -250,8 +250,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          10.85,
-          59.7167
+          10.808776,
+          59.761838
         ]
       },
       "properties": {
@@ -278,8 +278,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          10.55,
-          59.9
+          10.477843,
+          59.964443
         ]
       },
       "properties": {
@@ -295,7 +295,7 @@
         "oppdragsgiver": "Bærum kommune",
         "arbeidsgiver": "Cowi Norge AS",
         "rolle": "Saksbehandler Geoteknikk",
-        "beskrivelse": "Geoteknisk prosjektering ny bru i Kirkebyveien.",
+        "beskrivelse": "Geoteknisk prosjektering ny bru i Kirkebyveien, inkl. utredning av områdeskredfare.",
         "urls": [],
         "logo": "baerum-kommune",
         "needs_review": false
@@ -306,8 +306,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          9.95,
-          60.15
+          9.621009,
+          60.179618
         ]
       },
       "properties": {
@@ -334,8 +334,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          10.67,
-          59.44
+          10.698575,
+          59.484202
         ]
       },
       "properties": {
@@ -362,8 +362,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          23.2713,
-          70.0469
+          23.072967,
+          70.031084
         ]
       },
       "properties": {
@@ -392,8 +392,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          10.439,
-          59.8353
+          10.438699,
+          59.841633
         ]
       },
       "properties": {
@@ -420,8 +420,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -111.7857,
-          40.5686
+          -111.70865,
+          40.575735
         ]
       },
       "properties": {
@@ -450,8 +450,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          10.7473,
-          59.5161
+          10.74015,
+          59.516189
         ]
       },
       "properties": {
@@ -480,8 +480,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          10.7523,
-          59.9139
+          10.680346,
+          59.923241
         ]
       },
       "properties": {
@@ -510,8 +510,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          10.734,
-          59.9052
+          10.796507,
+          59.9268
         ]
       },
       "properties": {
@@ -540,8 +540,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          10.68,
-          59.98
+          10.69943,
+          59.954376
         ]
       },
       "properties": {
@@ -570,8 +570,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          10.7523,
-          59.9139
+          10.680643,
+          59.92347
         ]
       },
       "properties": {
@@ -600,8 +600,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          10.52,
-          59.905
+          10.487408,
+          59.905984
         ]
       },
       "properties": {
@@ -630,8 +630,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -111.8215,
-          40.7608
+          -111.840553,
+          40.766958
         ]
       },
       "properties": {
@@ -660,8 +660,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          10.4029,
-          63.4182
+          10.406948,
+          63.414795
         ]
       },
       "properties": {
@@ -690,8 +690,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -111.8421,
-          40.7649
+          -111.845558,
+          40.767014
         ]
       },
       "properties": {
@@ -721,8 +721,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          10.5175,
-          59.9005
+          10.50681,
+          59.90671
         ]
       },
       "properties": {
@@ -751,8 +751,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          10.4787,
-          59.9547
+          10.479088,
+          59.954823
         ]
       },
       "properties": {
@@ -779,8 +779,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          10.489,
-          59.906
+          10.527889,
+          59.908289
         ]
       },
       "properties": {
@@ -807,8 +807,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          10.715,
-          59.952
+          10.714769,
+          59.951044
         ]
       },
       "properties": {

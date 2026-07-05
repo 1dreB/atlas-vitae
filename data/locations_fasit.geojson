@@ -1,0 +1,2092 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.711559,
+              59.947746
+            ],
+            [
+              10.710469,
+              59.947096
+            ],
+            [
+              10.711939,
+              59.946608
+            ],
+            [
+              10.712729,
+              59.947387
+            ],
+            [
+              10.711559,
+              59.947746
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "NRH Riggplass",
+        "status": "fasit (delgeometri)",
+        "original_idx": 0,
+        "match_id": "P01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.712315,
+              59.948769
+            ],
+            [
+              10.712062,
+              59.948755
+            ],
+            [
+              10.712713,
+              59.947527
+            ],
+            [
+              10.712499,
+              59.947108
+            ],
+            [
+              10.713044,
+              59.947103
+            ],
+            [
+              10.713054,
+              59.94759
+            ],
+            [
+              10.712879,
+              59.948506
+            ],
+            [
+              10.712879,
+              59.948506
+            ],
+            [
+              10.712315,
+              59.948769
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "NRH utomhus vest",
+        "status": "fasit (delgeometri)",
+        "original_idx": 1,
+        "match_id": "P01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.713404,
+              59.948935
+            ],
+            [
+              10.712966,
+              59.948219
+            ],
+            [
+              10.713093,
+              59.947605
+            ],
+            [
+              10.713171,
+              59.947337
+            ],
+            [
+              10.713745,
+              59.947152
+            ],
+            [
+              10.714494,
+              59.947727
+            ],
+            [
+              10.714981,
+              59.947912
+            ],
+            [
+              10.714659,
+              59.947951
+            ],
+            [
+              10.714601,
+              59.948687
+            ],
+            [
+              10.713404,
+              59.948935
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "P01 Nye Rikshospitalet – Bygg J",
+        "match_id": "P01",
+        "match_kategori": "prosjekt",
+        "status": "fasit",
+        "original_idx": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.715265,
+              59.947888
+            ],
+            [
+              10.714702,
+              59.947784
+            ],
+            [
+              10.714118,
+              59.947397
+            ],
+            [
+              10.714232,
+              59.947287
+            ],
+            [
+              10.714948,
+              59.947683
+            ],
+            [
+              10.715331,
+              59.947637
+            ],
+            [
+              10.715265,
+              59.947888
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "NRH utomhusarbeider Bygg J",
+        "status": "fasit (delgeometri)",
+        "original_idx": 3,
+        "match_id": "P01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.717431,
+              59.947357
+            ],
+            [
+              10.716719,
+              59.94745
+            ],
+            [
+              10.716702,
+              59.947419
+            ],
+            [
+              10.717471,
+              59.947298
+            ],
+            [
+              10.717431,
+              59.947357
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "ÅPEN: NRH-delområde uten navn (idx 4)",
+        "status": "åpen - navngis av ENB",
+        "original_idx": 4,
+        "match_id": "P01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.717458,
+              59.947353
+            ],
+            [
+              10.717581,
+              59.947232
+            ],
+            [
+              10.717559,
+              59.946979
+            ],
+            [
+              10.717102,
+              59.947133
+            ],
+            [
+              10.716675,
+              59.946873
+            ],
+            [
+              10.717212,
+              59.94669
+            ],
+            [
+              10.717796,
+              59.946833
+            ],
+            [
+              10.718082,
+              59.946963
+            ],
+            [
+              10.718007,
+              59.947282
+            ],
+            [
+              10.717458,
+              59.947353
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "NRH Bygg A",
+        "status": "fasit (delgeometri)",
+        "original_idx": 5,
+        "match_id": "P01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.718025,
+              59.946774
+            ],
+            [
+              10.717849,
+              59.946785
+            ],
+            [
+              10.717031,
+              59.946114
+            ],
+            [
+              10.717212,
+              59.945887
+            ],
+            [
+              10.717506,
+              59.945909
+            ],
+            [
+              10.718025,
+              59.946774
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "NRH Gaustadalléen – tørrmur",
+        "status": "fasit (delgeometri)",
+        "original_idx": 6,
+        "match_id": "P01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.719693,
+              59.947405
+            ],
+            [
+              10.719648,
+              59.947302
+            ],
+            [
+              10.720621,
+              59.94742
+            ],
+            [
+              10.723098,
+              59.948593
+            ],
+            [
+              10.723098,
+              59.948638
+            ],
+            [
+              10.721579,
+              59.948246
+            ],
+            [
+              10.720312,
+              59.947471
+            ],
+            [
+              10.719693,
+              59.947405
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "NRH Klaus Torgårds vei",
+        "status": "fasit (delgeometri)",
+        "original_idx": 7,
+        "match_id": "P01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.721859,
+              59.947235
+            ],
+            [
+              10.722272,
+              59.948003
+            ],
+            [
+              10.721668,
+              59.947848
+            ],
+            [
+              10.720872,
+              59.946962
+            ],
+            [
+              10.721859,
+              59.947235
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "NRH ny gang- og sykkelvei",
+        "status": "fasit (delgeometri)",
+        "original_idx": 8,
+        "match_id": "P01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.714769,
+          59.951044
+        ]
+      },
+      "properties": {
+        "name": "A07 Rikshospitalet (gartnervikar)",
+        "status": "fasit",
+        "original_idx": 9,
+        "match_id": "A07"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.715157,
+              59.951632
+            ],
+            [
+              10.713746,
+              59.951496
+            ],
+            [
+              10.713913,
+              59.951396
+            ],
+            [
+              10.715345,
+              59.951417
+            ],
+            [
+              10.715157,
+              59.951632
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "NRH Q-tomta",
+        "match_id": "P01",
+        "match_kategori": "arbeidsplass",
+        "status": "fasit (delgeometri)",
+        "original_idx": 10
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.680346,
+          59.923241
+        ]
+      },
+      "properties": {
+        "name": "A01 Multiconsult Norge AS (Skøyen)",
+        "status": "fasit",
+        "original_idx": 11,
+        "match_id": "A01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.680643,
+          59.92347
+        ]
+      },
+      "properties": {
+        "name": "A04 Multiconsult (sommervikar, Skøyen)",
+        "match_id": "A04",
+        "match_kategori": "arbeidsplass",
+        "status": "fasit",
+        "original_idx": 12
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.479088,
+          59.954823
+        ]
+      },
+      "properties": {
+        "name": "F01 Lommedalen skisenter",
+        "match_id": "F01",
+        "match_kategori": "fødested",
+        "status": "fasit",
+        "original_idx": 14
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.840553,
+          40.766958
+        ]
+      },
+      "properties": {
+        "name": "A06 Utah Ski Team",
+        "match_id": "A06",
+        "match_kategori": "arbeidsplass",
+        "status": "fasit",
+        "original_idx": 15
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.845558,
+          40.767014
+        ]
+      },
+      "properties": {
+        "name": "U02 University of Utah – B.Sc.",
+        "match_id": "U02",
+        "match_kategori": "utdanning",
+        "status": "fasit (var byttet om med A06)",
+        "original_idx": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.406948,
+          63.414795
+        ]
+      },
+      "properties": {
+        "name": "U01 NTNU – M.Sc. Geoteknikk",
+        "match_id": "U01",
+        "match_kategori": "utdanning",
+        "status": "fasit",
+        "original_idx": 17
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.830129,
+          60.045503
+        ]
+      },
+      "properties": {
+        "name": "ÅPEN: forsøksfelt Nordmarka? (idx 18)",
+        "status": "åpen - ENB bekrefter navn/år",
+        "original_idx": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.064168,
+          60.099539
+        ]
+      },
+      "properties": {
+        "name": "Feltarbeid forsøksfelt Magnor–Kongsvinger",
+        "status": "ny feature (akademisk feltarbeid) - år?",
+        "original_idx": 19
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.286563,
+              59.718309
+            ],
+            [
+              11.28613,
+              59.71602
+            ],
+            [
+              11.297033,
+              59.711839
+            ],
+            [
+              11.29889,
+              59.714288
+            ],
+            [
+              11.286563,
+              59.718309
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Båstad – grunnundersøkelser ny overvannsløsning",
+        "status": "ny feature - arbeidsgiver+år?",
+        "original_idx": 20
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.155457,
+          59.314498
+        ]
+      },
+      "properties": {
+        "name": "ELH – Hasle transformatorstasjon",
+        "status": "fasit (delgeometri)",
+        "original_idx": 21,
+        "match_id": "P16"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.694276,
+              59.477752
+            ],
+            [
+              10.699285,
+              59.479211
+            ],
+            [
+              10.699939,
+              59.483616
+            ],
+            [
+              10.704327,
+              59.491206
+            ],
+            [
+              10.700689,
+              59.492266
+            ],
+            [
+              10.697235,
+              59.487611
+            ],
+            [
+              10.694276,
+              59.477752
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "P12 MOVAR IKS – ny hovedvannledning",
+        "status": "fasit",
+        "original_idx": 22,
+        "match_id": "P12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.808183,
+          59.7616
+        ]
+      },
+      "properties": {
+        "name": "SLETTES? dublett av Tussebekken-punkt (P09 = polygon)",
+        "status": "dublett - foreslås slettet",
+        "original_idx": 23,
+        "match_id": "P09"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.80534,
+              59.762019
+            ],
+            [
+              10.804854,
+              59.760967
+            ],
+            [
+              10.806724,
+              59.760605
+            ],
+            [
+              10.808631,
+              59.761331
+            ],
+            [
+              10.8111,
+              59.761989
+            ],
+            [
+              10.812079,
+              59.761887
+            ],
+            [
+              10.812023,
+              59.762136
+            ],
+            [
+              10.81136,
+              59.762372
+            ],
+            [
+              10.811274,
+              59.762785
+            ],
+            [
+              10.807815,
+              59.762107
+            ],
+            [
+              10.80534,
+              59.762019
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "P09 Tussebekken bru",
+        "status": "fasit",
+        "original_idx": 24,
+        "match_id": "P09"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.621858,
+              60.17949
+            ],
+            [
+              9.62046,
+              60.180382
+            ],
+            [
+              9.619111,
+              60.179814
+            ],
+            [
+              9.621759,
+              60.178913
+            ],
+            [
+              9.621858,
+              60.17949
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "P11 Grunnundersøkelser Krødsherad samfunnshus",
+        "match_id": "P11",
+        "match_kategori": "prosjekt",
+        "status": "fasit",
+        "original_idx": 25
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.960397,
+          60.267076
+        ]
+      },
+      "properties": {
+        "name": "P03 Nore transformatorstasjon (Rødberg)",
+        "match_id": "P03",
+        "match_kategori": "prosjekt",
+        "status": "fasit",
+        "original_idx": 26
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.315464,
+              61.483001
+            ],
+            [
+              9.310281,
+              61.484783
+            ],
+            [
+              9.307636,
+              61.482424
+            ],
+            [
+              9.311603,
+              61.481671
+            ],
+            [
+              9.315464,
+              61.483001
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "P02 Øvre Vinstra trafostasjon",
+        "status": "fasit (28 km fra gammelt atlaspunkt!)",
+        "original_idx": 27,
+        "match_id": "P02"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            10.578025,
+            60.980457
+          ],
+          [
+            10.596066,
+            60.971168
+          ],
+          [
+            10.603396,
+            60.967575
+          ],
+          [
+            10.615035,
+            60.964839
+          ],
+          [
+            10.620191,
+            60.962521
+          ],
+          [
+            10.62337,
+            60.957717
+          ],
+          [
+            10.627572,
+            60.953001
+          ],
+          [
+            10.636673,
+            60.950565
+          ],
+          [
+            10.641044,
+            60.948091
+          ],
+          [
+            10.643982,
+            60.941072
+          ],
+          [
+            10.650677,
+            60.9353
+          ],
+          [
+            10.654545,
+            60.930101
+          ]
+        ]
+      },
+      "properties": {
+        "name": "ÅPEN: linje langs Mjøsa vest (idx 28) - E6 Moelv-Roterud-strekningen?",
+        "status": "åpen - ENB bekrefter",
+        "original_idx": 28,
+        "match_id": "P05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.69128,
+              60.918995
+            ],
+            [
+              10.695487,
+              60.921652
+            ],
+            [
+              10.685027,
+              60.927435
+            ],
+            [
+              10.653472,
+              60.92987
+            ],
+            [
+              10.653413,
+              60.927512
+            ],
+            [
+              10.662945,
+              60.916956
+            ],
+            [
+              10.69128,
+              60.918995
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "P05 Reguleringsplan E6 Moelv–Roterud",
+        "match_id": "P05",
+        "match_kategori": "prosjekt",
+        "status": "fasit",
+        "original_idx": 29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            11.2691371,
+            60.595658
+          ]
+        ]
+      },
+      "properties": {
+        "name": "P06 Tangenvika – anleggsområde",
+        "status": "fasit (geometri gjenopprettet fra original)",
+        "original_idx": 30,
+        "match_id": "P06"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.271858,
+            60.583025
+          ],
+          [
+            11.270263,
+            60.586381
+          ],
+          [
+            11.268699,
+            60.589705
+          ]
+        ]
+      },
+      "properties": {
+        "name": "P06 Tangenvika jernbanebru",
+        "match_id": "P06",
+        "match_kategori": "prosjekt",
+        "status": "fasit",
+        "original_idx": 31
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.438699,
+          59.841633
+        ]
+      },
+      "properties": {
+        "name": "P14 Høn Landås – infrastruktur",
+        "match_id": "P14",
+        "match_kategori": "prosjekt",
+        "status": "fasit",
+        "original_idx": 32
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.45927,
+          59.854245
+        ]
+      },
+      "properties": {
+        "name": "UKJENT idx 33 - AFB prosjekt",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 33
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.499457,
+          59.86315
+        ]
+      },
+      "properties": {
+        "name": "UKJENT idx 34 - AFB prosjekt",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 34
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.506698,
+          59.860892
+        ]
+      },
+      "properties": {
+        "name": "UKJENT idx 35 - AFB prosjekt",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 35
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.459419,
+          59.882133
+        ]
+      },
+      "properties": {
+        "name": "UKJENT idx 36 - AFB prosjekt",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 36
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.497232,
+          59.885439
+        ]
+      },
+      "properties": {
+        "name": "AFB prosjekt",
+        "match_kategori": "prosjekt",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 37
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.542107,
+          59.892171
+        ]
+      },
+      "properties": {
+        "name": "AFB prosjekt",
+        "match_kategori": "prosjekt",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 38
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.50681,
+          59.90671
+        ]
+      },
+      "properties": {
+        "name": "U03 Dønski videregående skole",
+        "match_id": "U03",
+        "match_kategori": "utdanning",
+        "status": "fasit",
+        "original_idx": 39
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.473194,
+          59.934287
+        ]
+      },
+      "properties": {
+        "name": "UKJENT idx 40 - AFB prosjekt",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 40
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.510075,
+          59.941517
+        ]
+      },
+      "properties": {
+        "name": "UKJENT idx 41 - AFB prosjekt",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 41
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.524389,
+          59.939655
+        ]
+      },
+      "properties": {
+        "name": "UKJENT idx 42 - AFB prosjekt",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 42
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.477843,
+          59.964443
+        ]
+      },
+      "properties": {
+        "name": "P10 Ny Kirkeby bru – utredning av områdeskredfare (COWI)",
+        "status": "fasit",
+        "original_idx": 43,
+        "match_kategori": "prosjekt COWI",
+        "match_id": "P10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.473173,
+          59.959405
+        ]
+      },
+      "properties": {
+        "name": "UKJENT idx 44 - AFB prosjekt",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 44
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.469331,
+          59.959605
+        ]
+      },
+      "properties": {
+        "name": "UKJENT idx 45 - AFB prosjekt",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 45
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.508846,
+          59.950063
+        ]
+      },
+      "properties": {
+        "name": "UKJENT idx 46 - AFB prosjekt",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 46
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.732074,
+              59.934748
+            ],
+            [
+              10.732152,
+              59.934472
+            ],
+            [
+              10.732292,
+              59.934485
+            ],
+            [
+              10.732216,
+              59.934751
+            ],
+            [
+              10.732074,
+              59.934748
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "AFB prosjekt (Ullevål)",
+        "match_kategori": "arbeidsplass",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 47
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.69943,
+          59.954376
+        ]
+      },
+      "properties": {
+        "name": "A03 Heming Alpin",
+        "match_id": "A03",
+        "match_kategori": "arbeidsplass",
+        "status": "fasit",
+        "original_idx": 48
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.670052,
+          59.961379
+        ]
+      },
+      "properties": {
+        "name": "UKJENT idx 49 - AFB prosjekt",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 49
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.64631,
+          59.92499
+        ]
+      },
+      "properties": {
+        "name": "UKJENT idx 50 - navngi meg",
+        "status": "umatchet",
+        "original_idx": 50,
+        "label": "AFB prosjekt"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            10.616611,
+            59.916668
+          ],
+          [
+            10.616871,
+            59.916749
+          ]
+        ]
+      },
+      "properties": {
+        "name": "UKJENT idx 51 - AFB prosjekt",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 51,
+        "label": "AFB prosjekt"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.682729,
+          59.94281
+        ]
+      },
+      "properties": {
+        "name": "UKJENT idx 52 - AFB prosjekt",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 52
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.56378,
+              59.919125
+            ],
+            [
+              10.564045,
+              59.919274
+            ],
+            [
+              10.563835,
+              59.919347
+            ],
+            [
+              10.563586,
+              59.919186
+            ],
+            [
+              10.56378,
+              59.919125
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "AFB prosjekt",
+        "match_kategori": "bosted",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 53
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.616556,
+              59.916675
+            ],
+            [
+              10.61644,
+              59.916623
+            ],
+            [
+              10.616519,
+              59.916584
+            ],
+            [
+              10.616629,
+              59.916623
+            ],
+            [
+              10.616556,
+              59.916675
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "UKJENT idx 54 - AFB prosjekt",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 54,
+        "label": "AFB prosjekt"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.602061,
+          59.92189
+        ]
+      },
+      "properties": {
+        "label": "Underhaugsveien 55a - Underhaugsveien 55a, 1358 Jar, Norway",
+        "name": "AFB prosjekt Underhaugsveien 55a",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 55
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.409886,
+          59.842369
+        ]
+      },
+      "properties": {
+        "label": "Hanevoldveien 26e - Hanevoldveien 26e, 1384 Asker, Norway",
+        "name": "AFB-Hanevoldveien 26e",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 56
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.727863,
+          59.938602
+        ]
+      },
+      "properties": {
+        "label": "Hasselhaugveien - 0851 Oslo, Norway",
+        "name": "AFB prosjekt Hasselhaugveien",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 57
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.735467,
+          59.953406
+        ]
+      },
+      "properties": {
+        "label": "Konvallveien 21 - Konvallveien 21, 0855 Oslo, Norway",
+        "name": "AFB prosjekt Konvallveien 21",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 58
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.5933,
+          59.888184
+        ]
+      },
+      "properties": {
+        "label": "Michelets Vei 82 - Michelets Vei 82, 1368 Stabekk, Norway",
+        "name": "P08 Ny vannledning Sandvika–Fornebu",
+        "match_id": "P08",
+        "match_kategori": "prosjekt",
+        "status": "fasit (flyttet av ENB)",
+        "original_idx": 59
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.796507,
+          59.9268
+        ]
+      },
+      "properties": {
+        "name": "A02 Cowi Norge AS (Hasle)",
+        "match_id": "A02",
+        "match_kategori": "arbeidsplass",
+        "status": "fasit",
+        "original_idx": 60
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.641692,
+          59.663124
+        ]
+      },
+      "properties": {
+        "name": "Oreveien (Nesodden?)",
+        "status": "ny feature - arbeidsgiver+hva?",
+        "original_idx": 61,
+        "match_kategori": "prosjekt",
+        "label": "Oreveien"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.592189,
+          59.901404
+        ]
+      },
+      "properties": {
+        "label": "Fagerstrandveien 33 - Fagerstrandveien 33, 1368 Stabekk, Norway",
+        "name": "AFB Fagerstrandveien 33",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 62
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.663113,
+          59.95306
+        ]
+      },
+      "properties": {
+        "label": "Arnebråtveien 81 - Arnebråtveien 81, 0771 Oslo, Norway",
+        "name": "AFB prosjekt Arnebråtveien 81",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 63
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.661205,
+          59.922964
+        ]
+      },
+      "properties": {
+        "label": "Ullernveien 7b - Ullernveien 7b, 0280 Oslo, Norway",
+        "name": "AFB prosjekt Ullernveien 7b",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 64
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.637584,
+          59.941733
+        ]
+      },
+      "properties": {
+        "label": "Melumveien 13 - Melumveien 13, 0751 Oslo, Norway",
+        "name": "AFB prosjekt Melumveien 13",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 65
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.799352,
+          59.889269
+        ]
+      },
+      "properties": {
+        "label": "Vestengsvingen 8 - Vestengsvingen 8, 1182 Oslo, Norway",
+        "name": "AFB prosjekt  Vestengsvingen 8",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 66
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.387436,
+          59.805068
+        ]
+      },
+      "properties": {
+        "label": "Heggedalsveien 56 - Heggedalsveien 56, 1385 Asker, Norway",
+        "name": "AFB Heggedalsveien 56",
+        "status": "Arnesen Frøhaug Betongentreprenør (AFB)",
+        "original_idx": 67
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.800648,
+          59.945254
+        ]
+      },
+      "properties": {
+        "label": "Sophus Aars’ Vei - 0588 Oslo, Norway",
+        "name": "AFB prosjekt Sophus Aars’ Vei",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 68
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.73834,
+          59.954581
+        ]
+      },
+      "properties": {
+        "label": "Borgestadveien 1b - Borgestadveien 1b, 0875 Oslo, Norway",
+        "name": "AFB prosjekt Borgestadveien 1b",
+        "status": "AFB - navn valgfritt",
+        "original_idx": 69
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.150271,
+            59.317263
+          ],
+          [
+            11.094604,
+            59.335032
+          ],
+          [
+            10.958187,
+            59.416134
+          ],
+          [
+            10.891073,
+            59.460754
+          ],
+          [
+            10.780024,
+            59.503318
+          ],
+          [
+            10.750023,
+            59.515928
+          ],
+          [
+            10.65481,
+            59.565677
+          ],
+          [
+            10.612408,
+            59.574587
+          ],
+          [
+            10.447137,
+            59.612558
+          ],
+          [
+            10.390394,
+            59.617185
+          ],
+          [
+            10.25967,
+            59.652585
+          ],
+          [
+            10.157121,
+            59.687519
+          ],
+          [
+            9.925917,
+            59.715844
+          ],
+          [
+            9.848517,
+            59.717528
+          ]
+        ]
+      },
+      "properties": {
+        "name": "ELH – 420 kV-korridoren Eiker–Langerud–Hasle",
+        "status": "fasit (delgeometri)",
+        "original_idx": 71,
+        "match_id": "P16"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.75341,
+              59.513942
+            ],
+            [
+              10.756867,
+              59.512243
+            ],
+            [
+              10.760054,
+              59.513895
+            ],
+            [
+              10.761163,
+              59.51516
+            ],
+            [
+              10.759258,
+              59.516867
+            ],
+            [
+              10.756065,
+              59.516147
+            ],
+            [
+              10.75341,
+              59.513942
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "ELH – Langerud transformatorstasjon",
+        "status": "fasit (delgeometri)",
+        "original_idx": 72,
+        "match_id": "P16"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.741507,
+              59.515519
+            ],
+            [
+              10.740734,
+              59.517097
+            ],
+            [
+              10.738402,
+              59.517353
+            ],
+            [
+              10.738598,
+              59.515456
+            ],
+            [
+              10.741507,
+              59.515519
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "P16 ELH – Tegneby transformatorstasjon",
+        "match_id": "P16",
+        "match_kategori": "prosjekt",
+        "status": "fasit",
+        "original_idx": 73
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.946795,
+              59.923576
+            ],
+            [
+              10.946567,
+              59.923467
+            ],
+            [
+              10.948827,
+              59.923332
+            ],
+            [
+              10.948889,
+              59.923538
+            ],
+            [
+              10.9476,
+              59.92359
+            ],
+            [
+              10.946795,
+              59.923576
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "P04 Skårerbyen BT 7 og 8 – rig",
+        "match_id": "P04",
+        "match_kategori": "prosjekt",
+        "status": "fasit",
+        "original_idx": 74
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.805004,
+              59.937419
+            ],
+            [
+              10.802271,
+              59.937357
+            ],
+            [
+              10.80003,
+              59.936414
+            ],
+            [
+              10.801249,
+              59.935283
+            ],
+            [
+              10.805087,
+              59.934975
+            ],
+            [
+              10.805004,
+              59.937419
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "P07 Refstad flerbrukshall",
+        "match_id": "P07",
+        "match_kategori": "prosjekt",
+        "status": "fasit",
+        "original_idx": 75
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          10.602767,
+          59.902228
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "name": "AFB prosjekt Michelets Vei 82",
+        "status": "fasit (koordinat = opprinnelig adressepunkt)",
+        "original_idx": 76
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "A05 Arnesen Frøhaug Betongentreprenør",
+        "match_kategori": "arbeidsplass",
+        "match_id": "A05",
+        "status": "fasit"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.487408,
+          59.905984
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "B01 Bosted (Leirfivelveien 23)",
+        "match_id": "B01",
+        "status": "fasit"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.527889,
+          59.908289
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "AFB prosjekt",
+        "status": "AFB - navn valgfritt"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.712309,
+          59.912443
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "AFB prosjekt",
+        "status": "AFB - navn valgfritt"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.752427,
+          59.959226
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "AFB prosjekt",
+        "status": "AFB - navn valgfritt"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.655212,
+          59.967515
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Prosjektoppgave - Kråkneset i Alta",
+        "match_id": "P13",
+        "status": "fasit",
+        "kontekst": "akademisk"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.07216,
+              70.031836
+            ],
+            [
+              23.0706,
+              70.030741
+            ],
+            [
+              23.072898,
+              70.029878
+            ],
+            [
+              23.075708,
+              70.030256
+            ],
+            [
+              23.073665,
+              70.031186
+            ],
+            [
+              23.073579,
+              70.031855
+            ],
+            [
+              23.07216,
+              70.031836
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Little Cottonwood Canyon feasibility study",
+        "match_id": "P15",
+        "status": "fasit",
+        "kontekst": "akademisk"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -111.777178,
+            40.572766
+          ],
+          [
+            -111.763118,
+            40.571659
+          ],
+          [
+            -111.744198,
+            40.571566
+          ],
+          [
+            -111.723897,
+            40.572362
+          ],
+          [
+            -111.705432,
+            40.570163
+          ],
+          [
+            -111.692488,
+            40.574037
+          ],
+          [
+            -111.673282,
+            40.578359
+          ],
+          [
+            -111.657556,
+            40.582032
+          ],
+          [
+            -111.640705,
+            40.588674
+          ]
+        ]
+      }
+    }
+  ]
+}

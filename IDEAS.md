@@ -27,6 +27,26 @@
   - Ellers: ukjente feil/mangler ENB har observert — gå gjennom punkt for
     punkt (koordinater, perioder, roller, beskrivelser).
 
+### ✅ Koordinat-QA LØST 2026-07-05 — ENB-fasit integrert
+ENB QA-et `locations_merket.geojson` i geojson.io (opplastet 2026-07-05) →
+avstemt og konsolidert i **`data/locations_fasit.geojson`** (82 features).
+Alle 25 eksisterende P/A/U/F/B-koordinater rettet i kildene
+(`Karriere/lag_geojson.py` + `PORTRETT_EKSTRAER`); atlas + heatmap
+regenerert (klippesone følger nå Leirfivelveien 23).
+**Gjenstående åpne (ENB):**
+1. idx 4 — NRH-delområde uten navn
+2. idx 18 — forsøksfelt Nordmarka: bekreft + navn/år
+3. idx 28 — linja langs Mjøsa vest = E6 Moelv–Roterud-strekningen?
+4. idx 23 — Tussebekken-punkt = dublett, foreslås slettet
+5. Båstad overvannsløsning — arbeidsgiver + år
+6. Oreveien (Nesodden?) — hva + arbeidsgiver
+7. Forsøksfelt Magnor–Kongsvinger — år
+8. NYE features som skal INN i atlaset (venter kategorisering/år):
+   NRH-delgeometrier, ~25 AFB-prosjekter, ELH-delgeometrier
+   (Hasle/Langerud/korridor), forsøksfeltene, Båstad, Oreveien —
+   krever polygon/linje-støtte eller sentroid-punkter i datamodellen.
+Historikk under (2026-07-04-sweepen som fant feilene):
+
 ### Koordinat-QA 2026-07-04 (systematisk sweep, INGENTING flyttet ennå)
 Metode: alle 28 punkter reverse-geokodet (Nominatim) + målrettede
 fasit-oppslag med avstandsmåling. Kilde å rette i: `Karriere/lag_geojson.py`
