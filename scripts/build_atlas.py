@@ -371,7 +371,9 @@ def fasit_features(spine_props_by_id):
             vis = f"Betongarbeid – {adresse or rent}" if (adresse or rent) else "Betongarbeid"
             pr = _tomt_prosjekt(fid, vis, "håndverk")
             pr.update({
-                "sektor": "bygg", "oppdragstype": "Utførelse (betong)",
+                # Egen dempet «sektor» — AFB skal ikke blande seg med
+                # fag-sektorene (ENB 2026-07-05): grå sirkel i sektor-visningen.
+                "sektor": "betongfag", "oppdragstype": "Utførelse (betong)",
                 "arbeidsgiver": AFB_NAVN, "rolle": "Betongarbeider",
                 "start": 2017, "slutt": 2019, "logo": "arnesen-frohaug",
                 "beskrivelse": "Forskaling, armering og støp.",
