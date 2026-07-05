@@ -1,6 +1,21 @@
 # atlas-vitae — ideer og todo
 
 ## Innboks
+- **NGF-feltundersøkelsessymboler som «erfarings-lag»** (ENB 2026-07-05):
+  bruk NGF Melding 2-symbolene til å markere hvor ENB har
+  (a) vært på **feltarbeid** → totalsondering-symbolet (tot),
+  (b) **tolket** grunnundersøkelser → prøveserie-symbolet (prv),
+  (c) **planlagt** grunnundersøkelser → symbol uavklart, kanskje kombinert
+  med tot/feltarbeid-symbolet.
+  Symbolene finnes alt som kode i Dres-G-tech `shared/ngf_symbols.py`
+  (18 metoder, mpl + ezdxf fra samme spec) — porteres til SVG/JS for
+  MapLibre. Kobler CV-kartet direkte til fagets egen symbolstandard.
+- **Symbolforslag utdanning/akademisk (2026-07-05, venter ENB-valg):**
+  utdanning = graduation-hatt (`skills/map-icons/utdanning_gradhatt_uxwing.svg`),
+  akademiske prosjekter = scroll m/ tekstlinjer
+  (`skills/map-icons/akademisk_scroll_uxwing.svg`). Alternativer vist i
+  kontaktark (rullet diplom, ark m/ segl, innrammet sertifikat).
+  Erstatter dagens «åpen bok» for utdanning ved implementering.
 - **ENB: gjennomgå alle features i atlaset — noen feil/mangler** (2026-07-04,
   ENB selv). Kjente punkter:
   - P16 Eiker–Langerud–Hasle lagt til med `needs_review: true` — rolle,
