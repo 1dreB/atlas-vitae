@@ -33,15 +33,14 @@ avstemt og konsolidert i **`data/locations_fasit.geojson`** (82 features).
 Alle 25 eksisterende P/A/U/F/B-koordinater rettet i kildene
 (`Karriere/lag_geojson.py` + `PORTRETT_EKSTRAER`); atlas + heatmap
 regenerert (klippesone følger nå Leirfivelveien 23).
+**Avklart 2026-07-05 (ENB):** Båstad = COWI for Statens vegvesen 2023
+(vegvesen.png hentet til assets/logos); forsøksfeltene = feltarbeid 2021,
+forsøkene fra 1960-tallet (akademisk); idx 28 = E6-strekningen (P05);
+Oreveien = betong for AFB.
 **Gjenstående åpne (ENB):**
 1. idx 4 — NRH-delområde uten navn
-2. idx 18 — forsøksfelt Nordmarka: bekreft + navn/år
-3. idx 28 — linja langs Mjøsa vest = E6 Moelv–Roterud-strekningen?
-4. idx 23 — Tussebekken-punkt = dublett, foreslås slettet
-5. Båstad overvannsløsning — arbeidsgiver + år
-6. Oreveien (Nesodden?) — hva + arbeidsgiver
-7. Forsøksfelt Magnor–Kongsvinger — år
-8. NYE features som skal INN i atlaset (venter kategorisering/år):
+2. idx 23 — Tussebekken-punkt = dublett, foreslås slettet
+3. NYE features som skal INN i atlaset (venter kategorisering/år):
    NRH-delgeometrier, ~25 AFB-prosjekter, ELH-delgeometrier
    (Hasle/Langerud/korridor), forsøksfeltene, Båstad, Oreveien —
    krever polygon/linje-støtte eller sentroid-punkter i datamodellen.
