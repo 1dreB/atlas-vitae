@@ -35,7 +35,8 @@
           "https://www.sykehusbygg.no/byggeprosjekt/prosjekter-i-helse-sor-ost-rhf/nye-rikshospitalet/"
         ],
         "logo": "sykehusbygg",
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": "profesjonell"
       }
     },
     {
@@ -62,10 +63,12 @@
         "rolle": "Disiplinleder Geoteknikk",
         "beskrivelse": "Geoteknisk prosjektering for utvidelse av eksisterende trafostasjon.",
         "urls": [
-          "https://www.statnett.no/om-statnett/nyheter-og-pressemeldinger/nyhetsarkiv-2025/okt-behov-for-a-fornye-og-oppgradere-stromnettet-i-innlandet/"
+          "https://www.statnett.no/om-statnett/nyheter-og-pressemeldinger/nyhetsarkiv-2025/okt-behov-for-a-fornye-og-oppgradere-stromnettet-i-innlandet/",
+          "https://www.statnett.no/globalassets/for-aktorer-i-kraftsystemet/planer-og-analyser/omradeplaner/innlandet/omradeplan-innlandet-2025.pdf"
         ],
         "logo": "statnett",
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": "profesjonell"
       }
     },
     {
@@ -95,7 +98,8 @@
           "https://www.statnett.no/vare-prosjekter/region-ost/nore-transformatorstasjon/"
         ],
         "logo": "statnett",
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": "profesjonell"
       }
     },
     {
@@ -125,7 +129,8 @@
           "https://www.selvaagbolig.no/akershus/skarerbyen/"
         ],
         "logo": "veidekke",
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": "profesjonell"
       }
     },
     {
@@ -156,7 +161,8 @@
           "https://e6mr.no/"
         ],
         "logo": "nye-veier",
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": "profesjonell"
       }
     },
     {
@@ -186,7 +192,8 @@
           "https://www.banenor.no/prosjekter/alle-prosjekter/dobbeltspor-gjennom-stange-kommune/"
         ],
         "logo": "banenor",
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": "profesjonell"
       }
     },
     {
@@ -214,7 +221,8 @@
         "beskrivelse": "Ny flerbrukshall på Refstad, Oslo.",
         "urls": [],
         "logo": "oslobygg",
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": "profesjonell"
       }
     },
     {
@@ -242,7 +250,8 @@
         "beskrivelse": "Geoteknisk prosjektering av ny kommunal vannledning.",
         "urls": [],
         "logo": "baerum-kommune",
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": "profesjonell"
       }
     },
     {
@@ -270,7 +279,8 @@
         "beskrivelse": "Geoteknisk prosjektering ny bru over Tussebekken.",
         "urls": [],
         "logo": "nordre-follo",
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": "profesjonell"
       }
     },
     {
@@ -298,7 +308,8 @@
         "beskrivelse": "Geoteknisk prosjektering ny bru i Kirkebyveien, inkl. utredning av områdeskredfare.",
         "urls": [],
         "logo": "baerum-kommune",
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": "profesjonell"
       }
     },
     {
@@ -326,7 +337,8 @@
         "beskrivelse": "Feltarbeid grunnboring for nytt samfunnshus.",
         "urls": [],
         "logo": "krodsherad",
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": "profesjonell"
       }
     },
     {
@@ -354,7 +366,8 @@
         "beskrivelse": "Geotekniske grunnundersøkelser langs ny vannledningtrasé.",
         "urls": [],
         "logo": "movar",
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": "profesjonell"
       }
     },
     {
@@ -384,7 +397,8 @@
           "https://publikasjoner.nve.no/eksternrapport/2021/eksternrapport2021_04.pdf"
         ],
         "logo": null,
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": "akademisk"
       }
     },
     {
@@ -412,7 +426,8 @@
         "beskrivelse": "Geoteknisk prosjektering infrastruktur for 1 500+ boligenheter.",
         "urls": [],
         "logo": "selvaag",
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": "profesjonell"
       }
     },
     {
@@ -442,7 +457,8 @@
           "https://littlecottonwoodeis.udot.utah.gov/"
         ],
         "logo": "udot",
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": "akademisk"
       }
     },
     {
@@ -460,7 +476,7 @@
         "navn": "Eiker–Langerud–Hasle (Tegneby trafostasjon)",
         "sted": "Vestby, Akershus",
         "land": "Norge",
-        "start": 2026,
+        "start": 2025,
         "slutt": null,
         "sektor": "energi",
         "oppdragstype": "Grunnundersøkelser",
@@ -472,7 +488,8 @@
           "https://www.statnett.no/vare-prosjekter/region-ost/eiker-langerud-hasle/"
         ],
         "logo": "statnett",
-        "needs_review": true
+        "needs_review": false,
+        "kontekst": "profesjonell"
       }
     },
     {
@@ -502,7 +519,8 @@
           "https://www.multiconsult.no"
         ],
         "logo": null,
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": null
       }
     },
     {
@@ -532,7 +550,8 @@
           "https://www.cowi.com/no"
         ],
         "logo": null,
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": null
       }
     },
     {
@@ -562,7 +581,8 @@
           "https://www.heming.no"
         ],
         "logo": null,
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": null
       }
     },
     {
@@ -592,7 +612,8 @@
           "https://www.multiconsult.no"
         ],
         "logo": null,
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": null
       }
     },
     {
@@ -622,7 +643,8 @@
           "https://www.arnesenfrohaug.no"
         ],
         "logo": null,
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": null
       }
     },
     {
@@ -652,7 +674,8 @@
           "https://utahutes.com/sports/alpine-skiing"
         ],
         "logo": null,
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": null
       }
     },
     {
@@ -682,7 +705,8 @@
           "https://www.ntnu.no/studier/mtbygg"
         ],
         "logo": null,
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": null
       }
     },
     {
@@ -713,7 +737,8 @@
           "https://utahutes.com/sports/alpine-skiing"
         ],
         "logo": null,
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": null
       }
     },
     {
@@ -743,7 +768,8 @@
           "https://www.donski.vgs.no"
         ],
         "logo": null,
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": null
       }
     },
     {
@@ -771,7 +797,8 @@
         "beskrivelse": "Fødested. Oppvekst i Lommedalen med tilhørighet i Lommedalens IL alpinklubb.",
         "urls": [],
         "logo": null,
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": null
       }
     },
     {
@@ -799,7 +826,8 @@
         "beskrivelse": "Nåværende bosted.",
         "urls": [],
         "logo": null,
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": null
       }
     },
     {
@@ -829,7 +857,2359 @@
           "https://www.oslo-universitetssykehus.no"
         ],
         "logo": null,
-        "needs_review": false
+        "needs_review": false,
+        "kontekst": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.830129,
+          60.045503
+        ]
+      },
+      "properties": {
+        "id": "FF01",
+        "kategori": "feltarbeid",
+        "navn": "Feltarbeid forsøksfelt Nordmarka",
+        "sted": null,
+        "land": "Norge",
+        "start": 2021,
+        "slutt": 2021,
+        "sektor": null,
+        "oppdragstype": null,
+        "oppdragsgiver": null,
+        "arbeidsgiver": null,
+        "rolle": null,
+        "beskrivelse": "Feltarbeid 2021; forsøkene utført på 1960-tallet.",
+        "urls": [],
+        "logo": null,
+        "needs_review": false,
+        "kontekst": "akademisk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.064168,
+          60.099539
+        ]
+      },
+      "properties": {
+        "id": "FF02",
+        "kategori": "feltarbeid",
+        "navn": "Feltarbeid forsøksfelt Magnor–Kongsvinger",
+        "sted": null,
+        "land": "Norge",
+        "start": 2021,
+        "slutt": 2021,
+        "sektor": null,
+        "oppdragstype": null,
+        "oppdragsgiver": null,
+        "arbeidsgiver": null,
+        "rolle": null,
+        "beskrivelse": "Feltarbeid 2021; forsøkene utført på 1960-tallet.",
+        "urls": [],
+        "logo": null,
+        "needs_review": false,
+        "kontekst": "akademisk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          11.291036,
+          59.715753
+        ]
+      },
+      "properties": {
+        "id": "P17",
+        "kategori": "prosjekt",
+        "navn": "Grunnundersøkelser Båstad – ny overvannsløsning",
+        "sted": "Båstad, Indre Østfold",
+        "land": "Norge",
+        "start": 2023,
+        "slutt": 2023,
+        "sektor": "VA",
+        "oppdragstype": "Grunnundersøkelser",
+        "oppdragsgiver": "Statens vegvesen",
+        "arbeidsgiver": "Cowi Norge AS",
+        "rolle": null,
+        "beskrivelse": null,
+        "urls": [],
+        "logo": "vegvesen",
+        "needs_review": false,
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.45927,
+          59.854245
+        ]
+      },
+      "properties": {
+        "id": "AFB01",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.499457,
+          59.86315
+        ]
+      },
+      "properties": {
+        "id": "AFB02",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.506698,
+          59.860892
+        ]
+      },
+      "properties": {
+        "id": "AFB03",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.459419,
+          59.882133
+        ]
+      },
+      "properties": {
+        "id": "AFB04",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.497232,
+          59.885439
+        ]
+      },
+      "properties": {
+        "id": "AFB05",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.542107,
+          59.892171
+        ]
+      },
+      "properties": {
+        "id": "AFB06",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.473194,
+          59.934287
+        ]
+      },
+      "properties": {
+        "id": "AFB07",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.510075,
+          59.941517
+        ]
+      },
+      "properties": {
+        "id": "AFB08",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.524389,
+          59.939655
+        ]
+      },
+      "properties": {
+        "id": "AFB09",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.473173,
+          59.959405
+        ]
+      },
+      "properties": {
+        "id": "AFB10",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.469331,
+          59.959605
+        ]
+      },
+      "properties": {
+        "id": "AFB11",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.508846,
+          59.950063
+        ]
+      },
+      "properties": {
+        "id": "AFB12",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.732162,
+          59.934641
+        ]
+      },
+      "properties": {
+        "id": "AFB13",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid – Ullevål",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.670052,
+          59.961379
+        ]
+      },
+      "properties": {
+        "id": "AFB14",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.616741,
+          59.916708
+        ]
+      },
+      "properties": {
+        "id": "AFB15",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.682729,
+          59.94281
+        ]
+      },
+      "properties": {
+        "id": "AFB16",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.563805,
+          59.919211
+        ]
+      },
+      "properties": {
+        "id": "AFB17",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.61654,
+          59.916636
+        ]
+      },
+      "properties": {
+        "id": "AFB18",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.602061,
+          59.92189
+        ]
+      },
+      "properties": {
+        "id": "AFB19",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid – Underhaugsveien 55a",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.409886,
+          59.842369
+        ]
+      },
+      "properties": {
+        "id": "AFB20",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid – Hanevoldveien 26e",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.727863,
+          59.938602
+        ]
+      },
+      "properties": {
+        "id": "AFB21",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid – Hasselhaugveien",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.735467,
+          59.953406
+        ]
+      },
+      "properties": {
+        "id": "AFB22",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid – Konvallveien 21",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.641692,
+          59.663124
+        ]
+      },
+      "properties": {
+        "id": "AFB23",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid – Oreveien",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.592189,
+          59.901404
+        ]
+      },
+      "properties": {
+        "id": "AFB24",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid – Fagerstrandveien 33",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.663113,
+          59.95306
+        ]
+      },
+      "properties": {
+        "id": "AFB25",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid – Arnebråtveien 81",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.661205,
+          59.922964
+        ]
+      },
+      "properties": {
+        "id": "AFB26",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid – Ullernveien 7b",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.637584,
+          59.941733
+        ]
+      },
+      "properties": {
+        "id": "AFB27",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid – Melumveien 13",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.799352,
+          59.889269
+        ]
+      },
+      "properties": {
+        "id": "AFB28",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid – Vestengsvingen 8",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.387436,
+          59.805068
+        ]
+      },
+      "properties": {
+        "id": "AFB29",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid – Heggedalsveien 56",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.800648,
+          59.945254
+        ]
+      },
+      "properties": {
+        "id": "AFB30",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid – Sophus Aars’ Vei",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.73834,
+          59.954581
+        ]
+      },
+      "properties": {
+        "id": "AFB31",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid – Borgestadveien 1b",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.602767,
+          59.902228
+        ]
+      },
+      "properties": {
+        "id": "AFB32",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid – Michelets Vei 82",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.712309,
+          59.912443
+        ]
+      },
+      "properties": {
+        "id": "AFB33",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.752427,
+          59.959226
+        ]
+      },
+      "properties": {
+        "id": "AFB34",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.655212,
+          59.967515
+        ]
+      },
+      "properties": {
+        "id": "AFB35",
+        "kategori": "prosjekt",
+        "navn": "Betongarbeid",
+        "sted": null,
+        "land": "Norge",
+        "start": 2017,
+        "slutt": 2019,
+        "sektor": "bygg",
+        "oppdragstype": "Utførelse (betong)",
+        "oppdragsgiver": null,
+        "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
+        "rolle": "Betongarbeider",
+        "beskrivelse": "Forskaling, armering og støp.",
+        "urls": [],
+        "logo": "arnesen-frohaug",
+        "needs_review": false,
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.711559,
+              59.947746
+            ],
+            [
+              10.710469,
+              59.947096
+            ],
+            [
+              10.711939,
+              59.946608
+            ],
+            [
+              10.712729,
+              59.947387
+            ],
+            [
+              10.711559,
+              59.947746
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P01",
+        "navn": "NRH Riggplass",
+        "sektor": "bygg",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.712315,
+              59.948769
+            ],
+            [
+              10.712062,
+              59.948755
+            ],
+            [
+              10.712713,
+              59.947527
+            ],
+            [
+              10.712499,
+              59.947108
+            ],
+            [
+              10.713044,
+              59.947103
+            ],
+            [
+              10.713054,
+              59.94759
+            ],
+            [
+              10.712879,
+              59.948506
+            ],
+            [
+              10.712879,
+              59.948506
+            ],
+            [
+              10.712315,
+              59.948769
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P01",
+        "navn": "NRH utomhus vest",
+        "sektor": "bygg",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.713404,
+              59.948935
+            ],
+            [
+              10.712966,
+              59.948219
+            ],
+            [
+              10.713093,
+              59.947605
+            ],
+            [
+              10.713171,
+              59.947337
+            ],
+            [
+              10.713745,
+              59.947152
+            ],
+            [
+              10.714494,
+              59.947727
+            ],
+            [
+              10.714981,
+              59.947912
+            ],
+            [
+              10.714659,
+              59.947951
+            ],
+            [
+              10.714601,
+              59.948687
+            ],
+            [
+              10.713404,
+              59.948935
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P01",
+        "navn": "Nye Rikshospitalet",
+        "sektor": "bygg",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.715265,
+              59.947888
+            ],
+            [
+              10.714702,
+              59.947784
+            ],
+            [
+              10.714118,
+              59.947397
+            ],
+            [
+              10.714232,
+              59.947287
+            ],
+            [
+              10.714948,
+              59.947683
+            ],
+            [
+              10.715331,
+              59.947637
+            ],
+            [
+              10.715265,
+              59.947888
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P01",
+        "navn": "NRH utomhusarbeider Bygg J",
+        "sektor": "bygg",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.717458,
+              59.947353
+            ],
+            [
+              10.717581,
+              59.947232
+            ],
+            [
+              10.717559,
+              59.946979
+            ],
+            [
+              10.717102,
+              59.947133
+            ],
+            [
+              10.716675,
+              59.946873
+            ],
+            [
+              10.717212,
+              59.94669
+            ],
+            [
+              10.717796,
+              59.946833
+            ],
+            [
+              10.718082,
+              59.946963
+            ],
+            [
+              10.718007,
+              59.947282
+            ],
+            [
+              10.717458,
+              59.947353
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P01",
+        "navn": "NRH Bygg A",
+        "sektor": "bygg",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.718025,
+              59.946774
+            ],
+            [
+              10.717849,
+              59.946785
+            ],
+            [
+              10.717031,
+              59.946114
+            ],
+            [
+              10.717212,
+              59.945887
+            ],
+            [
+              10.717506,
+              59.945909
+            ],
+            [
+              10.718025,
+              59.946774
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P01",
+        "navn": "NRH Gaustadalléen – tørrmur",
+        "sektor": "bygg",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.719693,
+              59.947405
+            ],
+            [
+              10.719648,
+              59.947302
+            ],
+            [
+              10.720621,
+              59.94742
+            ],
+            [
+              10.723098,
+              59.948593
+            ],
+            [
+              10.723098,
+              59.948638
+            ],
+            [
+              10.721579,
+              59.948246
+            ],
+            [
+              10.720312,
+              59.947471
+            ],
+            [
+              10.719693,
+              59.947405
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P01",
+        "navn": "NRH Klaus Torgårds vei",
+        "sektor": "bygg",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.721859,
+              59.947235
+            ],
+            [
+              10.722272,
+              59.948003
+            ],
+            [
+              10.721668,
+              59.947848
+            ],
+            [
+              10.720872,
+              59.946962
+            ],
+            [
+              10.721859,
+              59.947235
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P01",
+        "navn": "NRH ny gang- og sykkelvei",
+        "sektor": "bygg",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.715157,
+              59.951632
+            ],
+            [
+              10.713746,
+              59.951496
+            ],
+            [
+              10.713913,
+              59.951396
+            ],
+            [
+              10.715345,
+              59.951417
+            ],
+            [
+              10.715157,
+              59.951632
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P01",
+        "navn": "NRH Q-tomta",
+        "sektor": "bygg",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.286563,
+              59.718309
+            ],
+            [
+              11.28613,
+              59.71602
+            ],
+            [
+              11.297033,
+              59.711839
+            ],
+            [
+              11.29889,
+              59.714288
+            ],
+            [
+              11.286563,
+              59.718309
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P17",
+        "navn": "Grunnundersøkelser Båstad – ny overvannsløsning",
+        "sektor": "VA",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.694276,
+              59.477752
+            ],
+            [
+              10.699285,
+              59.479211
+            ],
+            [
+              10.699939,
+              59.483616
+            ],
+            [
+              10.704327,
+              59.491206
+            ],
+            [
+              10.700689,
+              59.492266
+            ],
+            [
+              10.697235,
+              59.487611
+            ],
+            [
+              10.694276,
+              59.477752
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P12",
+        "navn": "Grunnundersøkelser MOVAR vannledning",
+        "sektor": "VA",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.80534,
+              59.762019
+            ],
+            [
+              10.804854,
+              59.760967
+            ],
+            [
+              10.806724,
+              59.760605
+            ],
+            [
+              10.808631,
+              59.761331
+            ],
+            [
+              10.8111,
+              59.761989
+            ],
+            [
+              10.812079,
+              59.761887
+            ],
+            [
+              10.812023,
+              59.762136
+            ],
+            [
+              10.81136,
+              59.762372
+            ],
+            [
+              10.811274,
+              59.762785
+            ],
+            [
+              10.807815,
+              59.762107
+            ],
+            [
+              10.80534,
+              59.762019
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P09",
+        "navn": "Tussebekken bru",
+        "sektor": "samferdsel",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.621858,
+              60.17949
+            ],
+            [
+              9.62046,
+              60.180382
+            ],
+            [
+              9.619111,
+              60.179814
+            ],
+            [
+              9.621759,
+              60.178913
+            ],
+            [
+              9.621858,
+              60.17949
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P11",
+        "navn": "Grunnundersøkelser Krødsherad samfunnshus",
+        "sektor": "bygg",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              9.315464,
+              61.483001
+            ],
+            [
+              9.310281,
+              61.484783
+            ],
+            [
+              9.307636,
+              61.482424
+            ],
+            [
+              9.311603,
+              61.481671
+            ],
+            [
+              9.315464,
+              61.483001
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P02",
+        "navn": "Øvre Vinstra trafostasjon – utvidelse",
+        "sektor": "energi",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            10.578025,
+            60.980457
+          ],
+          [
+            10.596066,
+            60.971168
+          ],
+          [
+            10.603396,
+            60.967575
+          ],
+          [
+            10.615035,
+            60.964839
+          ],
+          [
+            10.620191,
+            60.962521
+          ],
+          [
+            10.62337,
+            60.957717
+          ],
+          [
+            10.627572,
+            60.953001
+          ],
+          [
+            10.636673,
+            60.950565
+          ],
+          [
+            10.641044,
+            60.948091
+          ],
+          [
+            10.643982,
+            60.941072
+          ],
+          [
+            10.650677,
+            60.9353
+          ],
+          [
+            10.654545,
+            60.930101
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P05",
+        "navn": "P05 E6 Moelv–Roterud – strekningen",
+        "sektor": "samferdsel",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.69128,
+              60.918995
+            ],
+            [
+              10.695487,
+              60.921652
+            ],
+            [
+              10.685027,
+              60.927435
+            ],
+            [
+              10.653472,
+              60.92987
+            ],
+            [
+              10.653413,
+              60.927512
+            ],
+            [
+              10.662945,
+              60.916956
+            ],
+            [
+              10.69128,
+              60.918995
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P05",
+        "navn": "Reguleringsplan E6 Moelv–Roterud",
+        "sektor": "samferdsel",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            11.2691371,
+            60.595658
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P06",
+        "navn": "Tangenvika jernbanebru",
+        "sektor": "samferdsel",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.271858,
+            60.583025
+          ],
+          [
+            11.270263,
+            60.586381
+          ],
+          [
+            11.268699,
+            60.589705
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P06",
+        "navn": "Tangenvika jernbanebru",
+        "sektor": "samferdsel",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.732074,
+              59.934748
+            ],
+            [
+              10.732152,
+              59.934472
+            ],
+            [
+              10.732292,
+              59.934485
+            ],
+            [
+              10.732216,
+              59.934751
+            ],
+            [
+              10.732074,
+              59.934748
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "AFB13",
+        "navn": "Betongarbeid – Ullevål",
+        "sektor": "bygg",
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            10.616611,
+            59.916668
+          ],
+          [
+            10.616871,
+            59.916749
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "AFB15",
+        "navn": "Betongarbeid",
+        "sektor": "bygg",
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.56378,
+              59.919125
+            ],
+            [
+              10.564045,
+              59.919274
+            ],
+            [
+              10.563835,
+              59.919347
+            ],
+            [
+              10.563586,
+              59.919186
+            ],
+            [
+              10.56378,
+              59.919125
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "AFB17",
+        "navn": "Betongarbeid",
+        "sektor": "bygg",
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.616556,
+              59.916675
+            ],
+            [
+              10.61644,
+              59.916623
+            ],
+            [
+              10.616519,
+              59.916584
+            ],
+            [
+              10.616629,
+              59.916623
+            ],
+            [
+              10.616556,
+              59.916675
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "AFB18",
+        "navn": "Betongarbeid",
+        "sektor": "bygg",
+        "kontekst": "håndverk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.150271,
+            59.317263
+          ],
+          [
+            11.094604,
+            59.335032
+          ],
+          [
+            10.958187,
+            59.416134
+          ],
+          [
+            10.891073,
+            59.460754
+          ],
+          [
+            10.780024,
+            59.503318
+          ],
+          [
+            10.750023,
+            59.515928
+          ],
+          [
+            10.65481,
+            59.565677
+          ],
+          [
+            10.612408,
+            59.574587
+          ],
+          [
+            10.447137,
+            59.612558
+          ],
+          [
+            10.390394,
+            59.617185
+          ],
+          [
+            10.25967,
+            59.652585
+          ],
+          [
+            10.157121,
+            59.687519
+          ],
+          [
+            9.925917,
+            59.715844
+          ],
+          [
+            9.848517,
+            59.717528
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P16",
+        "navn": "ELH – 420 kV-korridoren Eiker–Langerud–Hasle",
+        "sektor": "energi",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.75341,
+              59.513942
+            ],
+            [
+              10.756867,
+              59.512243
+            ],
+            [
+              10.760054,
+              59.513895
+            ],
+            [
+              10.761163,
+              59.51516
+            ],
+            [
+              10.759258,
+              59.516867
+            ],
+            [
+              10.756065,
+              59.516147
+            ],
+            [
+              10.75341,
+              59.513942
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P16",
+        "navn": "ELH – Langerud transformatorstasjon",
+        "sektor": "energi",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.741507,
+              59.515519
+            ],
+            [
+              10.740734,
+              59.517097
+            ],
+            [
+              10.738402,
+              59.517353
+            ],
+            [
+              10.738598,
+              59.515456
+            ],
+            [
+              10.741507,
+              59.515519
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P16",
+        "navn": "Eiker–Langerud–Hasle (Tegneby trafostasjon)",
+        "sektor": "energi",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.946795,
+              59.923576
+            ],
+            [
+              10.946567,
+              59.923467
+            ],
+            [
+              10.948827,
+              59.923332
+            ],
+            [
+              10.948889,
+              59.923538
+            ],
+            [
+              10.9476,
+              59.92359
+            ],
+            [
+              10.946795,
+              59.923576
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P04",
+        "navn": "Skårerbyen BT 7 og 8 – rig",
+        "sektor": "bygg",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.805004,
+              59.937419
+            ],
+            [
+              10.802271,
+              59.937357
+            ],
+            [
+              10.80003,
+              59.936414
+            ],
+            [
+              10.801249,
+              59.935283
+            ],
+            [
+              10.805087,
+              59.934975
+            ],
+            [
+              10.805004,
+              59.937419
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P07",
+        "navn": "Refstad flerbrukshall",
+        "sektor": "bygg",
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.07216,
+              70.031836
+            ],
+            [
+              23.0706,
+              70.030741
+            ],
+            [
+              23.072898,
+              70.029878
+            ],
+            [
+              23.075708,
+              70.030256
+            ],
+            [
+              23.073665,
+              70.031186
+            ],
+            [
+              23.073579,
+              70.031855
+            ],
+            [
+              23.07216,
+              70.031836
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P13",
+        "navn": "Kvikkleireskred Kråkneset",
+        "sektor": "geofare",
+        "kontekst": "akademisk"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -111.777178,
+            40.572766
+          ],
+          [
+            -111.763118,
+            40.571659
+          ],
+          [
+            -111.744198,
+            40.571566
+          ],
+          [
+            -111.723897,
+            40.572362
+          ],
+          [
+            -111.705432,
+            40.570163
+          ],
+          [
+            -111.692488,
+            40.574037
+          ],
+          [
+            -111.673282,
+            40.578359
+          ],
+          [
+            -111.657556,
+            40.582032
+          ],
+          [
+            -111.640705,
+            40.588674
+          ]
+        ]
+      },
+      "properties": {
+        "kategori": "omriss",
+        "parent": "P15",
+        "navn": "Feasibility Study Little Cottonwood Canyon",
+        "sektor": "samferdsel",
+        "kontekst": "akademisk"
       }
     }
   ]

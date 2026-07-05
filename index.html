@@ -196,19 +196,46 @@
       `<polygon points="10,2 19,18 1,18" fill="${f}" stroke="${s}" stroke-width="1.2"/>` +
       `<polyline points="4,18 8,11 11,14 14,9 17,18" fill="none" stroke="${s}" stroke-width="0.9" opacity="0.7"/>`,
 
-    // Fartsdisipliner — nedadvendte chevroner (fart/utfor), tydelig ≠ fjell.
-    utfor: (f, s) =>   // Utfor: dobbel chevron
-      `<polygon points="2,4 10,10 18,4 18,7.5 10,13.5 2,7.5" fill="${f}" stroke="${s}" stroke-width="1"/>` +
-      `<polygon points="2,9.5 10,15.5 18,9.5 18,13 10,19 2,13" fill="${f}" stroke="${s}" stroke-width="1"/>`,
-    superg: (f, s) =>  // Super-G: enkel chevron
-      `<polygon points="2,6 10,12 18,6 18,10 10,16 2,10" fill="${f}" stroke="${s}" stroke-width="1.1"/>`,
+    // ── Alpine porter (ENB-spec 2026-07-04, godkjent) ──────────────────────
+    // Slalåm: oldschool staur med trekantflagg i topp (farge = cats.color).
+    slalomstaur: (f, s) =>
+      `<rect x="8.6" y="2" width="1.6" height="16.5" fill="${f}" stroke="${s}" stroke-width="0.5"/>` +
+      `<polygon points="10.2,2 16.5,3.6 10.2,5.9" fill="${f}" stroke="${s}" stroke-width="0.5"/>`,
+    // Port: to staur + helfarget flagg i øvre del (GS/SG).
+    port: (f, s) =>
+      `<rect x="3.4" y="3" width="1.6" height="15.5" fill="${f}" stroke="${s}" stroke-width="0.5"/>` +
+      `<rect x="15" y="3" width="1.6" height="15.5" fill="${f}" stroke="${s}" stroke-width="0.5"/>` +
+      `<rect x="4.2" y="4" width="11.6" height="5.8" fill="${f}" stroke="${s}" stroke-width="0.6"/>`,
+    // Utforport: flagget går nesten helt ned.
+    utforport: (f, s) =>
+      `<rect x="3.4" y="3" width="1.6" height="15.5" fill="${f}" stroke="${s}" stroke-width="0.5"/>` +
+      `<rect x="15" y="3" width="1.6" height="15.5" fill="${f}" stroke="${s}" stroke-width="0.5"/>` +
+      `<rect x="4.2" y="4" width="11.6" height="12.5" fill="${f}" stroke="${s}" stroke-width="0.6"/>`,
+    // Kombi: utforport (farge f) + blå slalåmstaur på skrå over.
+    kombi: (f, s) =>
+      `<rect x="4.4" y="3" width="1.4" height="15.5" fill="${f}" stroke="${s}" stroke-width="0.5"/>` +
+      `<rect x="14.6" y="3" width="1.4" height="15.5" fill="${f}" stroke="${s}" stroke-width="0.5"/>` +
+      `<rect x="5.1" y="3.9" width="10.2" height="11.8" fill="${f}" stroke="${s}" stroke-width="0.6"/>` +
+      `<polygon points="2.6,18.3 4,18.9 13,3.1 11.6,2.5" fill="#1d4fd7"/>` +
+      `<polygon points="12.6,2.9 17.2,4.4 13.6,6.3" fill="#1d4fd7"/>`,
   };
+
+  // Innebygde enkelt-path-ikoner (UXWing, fri lisens) — farges via fill.
+  const RAW_ICONS = {
+    betongbil: { viewBox: '0 0 512 350.14', d: 'M250.38 250.51c-27.51 0-49.82 22.3-49.82 49.82 0 27.51 22.31 49.81 49.82 49.81s49.81-22.3 49.81-49.81c0-27.52-22.3-49.82-49.81-49.82zm180.05-1.39c-27.89 0-50.51 22.61-50.51 50.51 0 27.89 22.62 50.51 50.51 50.51 27.9 0 50.51-22.62 50.51-50.51 0-27.9-22.61-50.51-50.51-50.51zm0 31.09c-10.72 0-19.41 8.69-19.41 19.42 0 10.72 8.69 19.42 19.41 19.42s19.42-8.7 19.42-19.42c0-10.73-8.7-19.42-19.42-19.42zM384.29 70.15h63.86l63.35 68.17.5 1.26v99.08c0 9.33-3.78 17.37-9.88 23.14-4.76 4.49-10.92 7.59-17.79 8.81l-.09-.15-.05-.1-.13-.24-.14-.25-.03-.06-.11-.18-.13-.24-.13-.22-.01-.03-.14-.24-.15-.24-.07-.13-.07-.11-.14-.24-.14-.24-.03-.04-.12-.2-.15-.24-.12-.19-.02-.04-.15-.24-.15-.24-.07-.1-.08-.13-.16-.24-.15-.23-.01-.02-.14-.21-.16-.24-.11-.17-.04-.06-.16-.23-.16-.23-.06-.09-.1-.13-.16-.23-.16-.23v-.01l-.16-.22-.16-.22-.17-.23-.16-.22-.17-.23-.05-.07-.11-.15-.17-.22-.16-.21-.01-.01-.17-.22-.17-.22-.1-.13-.07-.09-.18-.22-.17-.22-.04-.05-.13-.17-.18-.21-.16-.19-.02-.03-.17-.21-.18-.21-.09-.11-.09-.11-.18-.21-.18-.21-.03-.03-.16-.18-.18-.21-.15-.16-.04-.04-.18-.21-.19-.21-.08-.09-.1-.12-.19-.2-.19-.2-.01-.02-.18-.19-.19-.2-.14-.14-.05-.06-.2-.2-.19-.2-.07-.07-.12-.13-.2-.2-.19-.19c-11.08-11.08-26.38-17.93-43.28-17.93-13.4 0-25.85 4.32-35.94 11.67l-.08.05-.05.04-.12.09-.12.08-.12.09-.12.1-.24.18-.12.09-.12.09-.12.09-.05.03-.07.06-.12.09-.12.1-.12.09-.12.09-.03.03-.09.07-.12.09-.11.09-.12.1-.12.09-.02.01-.1.08-.11.1-.12.1-.12.09-.11.1-.12.09-.12.1-.11.1-.12.09-.1.09-.01.01-.12.1-.11.1-.12.09-.11.1-.09.08-.02.02-.12.1-.11.1-.11.1-.12.1-.07.06-.04.04-.11.1-.12.1-.11.1-.11.1-.06.05-.05.05-.11.1-.11.1-.11.11-.11.1-.05.04-.06.06-.11.1-.11.11-.11.1-.11.1-.03.03-.08.08-.11.1-.11.11-.11.1-.1.11-.02.01-.2.2-.11.1-.1.11-.11.11-.2.2-.09.08-.12.13-.11.11-.05.05-.04.04-.2.21-.04.04-.16.17-.01.02-.11.11-.08.07-.19.21-.01.01-.12.13-.07.08-.09.09-.1.12-.17.18-.03.03-.04.04-.2.23-.15.16-.12.14-.02.02-.05.05-.19.22-.01.02-.18.2-.05.06-.04.04-.1.11-.16.2-.02.03-.16.18-.03.03-.06.07-.13.15-.13.16-.05.07-.07.08-.11.14-.03.03-.16.19-.09.12-.07.09-.02.02-.17.21-.01.01-.18.23-.06.07-.02.04-.23.29-.04.05-.18.23v.01l-.03.03-.14.19-.1.13-.08.1-.1.13-.07.1-.17.23-.07.09-.1.15-.02.03-.12.15-.2.28-.04.05-.07.11-.06.08-.1.14-.22.31-.01.02v.01l-.04.04-.12.19-.07.1-.1.14-.12.18-.01.02-.03.04-.16.24-.04.06-.12.18-.05.07-.06.09-.05.08-.16.25-.01.01-.12.19-.03.04-.07.11-.22.35-.02.03-.06.1-.13.21-.11.18-.11.17-.03.06-.01.02-.15.25-.02.02-.13.22-.07.13-.08.12-.13.23-.01.02-.15.26-.01.01-.04.06-.09.18-.11.18-.04.07-.08.15-.06.1-.02.04-.12.22-.07.14-.07.11-.02.04-.11.2-.01.02-.13.25-.05.09-.05.09-.04.08a62.246 62.246 0 0 0-3.12 6.96h-66.44a61.082 61.082 0 0 0-13.53-20.59l.02-.02c-10.95-10.94-26.08-17.72-42.78-17.72-16.71 0-31.84 6.78-42.78 17.72l-.61.66a60.91 60.91 0 0 0-12.9 19.95h-17.57a61.082 61.082 0 0 0-13.53-20.59l.02-.02c-10.95-10.94-26.07-17.72-42.78-17.72s-31.84 6.78-42.78 17.72l-.61.66a60.91 60.91 0 0 0-12.9 19.95h-6.9c-7.07 0-12.86-5.55-12.86-12.25v-31.62c0-6.7 5.83-12.25 12.86-12.25h302.37L375.5 79.08c.26-2.37 1.29-4.66 2.87-6.31 1.52-1.6 3.55-2.62 5.92-2.62zM257.36 217.17H76.41v-37.26c7.58 2.12 14.62 4.15 21.26 6.08-.28-1.15-.21-2.28.1-3.3l53.5-176.18c1.77-5.81 5.37-7.75 11.71-5.74l54.27 17.53c11.58 4.52 12.45 7.6 7.61 21.31l-52.2 165.3c22.4 3.67 48.04 5.54 84.7 5.2v7.06zm96.84-13.06h-38.55c-.72 0-1.31.6-1.31 1.32v10.43c0 .72.59 1.31 1.31 1.31h38.55c.72 0 1.31-.59 1.31-1.31v-10.43c0-.73-.59-1.32-1.31-1.32zm3.33-68.67h-9.6c-.77 0-1.43.65-1.43 1.43v4.55l-28-5.3 5.68-19.29c4.79-12.53 1.08-16.56-11.49-27.4-28.35-24.45-52.4-42.66-74.97-55.89-.54 2.75-1.46 5.79-2.68 9.28l-51.48 163.04c33.28 3.56 67.96 1.62 104.34-4.5 13.7-2.31 12.72-4.56 15.2-12.98l.49-1.63 36.23 5.95v6.34c0 .77.64 1.43 1.43 1.43h9.6c.79 0 1.34-.65 1.43-1.43l6.68-62.17c.08-.79-.67-1.43-1.43-1.43zM141.01 3.67c-28.05-1.68-59.58.95-99 5.95-9.92 1.26-13.07 2.62-16.12 12.29L3.03 94.4c-4.37 13.86-5.08 13.44 5.16 23.67 25.92 25.92 52.51 45.46 79.97 59.56L141.01 3.67zm310.92 97.5 35.69 38.41v14h-78.98v-52.41h43.29zm-331.7 149.34c-27.51 0-49.82 22.3-49.82 49.82 0 27.51 22.31 49.81 49.82 49.81s49.81-22.3 49.81-49.81c0-27.52-22.3-49.82-49.81-49.82zm0 30.65c-10.59 0-19.17 8.58-19.17 19.17 0 10.58 8.58 19.16 19.17 19.16 10.58 0 19.16-8.58 19.16-19.16 0-10.59-8.58-19.17-19.16-19.17zm130.15 0c-10.59 0-19.17 8.58-19.17 19.17 0 10.58 8.58 19.16 19.17 19.16 10.58 0 19.16-8.58 19.16-19.16 0-10.59-8.58-19.17-19.16-19.17z' },
+    gradhatt: { viewBox: '0 0 122.88 73.27', d: 'M104.27,58.88l-0.54-19.99l-32.85,9.49c-2.96,0.65-5.88,0.96-8.74,0.97c-3.07,0.01-6.09-0.32-9.06-0.97 L21.7,38.79v20.27c0.9,10.53,31.11,13.75,40.38,14.19c7.43,0.36,36.78-3.52,40.64-9.57C103.55,62.36,104.07,60.76,104.27,58.88 L104.27,58.88z M117.58,24.5v24.43h0.77c0.53,0,0.96,0.43,0.96,0.96v6.57c0,0.52-0.43,0.96-0.96,0.96h-0.77v2.3 c0.98,0.18,1.73,1.05,1.73,2.08v0c0,1.16-0.96,2.12-2.12,2.12h-3.79c-1.16,0-2.12-0.95-2.12-2.12v0c0-1.03,0.75-1.9,1.73-2.08v-2.3 h-0.77c-0.52,0-0.96-0.43-0.96-0.96v-6.57c0-0.53,0.43-0.96,0.96-0.96h0.77v-23L73.03,38.35c-7.24,1.72-14.48,1.84-21.72,0 L7.18,25.18l-3.99-1.19c-4.97-2.03-3.73-6.8,0.9-7.9L54,1.19c5.15-1.47,10.29-1.7,15.44,0l49.01,14.72 c5.33,1.3,6.38,6.23,0.18,8.26L117.58,24.5L117.58,24.5z' },
+    scroll: { viewBox: '0 0 117.88 122.88', d: 'M28.5,99.43c5.47-7.18,10.21-3.87,16.83,0.76c0.15,0.1,0.3,0.21,1.03,0.71c2.23,1.55,4.58-0.52,6.82-2.5 c0.99-0.87,1.96-1.73,2.99-2.39l1.55,2.44c-0.83,0.53-1.72,1.32-2.63,2.12c-3.07,2.71-6.28,5.55-10.38,2.71l-1.04-0.72 c-5.29-3.7-9.08-6.35-12.87-1.37L28.5,99.43L28.5,99.43L28.5,99.43z M90.6,3.16c-1.48,1.65-2.31,3.32-2.64,5.02 c-0.36,1.88-0.11,3.85,0.56,5.92l0.67,2.06H17.92v94.2h-0.01c0,3.43,0.73,5.94,2.24,7.44c1.47,1.46,3.82,2.03,7.11,1.66l0.17-0.01 h72.01V12.88l0.01-0.07c0.18-4.09-0.74-6.5-2.38-7.84C95.54,3.71,93.26,3.25,90.6,3.16L90.6,3.16L90.6,3.16z M14.77,16.16H0 l0.06-1.63c0.12-3.31,0.79-6.28,2.24-8.74C3.79,3.26,6.08,1.3,9.42,0.1L9.95,0h83.72l-0.26,0.26c2.18,0.33,4.11,1.01,5.66,2.27 c2.39,1.95,3.74,5.15,3.52,10.34h0v93.58l11.18,0c1.22,0,0.21,0.01,0.57,0c1.64-0.01,2.38-0.01,3.06,0.87 c0.53,0.68,0.5,1.29,0.44,2.39c-0.02,0.36-0.04,0.81-0.04,1.5c0,5.54-1.91,8.7-5.14,10.34c-2.85,1.45-6.64,1.56-10.98,1.04H27.5 c-4.24,0.45-7.4-0.44-9.56-2.57c-2.13-2.12-3.16-5.37-3.16-9.67h-0.01L14.77,16.16L14.77,16.16L14.77,16.16z M84.87,7.59 c0.29-1.51,0.87-2.99,1.79-4.44H10.21C7.78,4.09,6.1,5.54,5.01,7.39c-0.94,1.59-1.47,3.49-1.7,5.62h81.67 C84.6,11.18,84.53,9.37,84.87,7.59L84.87,7.59L84.87,7.59z M102.6,109.61v9.93c3.53,0.38,6.54,0.28,8.64-0.79 c2.14-1.09,3.41-3.38,3.41-7.54c0-0.6,0.03-1.18,0.05-1.65c0.02-0.36,0.4-0.08,0.21-0.32c-0.26-0.34,0.01,0.34-0.56,0.35 c-0.72,0,0.21,0.01-0.59,0.01H102.6L102.6,109.61L102.6,109.61z M29.66,31.93c-0.87,0-1.57-0.7-1.57-1.57 c0-0.87,0.71-1.57,1.57-1.57h45.46c0.87,0,1.57,0.7,1.57,1.57c0,0.87-0.71,1.57-1.57,1.57H29.66L29.66,31.93z M29.66,48.05 c-0.87,0-1.58-0.7-1.58-1.57c0-0.87,0.71-1.57,1.58-1.57h55.77c0.87,0,1.58,0.7,1.58,1.57c0,0.87-0.71,1.57-1.58,1.57H29.66 L29.66,48.05z M29.66,64.18c-0.87,0-1.57-0.7-1.57-1.57c0-0.87,0.71-1.57,1.57-1.57l44.57,0c0.87,0,1.57,0.71,1.57,1.57 c0,0.87-0.7,1.57-1.57,1.57H29.66L29.66,64.18z M29.66,80.31c-0.87,0-1.57-0.71-1.57-1.58c0-0.87,0.7-1.58,1.57-1.58h23.07 c0.87,0,1.57,0.71,1.57,1.58c0,0.87-0.7,1.58-1.57,1.58H29.66L29.66,80.31z M79.71,76.58c0.63-0.03,1.12,0.19,1.62,0.51 c0.63,0.41,1.34,1.19,2.23,1.69c1.24,0.7,3.54-0.27,4.71,1.48c0.68,1.02,0.71,1.81,0.77,2.6c0.05,0.85,0.2,1.63,1.08,2.78 c1.44,1.91,1.74,3.18,1,4.5c-0.51,0.91-1.58,1.41-1.82,1.97c-0.52,1.21,0.05,2.13-0.66,3.55c-0.5,0.98-1.27,1.63-2.29,1.96 c-0.86,0.28-1.74-0.13-2.43,0.17c-1.21,0.51-2.11,1.69-3.08,2c-0.37,0.12-0.75,0.17-1.12,0.17c-0.37,0-0.75-0.05-1.12-0.17 c-0.97-0.3-1.86-1.49-3.08-2c-0.69-0.29-1.56,0.11-2.43-0.17c-1.02-0.33-1.8-0.98-2.29-1.96c-0.71-1.42-0.14-2.33-0.66-3.55 c-0.25-0.58-1.31-1.08-1.82-1.97c-0.75-1.32-0.45-2.59,1-4.5c0.87-1.15,1.02-1.94,1.08-2.78c0.05-0.79,0.09-1.59,0.77-2.6 c1.17-1.75,3.47-0.77,4.71-1.48c0.88-0.5,1.6-1.3,2.23-1.69C78.59,76.77,79.08,76.56,79.71,76.58L79.71,76.58L79.71,76.58z M79.71,81.27c3.87,0,7,3.13,7,7c0,3.87-3.13,7-7,7c-3.87,0-7-3.13-7-7C72.71,84.4,75.84,81.27,79.71,81.27L79.71,81.27z' },
+  };
+
 
   // ══════════════════════════════════════════════════════════════════════════
   //  SYMBOLOGY / VIEWS — all symbolikk samlet her. Hver visning er ett lag.
   //  MIDLERTIDIGE former/farger — godkjennes/justeres i egne runder.
   // ══════════════════════════════════════════════════════════════════════════
-  const CAREER_FILTER = ['!=', ['get', 'type'], 'ski'];   // alt unntatt ski
+  // Symbol-lagene viser punkter; omriss (polygoner/linjer) har egne lag.
+  const CAREER_FILTER = ['all',
+    ['!=', ['get', 'type'], 'ski'],
+    ['!=', ['get', 'kategori'], 'omriss']];
 
   const VIEWS = {
     sektor: {
@@ -232,10 +259,22 @@
       cats: {
         prosjekt:     { color: '#2e86c1', shape: 'diamond',  label: 'Oppdrag' },
         arbeidsplass: { color: '#3a9068', shape: 'office',   label: 'Arbeidsplass' },
-        utdanning:    { color: '#8e44ad', shape: 'book',     label: 'Utdanning' },
+        utdanning:    { color: '#8e44ad', shape: 'gradhatt', label: 'Utdanning' },
+        feltarbeid:   { color: '#16a085', shape: 'scroll',   label: 'Feltarbeid (akademisk)' },
         'fødested':   { color: '#f5a623', shape: 'star',     label: 'Fødested' },
         bosted:       { color: '#e07b39', shape: 'house',    label: 'Bosted' },
         _annet:       { color: '#b8b8b8', shape: 'circle',   label: 'Øvrig' },
+      },
+    },
+    kontekst: {
+      label: 'Kontekst',
+      field: 'kontekst',
+      fallback: '_annet',
+      cats: {
+        profesjonell: { color: '#2e86c1', shape: 'pin',       label: 'Profesjonelle oppdrag' },
+        akademisk:    { color: '#8e44ad', shape: 'scroll',    label: 'Akademisk' },
+        'håndverk':   { color: '#6e6e6e', shape: 'betongbil', label: 'Håndverk (betong)' },
+        _annet:       { color: '#b8b8b8', shape: 'circle',    label: 'Øvrig' },
       },
     },
   };
@@ -289,15 +328,17 @@
       source: 'disciplines',
       fallback: '_annet',
       priority: ['Utfor', 'Super-G', 'Superkombinasjon', 'Kombinasjon', 'Storslalåm', 'Slalåm', 'City event'],
-      // Fartsdisiplinene får egne symboler; teknisk (GS/SL) beholder fjell (skilles på farge).
+      // Portsymboler pr. disiplin (ENB-spec, godkjent 2026-07-05): farge følger
+      // reell portfarge — SL blå staur, GS rød port, SG blå port, utfor rød
+      // port m/ langt flagg, kombi = utforport + blå slalåmstaur på skrå.
       cats: {
-        'Utfor':            { color: '#7a1420', label: 'Utfor',   shape: 'utfor' },
-        'Super-G':          { color: '#c0392b', label: 'Super-G', shape: 'superg' },
-        'Superkombinasjon': { color: '#8e44ad', label: 'Superkombinasjon' },
-        'Kombinasjon':      { color: '#9b59b6', label: 'Kombinasjon' },
-        'Storslalåm':       { color: '#2e86c1', label: 'Storslalåm' },
-        'Slalåm':           { color: '#16a085', label: 'Slalåm' },
-        'City event':       { color: '#e08e0b', label: 'City event' },
+        'Utfor':            { color: '#d7261d', label: 'Utfor',            shape: 'utforport' },
+        'Super-G':          { color: '#1d4fd7', label: 'Super-G',          shape: 'port' },
+        'Superkombinasjon': { color: '#d7261d', label: 'Superkombinasjon', shape: 'kombi' },
+        'Kombinasjon':      { color: '#d7261d', label: 'Kombinasjon',      shape: 'kombi' },
+        'Storslalåm':       { color: '#d7261d', label: 'Storslalåm',       shape: 'port' },
+        'Slalåm':           { color: '#1d4fd7', label: 'Slalåm',           shape: 'slalomstaur' },
+        'City event':       { color: '#e08e0b', label: 'City event',       shape: 'slalomstaur' },
         _annet:             { color: '#cfcfcf', label: 'Annet' },
       },
     },
@@ -316,6 +357,15 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 20 20">${pathFn(fill, stroke)}</svg>`;
   }
 
+  // Slår opp i RAW_ICONS (innebygde enkelt-path-ikoner) først, ellers SHAPES.
+  function symbolSvg(shape, fill, stroke, size = 32) {
+    const raw = RAW_ICONS[shape];
+    if (raw) {
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="${raw.viewBox}"><path d="${raw.d}" fill="${fill}"/></svg>`;
+    }
+    return makeSvg(SHAPES[shape], fill, stroke, size);
+  }
+
   function loadIcon(map, id, svg) {
     return new Promise((resolve) => {
       const img = new Image(40, 40);
@@ -331,7 +381,8 @@
   // ── Labels for popup ──────────────────────────────────────────────────────
   const KAT_KICKER = {
     prosjekt: 'Oppdrag', arbeidsplass: 'Arbeidsplass', utdanning: 'Utdanning',
-    'fødested': 'Fødested', bosted: 'Bosted',
+    'fødested': 'Fødested', bosted: 'Bosted', feltarbeid: 'Feltarbeid',
+    omriss: 'Prosjektområde',
   };
 
   // ══════════════════════════════════════════════════════════════════════════
@@ -413,6 +464,29 @@
           });
         }
 
+        // Omriss (prosjektpolygoner/-linjer fra ENBs geojson-fasit) — tegnes
+        // under symbolene, farget etter sektor, synlige i alle visninger.
+        const OMRISS_COLOR = ['match', ['coalesce', ['get', 'sektor'], ''],
+          'samferdsel', '#c0392b', 'bygg', '#e08e0b', 'energi', '#2e86c1',
+          'VA', '#16a085', 'geofare', '#8e44ad', '#8a8a8a'];
+        map.addLayer({
+          id: 'omriss-fill',
+          type: 'fill',
+          source: 'career',
+          filter: ['all', ['==', ['get', 'kategori'], 'omriss'],
+                          ['==', ['geometry-type'], 'Polygon']],
+          paint: { 'fill-color': OMRISS_COLOR, 'fill-opacity': 0.22 },
+        });
+        map.addLayer({
+          id: 'omriss-line',
+          type: 'line',
+          source: 'career',
+          filter: ['==', ['get', 'kategori'], 'omriss'],
+          paint: { 'line-color': OMRISS_COLOR, 'line-width': 2, 'line-opacity': 0.75 },
+        });
+        attachPopup('omriss-fill');
+        attachPopup('omriss-line');
+
         // Ett symbol-lag pr. visning (alle skjult til å begynne med).
         Object.entries(VIEWS).forEach(([key, view]) => {
           map.addLayer({
@@ -472,15 +546,15 @@
     const jobs = [];
     Object.entries(VIEWS).forEach(([key, view]) => {
       Object.entries(view.cats).forEach(([cat, c]) => {
-        const svg = makeSvg(SHAPES[c.shape], c.color, darken(c.color));
+        const svg = symbolSvg(c.shape, c.color, darken(c.color));
         jobs.push(loadIcon(map, iconId(key, cat), svg));
       });
     });
     // Ski: ett raster pr. (dimensjon, kategori) — farge pr. verdi, form pr. cat
-    // (fartsdisipliner har egen form; ellers fjell).
+    // (disiplinene har portsymboler; ellers fjell).
     Object.entries(SKI_DIM).forEach(([dimKey, dim]) => {
       Object.entries(dim.cats).forEach(([cat, c]) => {
-        const svg = makeSvg(SHAPES[c.shape || SKI_SHAPE], c.color, darken(c.color));
+        const svg = symbolSvg(c.shape || SKI_SHAPE, c.color, darken(c.color));
         jobs.push(loadIcon(map, iconId(dimKey, cat), svg));
       });
     });
@@ -579,7 +653,7 @@
       const chip = document.createElement('button');
       chip.className = 'ski-chip' + (on ? ' on' : '');
       chip.innerHTML =
-        `<span class="ski-chip-icon">${makeSvg(SHAPES[c.shape || SKI_SHAPE], c.color, darken(c.color), 16)}</span>` +
+        `<span class="ski-chip-icon">${symbolSvg(c.shape || SKI_SHAPE, c.color, darken(c.color), 16)}</span>` +
         `<span>${c.label}</span>`;
       chip.addEventListener('click', () => {
         const s = selectedSki[activeSkiDim];
@@ -624,7 +698,7 @@
       const item = document.createElement('div');
       item.className = 'legend-item';
       item.innerHTML =
-        `<span class="legend-icon">${makeSvg(SHAPES[c.shape], c.color, darken(c.color), 20)}</span>` +
+        `<span class="legend-icon">${symbolSvg(c.shape, c.color, darken(c.color), 20)}</span>` +
         `<span>${c.label}</span>`;
       el.appendChild(item);
     });
@@ -635,15 +709,29 @@
   // ══════════════════════════════════════════════════════════════════════════
   function attachPopup(layerId) {
     map.on('click', layerId, e => {
-      const p = e.features[0].properties;
-      const coords = e.features[0].geometry.coordinates.slice();
+      const f = e.features[0];
+      const p = f.properties;
+      // Punkter forankres i punktet; polygoner/linjer der brukeren klikket.
+      const coords = f.geometry.type === 'Point'
+        ? f.geometry.coordinates.slice() : e.lngLat;
+      const html = p.type === 'ski' ? popupSki(p)
+                 : p.kategori === 'omriss' ? popupOmriss(p)
+                 : popupCareer(p);
       new maplibregl.Popup({ offset: 16, closeButton: false })
         .setLngLat(coords)
-        .setHTML(p.type === 'ski' ? popupSki(p) : popupCareer(p))
+        .setHTML(html)
         .addTo(map);
     });
     map.on('mouseenter', layerId, () => { map.getCanvas().style.cursor = 'pointer'; });
     map.on('mouseleave', layerId, () => { map.getCanvas().style.cursor = ''; });
+  }
+
+  function popupOmriss(p) {
+    return `
+      <a class="popup-atlas-link" href="${ATLAS_URL}" target="_blank" rel="noopener">🗺 Atlas Vitae — Endre Bjertness</a>
+      <div class="popup-kicker">Prosjektområde${p.sektor ? ' · ' + p.sektor : ''}</div>
+      <div class="popup-name">${p.navn}</div>
+    `;
   }
 
   function period(p) {

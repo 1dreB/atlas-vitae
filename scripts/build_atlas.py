@@ -20,10 +20,12 @@ Kjør fra hvor som helst:  python3 atlas-vitae/scripts/build_atlas.py
 """
 
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 KARRIERE_SRC = HERE / "../../Karriere/karriere_lokasjoner.geojson"
+FASIT_SRC = HERE / "../data/locations_fasit.geojson"   # ENB-QA-et geometri-fasit
 OUT_PATH = HERE / "../data/atlas.json"
 
 # ---------------------------------------------------------------------------
@@ -50,7 +52,7 @@ SEKTOR_PR_ID = {
 }
 
 # Features der innholdet (rolle/arbeidsgiver/omfang) ikke er bekreftet av ENB.
-NEEDS_REVIEW_IDS = {"P16"}
+NEEDS_REVIEW_IDS = set()  # P16 bekreftet av ENB 2026-07-05
 
 # ---------------------------------------------------------------------------
 # Normaliser fritekst-type_oppdrag → 5 bøtter for oppdragstype-visningen.
@@ -153,7 +155,10 @@ ENRICH = {
     # Innlandet-oppgraderingen omtaler stasjonen. NVE-konsesjonssak søkes opp
     # manuelt i NVE-databasen (jf. CV-sporsmal_Statnett.md).
     "P02": {
-        "urls": ["https://www.statnett.no/om-statnett/nyheter-og-pressemeldinger/nyhetsarkiv-2025/okt-behov-for-a-fornye-og-oppgradere-stromnettet-i-innlandet/"],
+        "urls": [
+            "https://www.statnett.no/om-statnett/nyheter-og-pressemeldinger/nyhetsarkiv-2025/okt-behov-for-a-fornye-og-oppgradere-stromnettet-i-innlandet/",
+            "https://www.statnett.no/globalassets/for-aktorer-i-kraftsystemet/planer-og-analyser/omradeplaner/innlandet/omradeplan-innlandet-2025.pdf",
+        ],
     },
 }
 
@@ -274,25 +279,163 @@ def ekstra_properties(loc: dict) -> dict:
     }
 
 
+# ---------------------------------------------------------------------------
+# Kontekst pr. prosjekt: profesjonell (default) | akademisk | håndverk.
+#   Styrer kontekst-visningen i kartet (scroll-/betongbil-symboler).
+# ---------------------------------------------------------------------------
+KONTEKST_OVERSTYR = {
+    "P13": "akademisk",   # Kråkneset — prosjektoppgave
+    "P15": "akademisk",   # Little Cottonwood Canyon — bacheloroppgave-relatert
+}
+
+AFB_NAVN = "Arnesen Frøhaug Betongentreprenør"
+
+
+def _flatten(c):
+    if isinstance(c[0], (int, float)):
+        return [c[:2]]
+    ut = []
+    for x in c:
+        ut.extend(_flatten(x))
+    return ut
+
+
+def _centroid(geom):
+    fl = _flatten(geom["coordinates"])
+    n = len(fl)
+    return [round(sum(p[0] for p in fl) / n, 6), round(sum(p[1] for p in fl) / n, 6)]
+
+
+def _tomt_prosjekt(fid, navn, kontekst):
+    return {
+        "id": fid, "kategori": "prosjekt", "navn": navn, "sted": None,
+        "land": "Norge", "start": None, "slutt": None, "sektor": None,
+        "oppdragstype": None, "oppdragsgiver": None, "arbeidsgiver": None,
+        "rolle": None, "beskrivelse": None, "urls": [], "logo": None,
+        "needs_review": False, "kontekst": kontekst,
+    }
+
+
+def fasit_features(spine_props_by_id):
+    """Les locations_fasit.geojson → (nye punkt-features, omriss-features).
+
+    - Delgeometrier (match_id + status 'fasit (delgeometri)') → omriss knyttet
+      til eksisterende id (farges av forelderens sektor).
+    - Hovedgeometrier som ikke er punkter (polygon/linje for P-id) → omriss.
+    - AFB-/Båstad-/Oreveien-/forsøksfelt-features → nye punkt-features
+      (sentroide) + omriss for ikke-punkt-geometri.
+    """
+    fasit = json.loads(FASIT_SRC.read_text(encoding="utf-8"))["features"]
+    nye, omriss = [], []
+    afb_nr = 0
+    ff_nr = 0
+
+    def legg_omriss(f, parent_id, delnavn, sektor, kontekst):
+        if f["geometry"]["type"] == "Point":
+            return
+        omriss.append({
+            "type": "Feature",
+            "geometry": f["geometry"],
+            "properties": {
+                "kategori": "omriss", "parent": parent_id, "navn": delnavn,
+                "sektor": sektor, "kontekst": kontekst,
+            },
+        })
+
+    for f in sorted(fasit, key=lambda x: x["properties"].get("original_idx", 999)):
+        p = f["properties"]
+        navn, status = p.get("name", ""), p.get("status", "")
+        if "utelates" in status or f.get("geometry") is None:
+            continue
+
+        mid = p.get("match_id")
+        if mid:  # knyttet til eksisterende id
+            forelder = spine_props_by_id.get(mid, {})
+            sektor = forelder.get("sektor")
+            kontekst = forelder.get("kontekst")
+            delnavn = navn if "delgeometri" in status else forelder.get("navn", navn)
+            legg_omriss(f, mid, delnavn, sektor, kontekst)
+            continue
+
+        # ── Nye features uten atlas-id ──────────────────────────────────
+        er_afb = "AFB" in navn or p.get("arbeidsgiver") == AFB_NAVN
+        if er_afb:
+            afb_nr += 1
+            fid = f"AFB{afb_nr:02d}"
+            label = (p.get("label") or "").strip()
+            adresse = label.split(" - ")[0].strip() if label and label != "AFB prosjekt" else ""
+            rent = re.sub(r"UKJENT idx \d+\s*-?\s*", "", navn)
+            rent = re.sub(r"AFB[ -]?[Pp]rosjekt|AFB-?", "", rent).strip(" -–()")
+            if rent.lower() in ("", "navngi meg"):
+                rent = ""
+            vis = f"Betongarbeid – {adresse or rent}" if (adresse or rent) else "Betongarbeid"
+            pr = _tomt_prosjekt(fid, vis, "håndverk")
+            pr.update({
+                "sektor": "bygg", "oppdragstype": "Utførelse (betong)",
+                "arbeidsgiver": AFB_NAVN, "rolle": "Betongarbeider",
+                "start": 2017, "slutt": 2019, "logo": "arnesen-frohaug",
+                "beskrivelse": "Forskaling, armering og støp.",
+            })
+        elif navn.startswith("Feltarbeid forsøksfelt"):
+            ff_nr += 1
+            fid = f"FF{ff_nr:02d}"
+            pr = _tomt_prosjekt(fid, navn, "akademisk")
+            pr.update({
+                "kategori": "feltarbeid", "start": 2021, "slutt": 2021,
+                "beskrivelse": p.get("beskrivelse"),
+            })
+        elif navn.startswith("Båstad"):
+            fid = "P17"
+            pr = _tomt_prosjekt(fid, "Grunnundersøkelser Båstad – ny overvannsløsning", "profesjonell")
+            pr.update({
+                "sted": "Båstad, Indre Østfold", "sektor": "VA",
+                "oppdragstype": "Grunnundersøkelser",
+                "oppdragsgiver": "Statens vegvesen", "arbeidsgiver": "Cowi Norge AS",
+                "start": 2023, "slutt": 2023, "logo": "vegvesen",
+            })
+        else:
+            continue  # B01/A05-fasit o.l. er allerede i spinen
+
+        nye.append({
+            "type": "Feature",
+            "geometry": {"type": "Point", "coordinates": _centroid(f["geometry"])},
+            "properties": pr,
+        })
+        legg_omriss(f, fid, pr["navn"], pr["sektor"], pr["kontekst"])
+
+    return nye, omriss
+
+
 def bygg() -> dict:
     spine = json.loads(KARRIERE_SRC.read_text(encoding="utf-8"))
     features = []
 
     # 1) Spine fra Karriere (beholder geometri, kanoniserer properties).
     for f in spine["features"]:
+        props = kanonisk_properties(f["properties"])
+        props["kontekst"] = KONTEKST_OVERSTYR.get(
+            props["id"], "profesjonell" if props["kategori"] == "prosjekt" else None)
         features.append({
             "type": "Feature",
             "geometry": f["geometry"],
-            "properties": kanonisk_properties(f["properties"]),
+            "properties": props,
         })
 
     # 2) Portrett-ekstraer.
     for loc in PORTRETT_EKSTRAER:
+        props = ekstra_properties(loc)
+        props["kontekst"] = None
         features.append({
             "type": "Feature",
             "geometry": {"type": "Point", "coordinates": [loc["lon"], loc["lat"]]},
-            "properties": ekstra_properties(loc),
+            "properties": props,
         })
+
+    # 3) Fasit-geometrier: nye prosjekter (AFB/FF/P17) + omriss (polygon/linje).
+    spine_by_id = {f["properties"]["id"]: f["properties"] for f in features}
+    nye, omriss = fasit_features(spine_by_id)
+    features.extend(nye)
+    features.extend(omriss)
 
     return {
         "type": "FeatureCollection",
@@ -316,17 +459,28 @@ def main():
     print("  Kategori:", dict(kat))
     print("  Sektor:  ", dict(sek))
 
+    punkter = [f for f in feats if f["properties"]["kategori"] != "omriss"]
+
     # Verifiser kollisjonsregelen: begge Rikshospitalet-punktene finnes.
-    riks = [f["properties"]["navn"] for f in feats if "Rikshospitalet" in f["properties"]["navn"]]
+    riks = [f["properties"]["navn"] for f in punkter if "Rikshospitalet" in f["properties"]["navn"]]
     print("  Rikshospitalet-punkter:", riks)
     assert len(riks) == 2, "FEIL: forventet både gartnervikar og oppdrag-Rikshospitalet"
 
     # Verifiser at alle oppdrag har sektor + oppdragstype.
-    mangler = [f["properties"]["id"] for f in feats
+    mangler = [f["properties"]["id"] for f in punkter
                if f["properties"]["kategori"] == "prosjekt"
                and (not f["properties"]["sektor"] or not f["properties"]["oppdragstype"])]
     assert not mangler, f"FEIL: oppdrag uten sektor/oppdragstype: {mangler}"
     print("  Alle oppdrag har sektor + oppdragstype ✓")
+
+    # Alle omriss peker på en eksisterende forelder.
+    ids = {f["properties"].get("id") for f in punkter}
+    foreldreløse = [f["properties"]["navn"] for f in feats
+                    if f["properties"]["kategori"] == "omriss"
+                    and f["properties"]["parent"] not in ids]
+    assert not foreldreløse, f"FEIL: omriss uten forelder: {foreldreløse}"
+    n_omriss = sum(1 for f in feats if f["properties"]["kategori"] == "omriss")
+    print(f"  {n_omriss} omriss-geometrier, alle med gyldig forelder ✓")
 
 
 if __name__ == "__main__":

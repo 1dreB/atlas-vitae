@@ -12,24 +12,36 @@ Interactive resume map — livshistorie som kart. Lenkes fra LinkedIn-profil.
 - Single-file `index.html` — all data embedded as JS, no server needed
 - Hosted on GitHub Pages: `https://1dreB.github.io/atlas-vitae/`
 
-## Lag (layers)
-| Type | Farge | Symbol |
-|---|---|---|
-| `residence` | oransje | Hus |
-| `education` | blå | Åpen bok |
-| `work` | grønn | Kontorbygg |
-| `ski` | rød | Fjelltopp (≠ everymap's resultat-ikoner) |
+## Datamodell og pipeline (per 2026-07-05)
+Kartet rendrer `data/atlas.json` (generert — ALDRI håndrediger):
 
-## Dataredigering
-All livsdata ligger direkte i `index.html` under `const ATLAS_DATA`.
-Legg til et nytt punkt ved å kopiere et eksisterende `Feature`-objekt og endre:
-- `coordinates: [longitude, latitude]`
-- `type`: residence | education | work | ski
-- `name`, `period`, `description`, `current` (valgfri bool)
+```
+Karriere/lag_geojson.py  ──►  Karriere/karriere_lokasjoner.geojson  ─┐
+   (P01–P17, A, U — håndskrevne felt + fasit-koordinater)            ├─► scripts/build_atlas.py ─► data/atlas.json
+data/locations_fasit.geojson  (ENB-QA-et geometrifasit, 81 features) ┘
+   (omriss-polygoner/-linjer, AFB-/FF-prosjekter genereres herfra)
+```
+
+- **Feltendringer** (navn, rolle, periode, beskrivelse): `Karriere/lag_geojson.py`.
+- **Geometri/koordinater**: `data/locations_fasit.geojson` er fasit (fra ENBs
+  geojson.io-QA 2026-07-05). `build_atlas.py` henter delgeometrier (omriss)
+  og de syntetiserte prosjektene (AFB01–…, FF01/FF02, P17) derfra.
+- **Lenker/logoer/sektor/kontekst**: tabellene i `scripts/build_atlas.py`.
+- Kjør begge script etter endring; commit genererte filer.
+
+## Visninger og symboler
+Tre visninger (VIEWS i index.html): **Sektor** (pins farget per domene),
+**Kategori** (diamant/kontor/graduation-hatt/scroll/stjerne/hus),
+**Kontekst** (profesjonell pin / akademisk scroll / håndverk betongbil).
+Omriss-lag (fill+line) viser prosjektpolygoner/-linjer under symbolene.
+Alpint-laget bruker portsymboler per disiplin (ENB-spec, godkjent 2026-07-05):
+SL blå staur m/trekantflagg, GS rød port, SG blå port, utfor rød port m/langt
+flagg, kombi utforport + blå skråstilt staur.
 
 ## Ikoner
-Hentet fra `../skills/map-icons/icons.js` (ATLAS-gruppen + eget ski-fjelltopp-symbol).
-Ski-symbolet her er bevisst ulikt everymap-symbolene (der vises resultatklasser).
+Geometriske symboler er inline SVG-path-funksjoner (`SHAPES`); UXWing-ikonene
+(betongbil/gradhatt/scroll) er innebygd som `RAW_ICONS` (enkelt-path, farges
+via fill). Kildene/mockups ligger i `../skills/map-icons/`.
 
 ## GitHub Pages
 Repo: `github.com/1dreB/atlas-vitae` (public — kreves for Pages på gratis plan)
