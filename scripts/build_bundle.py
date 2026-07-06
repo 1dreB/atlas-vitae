@@ -6,12 +6,21 @@ fortsatt fra nett (CDN/OpenFreeMap), så internett kreves.
 
 Kjør:  python3 scripts/build_bundle.py   →  data-ut: atlas_bundle.html (gitignorert-vennlig)
 """
+import base64
 import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROT = HERE.parent
 UT = ROT / "atlas_bundle.html"
+
+
+def logos_datauri():
+    """assets/logos/*.png → {slug: data-URI} så popup-logoer virker fra fil."""
+    ut = {}
+    for p in sorted((ROT / "assets/logos").glob("*.png")):
+        ut[p.stem] = "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode()
+    return ut
 
 def inline_json(sti):
     p = ROT / "data" / sti
@@ -27,6 +36,7 @@ datablokk = (
     f"  const __ATLAS = {inline_json('atlas.json')};\n"
     f"  const __SKI = {inline_json('ski.json')};\n"
     f"  const __HEATMAP = {inline_json('heatmap.json')};\n"
+    f"  window.__LOGOS = {json.dumps(logos_datauri())};\n"
     "</script>\n  <script>"
 )
 

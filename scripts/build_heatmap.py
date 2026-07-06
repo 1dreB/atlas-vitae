@@ -26,6 +26,7 @@ Kjør fra hvor som helst:  python3 atlas-vitae/scripts/build_heatmap.py
 
 import gzip
 import json
+import re
 import math
 import sys
 import xml.etree.ElementTree as ET
@@ -113,6 +114,31 @@ def parse_tcx(data):
     return tracks
 
 
+# ── Modus: grupper råsport → visningskategori ────────────────────────────────
+MODI = ["løping", "landevei", "terrengsykling", "ski", "annet"]
+
+def til_modus(sport, sub=None):
+    s = str(sport or "").lower()
+    u = str(sub or "").lower()
+    if "run" in s or s == "9":
+        return "løping"
+    if "cycl" in s or "bik" in s or "ride" in s or s == "1":
+        return "terrengsykling" if ("mountain" in u or "mtb" in u or "mountain" in s) else "landevei"
+    if "ski" in s or "snowboard" in s:
+        return "ski"
+    return "annet"
+
+
+def sport_fra_tekst(raw):
+    """GPX: <type>…</type> i trk; TCX: Sport="…"-attributt."""
+    if isinstance(raw, bytes):
+        raw = raw[:4000].decode("utf-8", "replace")
+    else:
+        raw = raw[:4000]
+    m = re.search(r"<type>([^<]+)</type>", raw) or re.search(r'Sport="([^"]+)"', raw)
+    return m.group(1).strip() if m else None
+
+
 def parse_fit(path):
     try:
         from fitparse import FitFile
@@ -123,6 +149,11 @@ def parse_fit(path):
     if path.suffix == ".gz" or path.name.endswith(".fit.gz"):
         raw = gzip.decompress(raw)
     fit = FitFile(raw)
+    sport = sub = None
+    for ses in fit.get_messages("session"):
+        sport = ses.get_value("sport") or sport
+        sub = ses.get_value("sub_sport") or sub
+    parse_fit.siste_sport = (sport, sub)
     for rec in fit.get_messages("record"):
         lat = rec.get_value("position_lat")
         lon = rec.get_value("position_long")
@@ -152,10 +183,14 @@ def load_tracks(input_dir):
         name = p.name.lower()
         try:
             if name.endswith(".gpx") or name.endswith(".gpx.gz"):
-                tracks += parse_gpx(read_bytes_maybe_gz(p))
+                raw = read_bytes_maybe_gz(p)
+                modus = til_modus(sport_fra_tekst(raw))
+                tracks += [{"m": modus, "pts": t} for t in parse_gpx(raw)]
                 counts["gpx"] += 1
             elif name.endswith(".tcx") or name.endswith(".tcx.gz"):
-                tracks += parse_tcx(read_bytes_maybe_gz(p))
+                raw = read_bytes_maybe_gz(p)
+                modus = til_modus(sport_fra_tekst(raw))
+                tracks += [{"m": modus, "pts": t} for t in parse_tcx(raw)]
                 counts["tcx"] += 1
             elif name.endswith(".fit") or name.endswith(".fit.gz"):
                 res = parse_fit(p)
@@ -163,7 +198,8 @@ def load_tracks(input_dir):
                     fit_missing = True
                     counts["fit_skipped"] += 1
                 else:
-                    tracks += res
+                    modus = til_modus(*getattr(parse_fit, "siste_sport", (None, None)))
+                    tracks += [{"m": modus, "pts": t} for t in res]
                     counts["fit"] += 1
         except Exception as e:
             print(f"  ⚠ klarte ikke lese {p.name}: {e}", file=sys.stderr)
@@ -198,9 +234,10 @@ def in_clip_zone(lon, lat, zones):
 
 # ── Rutenett-binning med interpolering langs sporet ──────────────────────────
 def bin_tracks(tracks, zones):
-    grid = defaultdict(int)
+    grid = defaultdict(int)   # nøkkel: (modus, rad, kol)
     clipped = 0
-    for pts in tracks:
+    for spor in tracks:
+        modus, pts = spor["m"], spor["pts"]
         prev = None
         for lon, lat in pts:
             if prev is not None:
@@ -214,12 +251,12 @@ def bin_tracks(tracks, zones):
                         if in_clip_zone(ilon, ilat, zones):
                             clipped += 1
                             continue
-                        grid[_cell_key(ilon, ilat)] += 1
+                        grid[(modus,) + _cell_key(ilon, ilat)] += 1
             else:
                 if in_clip_zone(lon, lat, zones):
                     clipped += 1
                 else:
-                    grid[_cell_key(lon, lat)] += 1
+                    grid[(modus,) + _cell_key(lon, lat)] += 1
             prev = (lon, lat)
     return grid, clipped
 
@@ -259,9 +296,12 @@ def load_or_parse_tracks():
     if cache_is_fresh():
         print(f"Laster parse-cache {CACHE_PATH.name} (slipper FIT-parsing) …")
         with gzip.open(CACHE_PATH, "rt") as fh:
-            tracks = json.load(fh)
-        print(f"  {len(tracks)} spor fra cache")
-        return [[tuple(pt) for pt in t] for t in tracks]
+            data = json.load(fh)
+        if isinstance(data, dict) and data.get("v") == 2:
+            tracks = data["tracks"]
+            print(f"  {len(tracks)} spor fra cache (v2, med modus)")
+            return tracks
+        print("  cache er v1 (uten modus) — re-parser alle filer …")
 
     print(f"Leser spor fra {INPUT_DIR.resolve()} (bygger cache) …")
     tracks, counts, fit_missing = load_tracks(INPUT_DIR)
@@ -271,9 +311,10 @@ def load_or_parse_tracks():
         print("  ⚠ Noen .fit-filer ble hoppet over (pip install fitparse "
               "for å ta dem med).")
     # Skriv cache (koordinater rundet til 5 desimaler ≈ 1 m for å spare plass).
-    rounded = [[[round(lo, 5), round(la, 5)] for lo, la in t] for t in tracks]
+    rounded = [{"m": t["m"], "pts": [[round(lo, 5), round(la, 5)] for lo, la in t["pts"]]}
+               for t in tracks]
     with gzip.open(CACHE_PATH, "wt") as fh:
-        json.dump(rounded, fh, separators=(",", ":"))
+        json.dump({"v": 2, "tracks": rounded}, fh, separators=(",", ":"))
     print(f"  cache skrevet: {CACHE_PATH.name} "
           f"({CACHE_PATH.stat().st_size / 1048576:.0f} MB)")
     return tracks
@@ -298,11 +339,13 @@ def build():
     # Kompakt format: [lon, lat, n] med 4 desimaler. Kartet bygger GeoJSON i
     # nettleseren — ~4× mindre fil enn fulle Feature-objekter.
     points = []
-    for (row, col), n in grid.items():
+    for (modus, row, col), n in grid.items():
         clon, clat = _cell_center(row, col)
-        points.append([round(clon, 4), round(clat, 4), n])
+        points.append([round(clon, 4), round(clat, 4), n, MODI.index(modus)])
     max_n = max((p[2] for p in points), default=0)
-    out = {"grid_m": GRID_M, "max_n": max_n, "points": points}
+    fordeling = {m: sum(1 for p in points if p[3] == i) for i, m in enumerate(MODI)}
+    print(f"  modusfordeling (celler): {fordeling}")
+    out = {"grid_m": GRID_M, "max_n": max_n, "modes": MODI, "points": points}
 
     OUT_PATH.write_text(json.dumps(out, separators=(",", ":")))
     kb = OUT_PATH.stat().st_size / 1024

@@ -61,6 +61,7 @@ def export():
         SELECT
             v.venue_id,
             v.name,
+            v.country,
             v.lat,
             v.lng,
             COUNT(rr.result_id)          AS race_count,
@@ -84,7 +85,7 @@ def export():
     print(f"Venues with geocoded coordinates: {len(rows)}")
 
     features = []
-    for (vid, name, lat, lng, race_count, first_date, last_date,
+    for (vid, name, country, lat, lng, race_count, first_date, last_date,
          best_rank, disciplines_raw, categories_raw, dnf_count) in rows:
 
         disciplines = [d.strip() for d in (disciplines_raw or "").split(",") if d.strip()]
@@ -107,6 +108,7 @@ def export():
                 "id":           f"ski-venue-{vid}",
                 "type":         "ski",
                 "name":         name,
+                "place":        country,
                 "period_label": period_label,
                 "race_count":   race_count,
                 "best_rank":    best_rank,

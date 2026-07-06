@@ -76,6 +76,22 @@
     #heatmap-toggle.active { background: #e8730c; color: #fff; }
     #heatmap-toggle[hidden] { display: none; }
 
+    #basemap-switcher { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    #sport-header {
+      margin-top: 14px; width: 100%; text-align: left;
+      font-size: 0.66em; text-transform: uppercase; letter-spacing: 0.09em;
+      color: #aaa; background: none; border: none; cursor: pointer;
+      padding: 2px 0;
+    }
+    #sport-header:hover { color: #666; }
+    #heatmap-controls[hidden] { display: none; }
+    #heatmap-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    #sport-kilder {
+      margin-top: 10px; font-size: 0.62em; color: #b5b5b5;
+      letter-spacing: 0.03em;
+    }
+
     /* ── Ski: dimensjonsbryter + filter-chips ────────────────────────────── */
     #ski-controls[hidden] { display: none; }
     #ski-dim-switcher { display: flex; gap: 5px; margin: 10px 0 8px; }
@@ -121,6 +137,8 @@
       text-decoration: none; letter-spacing: 0.03em;
     }
     .popup-atlas-link:hover { text-decoration: underline; }
+    .popup-oppdragsgiver { display: flex; align-items: center; gap: 6px; }
+    .popup-logo { width: 18px; height: 18px; object-fit: contain; border-radius: 3px; }
     .popup-urls { margin-top: 8px; }
     .popup-urls a {
       display: inline-block; margin-right: 6px;
@@ -137,14 +155,22 @@
     <div class="view-label">Visning</div>
     <div id="view-switcher"></div>
     <div id="legend"></div>
+    <div class="view-label" style="margin-top:14px">Bakgrunn</div>
+    <div id="basemap-switcher"></div>
     <div id="sport-section">
-      <div class="view-label" style="margin-top:16px">Sport og fritid</div>
-      <button id="ski-toggle">⛰ Alpint</button>
-      <div id="ski-controls" hidden>
-        <div id="ski-dim-switcher"></div>
-        <div id="ski-chips"></div>
+      <button id="sport-header">Sport og fritid <span id="sport-pil">▸</span></button>
+      <div id="sport-body" hidden>
+        <button id="ski-toggle">⛰ Alpint</button>
+        <div id="ski-controls" hidden>
+          <div id="ski-dim-switcher"></div>
+          <div id="ski-chips"></div>
+        </div>
+        <button id="heatmap-toggle" hidden>🔥 Treningsspor</button>
+        <div id="heatmap-controls" hidden>
+          <div id="heatmap-chips"></div>
+        </div>
+        <div id="sport-kilder">Kilder: FIS · RMISA/EISA · Strava (egen bulk-eksport)</div>
       </div>
-      <button id="heatmap-toggle" hidden>🔥 Treningsspor</button>
     </div>
   </div>
   <div id="error-msg">
@@ -354,12 +380,25 @@
     return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
   }
 
-  function makeSvg(pathFn, fill, stroke, size = 32) {
+  // ── Bakgrunnskart (raster-lag som legges OVER vektorstilen, under egne lag).
+  //    Vektor = OpenFreeMap Liberty (default, ingen raster synlig).
+  const BASEMAPS = {
+    vektor:    { label: 'Vektor' },
+    topo:      { label: 'Topo (Kartverket)',
+                 tiles: 'https://cache.kartverket.no/v1/wmts/1.0.0/topo/default/webmercator/{z}/{y}/{x}.png',
+                 attribution: '© Kartverket' },
+    satellitt: { label: 'Satellitt',
+                 tiles: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+                 attribution: '© Esri, Maxar' },
+  };
+  let activeBasemap = 'vektor';
+
+  function makeSvg(pathFn, fill, stroke, size = 40) {
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 20 20">${pathFn(fill, stroke)}</svg>`;
   }
 
   // Slår opp i RAW_ICONS (innebygde enkelt-path-ikoner) først, ellers SHAPES.
-  function symbolSvg(shape, fill, stroke, size = 32) {
+  function symbolSvg(shape, fill, stroke, size = 40) {
     const raw = RAW_ICONS[shape];
     if (raw) {
       return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="${raw.viewBox}"><path d="${raw.d}" fill="${fill}"/></svg>`;
@@ -369,7 +408,7 @@
 
   function loadIcon(map, id, svg) {
     return new Promise((resolve) => {
-      const img = new Image(40, 40);
+      const img = new Image();   // størrelse styres av SVG-ens width/height
       img.onload = () => { if (!map.hasImage(id)) map.addImage(id, img); resolve(); };
       img.onerror = () => resolve();            // tål manglende ikon
       img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
@@ -414,11 +453,24 @@
       const skiData = await skiPromise;
       const heatmapData = await heatmapPromise;
       map.on('load', async () => {
+        if (skiData) prepSkiData(skiData);  // FØR buildIcons (disiplin-komboer)
         await buildIcons();
+
+        // Raster-bakgrunner (skjult til valgt) — over vektorstilen, under egne lag.
+        Object.entries(BASEMAPS).forEach(([key, bm]) => {
+          if (!bm.tiles) return;
+          map.addSource(`basemap-${key}`, {
+            type: 'raster', tiles: [bm.tiles], tileSize: 256,
+            attribution: bm.attribution,
+          });
+          map.addLayer({
+            id: `basemap-${key}`, type: 'raster', source: `basemap-${key}`,
+            layout: { visibility: 'none' },
+          });
+        });
 
         map.addSource('career', { type: 'geojson', data: atlasData });
         if (skiData) {
-          prepSkiData(skiData);   // legg til token- og primærfelt før kilden bakes
           initSkiState();
           map.addSource('ski', { type: 'geojson', data: skiData });
         }
@@ -426,14 +478,16 @@
         // Heatmap-lag FØRST → markører tegnes oppå glødene.
         // Kompakt format fra build_heatmap.py: { points: [[lon,lat,n], …] }.
         // Vi bygger GeoJSON her i nettleseren (mye mindre fil enn rå Feature-objekter).
+        const heatmapModes = (heatmapData && heatmapData.modes) || null;
         const heatmapFC = heatmapData && heatmapData.points ? {
           type: 'FeatureCollection',
           features: heatmapData.points.map(p => ({
             type: 'Feature',
             geometry: { type: 'Point', coordinates: [p[0], p[1]] },
-            properties: { n: p[2] },
+            properties: { n: p[2], m: heatmapModes ? heatmapModes[p[3]] : 'alle' },
           })),
         } : null;
+        if (heatmapModes) initHeatmapState(heatmapModes);
         if (heatmapFC) {
           map.addSource('heatmap', { type: 'geojson', data: heatmapFC });
           map.addLayer({
@@ -443,9 +497,11 @@
             layout: { 'visibility': 'none' },
             paint: {
               // Vekt fra antall passeringer (property "n"). Kraftig høyreskjev
-              // fordeling (median ~7, maks ~5000) → kurve som sprer dynamikken.
+              // fordeling (median ~7, maks ~5000). Lav startvekt slik at
+              // enkeltturer forblir svake og hyppig brukte traséer GLØR —
+              // ellers er klynger og enkeltspor ulesbare på lav zoom.
               'heatmap-weight': ['interpolate', ['linear'], ['get', 'n'],
-                1, 0.15, 7, 0.35, 34, 0.6, 100, 0.85, 300, 1],
+                1, 0.04, 7, 0.15, 34, 0.45, 100, 0.75, 300, 1],
               // Flat intensitet — unngår utblåsing i tette områder.
               'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 4, 1, 14, 1.4],
               // Radius holdes LAV gjennom z4–z12 (mange punkter synlige → overdraw-
@@ -470,20 +526,24 @@
         const OMRISS_COLOR = ['match', ['coalesce', ['get', 'sektor'], ''],
           'samferdsel', '#c0392b', 'bygg', '#e08e0b', 'energi', '#2e86c1',
           'VA', '#16a085', 'geofare', '#8e44ad', '#8a8a8a'];
+        // «Svevende» omriss: cirka-geometrier → dus fylling + glødende, uskarp
+        // kant (line-blur) i stedet for skarpe streker. Hjørner rundes av
+        // (Chaikin) i build_atlas.py.
         map.addLayer({
           id: 'omriss-fill',
           type: 'fill',
           source: 'career',
           filter: ['all', ['==', ['get', 'kategori'], 'omriss'],
                           ['==', ['geometry-type'], 'Polygon']],
-          paint: { 'fill-color': OMRISS_COLOR, 'fill-opacity': 0.22 },
+          paint: { 'fill-color': OMRISS_COLOR, 'fill-opacity': 0.13 },
         });
         map.addLayer({
           id: 'omriss-line',
           type: 'line',
           source: 'career',
           filter: ['==', ['get', 'kategori'], 'omriss'],
-          paint: { 'line-color': OMRISS_COLOR, 'line-width': 2, 'line-opacity': 0.75 },
+          paint: { 'line-color': OMRISS_COLOR, 'line-width': 5,
+                   'line-blur': 4, 'line-opacity': 0.55 },
         });
         attachPopup('omriss-fill');
         attachPopup('omriss-line');
@@ -513,7 +573,7 @@
             type: 'symbol',
             source: 'ski',
             layout: {
-              'icon-image': iconExpr(activeSkiDim, SKI_DIM[activeSkiDim]),
+              'icon-image': skiIconExpr(),
               'icon-size': 0.7,
               'icon-allow-overlap': true,
               'icon-anchor': 'center',
@@ -559,6 +619,10 @@
         jobs.push(loadIcon(map, iconId(dimKey, cat), svg));
       });
     });
+    // Disiplin-komboikoner (stablet, alle disipliner synlige pr. venue).
+    SKI_COMBOS.forEach((disListe, comboId) => {
+      jobs.push(loadIcon(map, comboId, comboSvg(disListe)));
+    });
     await Promise.all(jobs);
   }
 
@@ -567,6 +631,9 @@
     for (const v of priority) if (values.includes(v)) return v;
     return fallback;
   }
+  // Unike disiplin-kombinasjoner → komposittikon (stables m/ ~80 % overlapp).
+  const SKI_COMBOS = new Map();   // comboId → [disipliner i prioritert rekkefølge]
+
   function prepSkiData(fc) {
     for (const f of fc.features) {
       const p = f.properties;
@@ -579,7 +646,35 @@
       p._disTok = dis.length  ? '|' + dis.join('|')  + '|' : '';
       p._catPrimary = primaryFrom(cats, SKI_DIM.renntype.priority, SKI_DIM.renntype.fallback);
       p._disPrimary = primaryFrom(dis,  SKI_DIM.disiplin.priority, SKI_DIM.disiplin.fallback);
+      // Disipliner sortert etter prioritet → stabil kombo-id pr. venue.
+      const pri = SKI_DIM.disiplin.priority;
+      const sortert = dis.slice().sort((a, b) =>
+        (pri.indexOf(a) + 99 * (pri.indexOf(a) < 0)) - (pri.indexOf(b) + 99 * (pri.indexOf(b) < 0)));
+      const comboId = 'komb--' + (sortert.join('~') || '_annet');
+      p._disCombo = comboId;
+      if (!SKI_COMBOS.has(comboId)) SKI_COMBOS.set(comboId, sortert.length ? sortert : ['_annet']);
     }
+  }
+
+  // Komposittikon: opptil 3 disiplinsymboler med ~80 % overlapp og litt
+  // vertikal offset (ENB-spec 2026-07-06); «+»-badge oppe til høyre hvis flere.
+  function comboSvg(disListe, size = 40) {
+    const vis = disListe.slice(0, 3);
+    const dx = 4.5, dy = 2.5;
+    const w = 20 + (vis.length - 1) * dx + (disListe.length > 3 ? 3 : 0);
+    const h = 20 + (vis.length - 1) * dy;
+    const deler = vis.map((d, i) => {
+      const c = SKI_DIM.disiplin.cats[d] || SKI_DIM.disiplin.cats._annet;
+      const innmat = SHAPES[c.shape || SKI_SHAPE](c.color, darken(c.color));
+      return `<g transform="translate(${i * dx},${i * dy})">${innmat}</g>`;
+    });
+    deler.reverse();   // viktigste disiplin tegnes ØVERST (foran)
+    let inner = deler.join('');
+    if (disListe.length > 3) {
+      inner += `<circle cx="${w - 3}" cy="3" r="2.8" fill="#333"/>` +
+               `<text x="${w - 3}" y="4.4" font-size="4.6" fill="#fff" text-anchor="middle" font-family="sans-serif" font-weight="bold">+</text>`;
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${Math.round(size * h / w)}" viewBox="0 0 ${w} ${h}">${inner}</svg>`;
   }
   function initSkiState() {
     Object.entries(SKI_DIM).forEach(([k, dim]) => {
@@ -620,10 +715,17 @@
     const clauses = [...sel].map(v => ['in', `|${v}|`, ['get', dim.token]]);
     return ['any', ...clauses];   // venue vises hvis NOEN av verdiene er valgt
   }
+  // Disiplin-dimensjonen bruker stablede komboikoner; renntype bruker farge.
+  function skiIconExpr() {
+    return activeSkiDim === 'disiplin'
+      ? ['get', '_disCombo']
+      : iconExpr(activeSkiDim, SKI_DIM[activeSkiDim]);
+  }
+
   function applySki() {
     if (!map.getLayer('view-ski')) return;
     map.setFilter('view-ski', skiFilter());
-    map.setLayoutProperty('view-ski', 'icon-image', iconExpr(activeSkiDim, SKI_DIM[activeSkiDim]));
+    map.setLayoutProperty('view-ski', 'icon-image', skiIconExpr());
   }
   function setSkiDim(key) {
     activeSkiDim = key;
@@ -666,11 +768,82 @@
     });
   }
 
+  // ── Treningsspor: modus-filter (løping/landevei/terrengsykling/ski/annet) ──
+  const HEATMAP_LABELS = {
+    'løping': '🏃 Løping', 'landevei': '🚴 Landevei',
+    'terrengsykling': '🚵 Terrengsykling', 'ski': '⛷ Ski', 'annet': '✨ Annet',
+  };
+  let heatmapModesAlle = null;      // [modusnavn] fra heatmap.json (null = gammelt format)
+  const selectedHeatmap = new Set();
+
+  function initHeatmapState(modes) {
+    heatmapModesAlle = modes;
+    modes.forEach(m => selectedHeatmap.add(m));
+  }
+
+  function applyHeatmapFilter() {
+    if (!map.getLayer('view-heatmap') || !heatmapModesAlle) return;
+    const alle = selectedHeatmap.size === heatmapModesAlle.length;
+    map.setFilter('view-heatmap',
+      alle ? null : ['in', ['get', 'm'], ['literal', [...selectedHeatmap]]]);
+  }
+
+  function renderHeatmapChips() {
+    if (!heatmapModesAlle) return;
+    const el = document.getElementById('heatmap-chips');
+    el.innerHTML = '';
+    heatmapModesAlle.forEach(m => {
+      const chip = document.createElement('button');
+      chip.className = 'ski-chip' + (selectedHeatmap.has(m) ? ' on' : '');
+      chip.textContent = HEATMAP_LABELS[m] || m;
+      chip.addEventListener('click', () => {
+        selectedHeatmap.has(m) ? selectedHeatmap.delete(m) : selectedHeatmap.add(m);
+        chip.classList.toggle('on');
+        applyHeatmapFilter();
+      });
+      el.appendChild(chip);
+    });
+  }
+
   function toggleHeatmap() {
     if (!map.getLayer('view-heatmap')) return;
     heatmapOn = !heatmapOn;
     map.setLayoutProperty('view-heatmap', 'visibility', heatmapOn ? 'visible' : 'none');
     document.getElementById('heatmap-toggle').classList.toggle('active', heatmapOn);
+    document.getElementById('heatmap-controls').hidden = !heatmapOn || !heatmapModesAlle;
+    if (heatmapOn) renderHeatmapChips();
+  }
+
+  // ── Sport og fritid: sammenleggbar seksjon (lukket som default) ────────────
+  function toggleSportSection() {
+    const body = document.getElementById('sport-body');
+    body.hidden = !body.hidden;
+    document.getElementById('sport-pil').textContent = body.hidden ? '▸' : '▾';
+  }
+
+  // ── Bakgrunnskart-bytte ────────────────────────────────────────────────────
+  function setBasemap(key) {
+    activeBasemap = key;
+    Object.keys(BASEMAPS).forEach(k => {
+      if (map.getLayer(`basemap-${k}`)) {
+        map.setLayoutProperty(`basemap-${k}`, 'visibility', k === key ? 'visible' : 'none');
+      }
+    });
+    document.querySelectorAll('#basemap-switcher .view-btn').forEach(b =>
+      b.classList.toggle('active', b.dataset.basemap === key));
+  }
+
+  function buildBasemapSwitcher() {
+    const el = document.getElementById('basemap-switcher');
+    el.innerHTML = '';
+    Object.entries(BASEMAPS).forEach(([key, bm]) => {
+      const b = document.createElement('button');
+      b.className = 'view-btn' + (key === activeBasemap ? ' active' : '');
+      b.dataset.basemap = key;
+      b.textContent = bm.label;
+      b.addEventListener('click', () => setBasemap(key));
+      el.appendChild(b);
+    });
   }
 
   // ══════════════════════════════════════════════════════════════════════════
@@ -689,6 +862,8 @@
     });
     document.getElementById('ski-toggle').addEventListener('click', toggleSki);
     document.getElementById('heatmap-toggle').addEventListener('click', toggleHeatmap);
+    document.getElementById('sport-header').addEventListener('click', toggleSportSection);
+    buildBasemapSwitcher();
   }
 
   function renderLegend() {
@@ -735,6 +910,14 @@
     `;
   }
 
+  // Oppdragsgiver-logo i popup. Bundle-varianten injiserer __LOGOS (data-URI-er);
+  // ellers hentes fra assets/logos/. Faller stille bort om fila mangler.
+  function logoImg(slug) {
+    if (!slug) return '';
+    const src = (window.__LOGOS && window.__LOGOS[slug]) || `./assets/logos/${slug}.png`;
+    return `<img class="popup-logo" src="${src}" alt="" onerror="this.remove()">`;
+  }
+
   function period(p) {
     if (p.start == null && p.slutt == null) return '';
     const a = p.start != null ? p.start : '';
@@ -756,7 +939,7 @@
     const per = period(p);
     let meta = '';
     if (p.kategori === 'prosjekt') {
-      if (p.oppdragsgiver) meta += `<div class="popup-meta">🏛 ${p.oppdragsgiver}</div>`;
+      if (p.oppdragsgiver) meta += `<div class="popup-meta popup-oppdragsgiver">${logoImg(p.logo)}<span>${p.oppdragsgiver}</span></div>`;
       if (p.oppdragstype)  meta += `<div class="popup-meta">🛠 ${p.oppdragstype}</div>`;
       if (p.rolle)         meta += `<div class="popup-meta">👤 ${p.rolle}</div>`;
       if (p.arbeidsgiver)  meta += `<div class="popup-meta" style="color:#888">${p.arbeidsgiver}</div>`;
@@ -780,6 +963,7 @@
 
   function popupSki(p) {
     let meta = '';
+    if (p.place)       meta += `<div class="popup-meta">📍 ${p.place}</div>`;
     if (p.best_result) meta += `<div class="popup-meta">🏆 ${p.best_result}</div>`;
     if (p.disciplines) meta += `<div class="popup-meta">⛷ ${p.disciplines}</div>`;
     if (p.race_count)  meta += `<div class="popup-meta" style="color:#888">${p.race_count} renn</div>`;

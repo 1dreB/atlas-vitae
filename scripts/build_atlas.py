@@ -306,6 +306,30 @@ def _centroid(geom):
     return [round(sum(p[0] for p in fl) / n, 6), round(sum(p[1] for p in fl) / n, 6)]
 
 
+def _chaikin(ring, iterasjoner=2):
+    """Rund av polygon-hjørner (Chaikin) — geometriene er cirka-angivelser."""
+    for _ in range(iterasjoner):
+        ny = []
+        lukket = ring[0] == ring[-1]
+        pts = ring[:-1] if lukket else ring
+        n = len(pts)
+        for i in range(n):
+            p, q = pts[i], pts[(i + 1) % n]
+            ny.append([0.75 * p[0] + 0.25 * q[0], 0.75 * p[1] + 0.25 * q[1]])
+            ny.append([0.25 * p[0] + 0.75 * q[0], 0.25 * p[1] + 0.75 * q[1]])
+        ny.append(ny[0])
+        ring = ny
+    return [[round(x, 6), round(y, 6)] for x, y in ring]
+
+
+def _myk_geometri(geom):
+    """Chaikin-avrunding for polygoner; linjer beholdes som tegnet."""
+    if geom["type"] == "Polygon":
+        return {"type": "Polygon",
+                "coordinates": [_chaikin(r) for r in geom["coordinates"]]}
+    return geom
+
+
 def _tomt_prosjekt(fid, navn, kontekst):
     return {
         "id": fid, "kategori": "prosjekt", "navn": navn, "sted": None,
@@ -331,11 +355,19 @@ def fasit_features(spine_props_by_id):
     ff_nr = 0
 
     def legg_omriss(f, parent_id, delnavn, sektor, kontekst):
-        if f["geometry"]["type"] == "Point":
+        g = f["geometry"]
+        if g["type"] == "Point":
+            return
+        # Degenererte polygoner (f.eks. idx 30 Tangenvika: kollapset til ett
+        # vertex allerede i geojson.io-originalen) hoppes over med varsel.
+        if g["type"] == "Polygon" and (
+                not isinstance(g["coordinates"][0][0], list)
+                or len(g["coordinates"][0]) < 4):
+            print(f"  ⚠ hopper over degenerert polygon: {delnavn}")
             return
         omriss.append({
             "type": "Feature",
-            "geometry": f["geometry"],
+            "geometry": _myk_geometri(f["geometry"]),
             "properties": {
                 "kategori": "omriss", "parent": parent_id, "navn": delnavn,
                 "sektor": sektor, "kontekst": kontekst,
