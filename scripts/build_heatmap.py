@@ -305,7 +305,7 @@ def load_or_parse_tracks():
 
     print(f"Leser spor fra {INPUT_DIR.resolve()} (bygger cache) …")
     tracks, counts, fit_missing = load_tracks(INPUT_DIR)
-    n_pts = sum(len(t) for t in tracks)
+    n_pts = sum(len(t["pts"]) for t in tracks)
     print(f"  {len(tracks)} spor, {n_pts} rå GPS-punkter ({dict(counts)})")
     if fit_missing:
         print("  ⚠ Noen .fit-filer ble hoppet over (pip install fitparse "
