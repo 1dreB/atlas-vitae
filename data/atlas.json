@@ -883,8 +883,10 @@
         "oppdragsgiver": null,
         "arbeidsgiver": null,
         "rolle": null,
-        "beskrivelse": "Feltarbeid 2021; forsøkene utført på 1960-tallet.",
-        "urls": [],
+        "beskrivelse": "NGI/SVV-forsøksfelt (1963–64) for setninger på torv med sagmugglag. Feltarbeid 2021 i forbindelse med masteroppgaven; resultatene publisert i Long, Paniagua, Grimstad, Sponås, Bjertness & Ritter (2023), Engineering Geology 323.",
+        "urls": [
+          "https://doi.org/10.1016/j.enggeo.2023.107226"
+        ],
         "logo": null,
         "needs_review": false,
         "kontekst": "akademisk"
@@ -912,8 +914,10 @@
         "oppdragsgiver": null,
         "arbeidsgiver": null,
         "rolle": null,
-        "beskrivelse": "Feltarbeid 2021; forsøkene utført på 1960-tallet.",
-        "urls": [],
+        "beskrivelse": "NGI/SVV-forsøksfelt (1963–64) for setninger på torv med sagmugglag. Feltarbeid 2021 i forbindelse med masteroppgaven; resultatene publisert i Long, Paniagua, Grimstad, Sponås, Bjertness & Ritter (2023), Engineering Geology 323.",
+        "urls": [
+          "https://doi.org/10.1016/j.enggeo.2023.107226"
+        ],
         "logo": null,
         "needs_review": false,
         "kontekst": "akademisk"

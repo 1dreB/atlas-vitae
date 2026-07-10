@@ -416,7 +416,15 @@ def fasit_features(spine_props_by_id):
             pr = _tomt_prosjekt(fid, navn, "akademisk")
             pr.update({
                 "kategori": "feltarbeid", "start": 2021, "slutt": 2021,
-                "beskrivelse": p.get("beskrivelse"),
+                # NGI/SVV-forsøksfelt 1963-64 → masteroppgave 2021 →
+                # Engineering Geology-artikkel 2023 (Bjertness medforfatter).
+                "beskrivelse": (
+                    "NGI/SVV-forsøksfelt (1963–64) for setninger på torv med "
+                    "sagmugglag. Feltarbeid 2021 i forbindelse med masteroppgaven; "
+                    "resultatene publisert i Long, Paniagua, Grimstad, Sponås, "
+                    "Bjertness & Ritter (2023), Engineering Geology 323."
+                ),
+                "urls": ["https://doi.org/10.1016/j.enggeo.2023.107226"],
             })
         elif navn.startswith("Båstad"):
             fid = "P17"
