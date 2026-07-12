@@ -98,8 +98,8 @@ ENRICH = {
         "beskrivelse": (
             "B.Sc. Civil and Environmental Engineering, vekt på konstruksjon. "
             "Konkurrerte på Utah Ski Team (NCAA Division I / RMISA) i alpine grener "
-            "t.o.m. 2017. 2015 All-American, storslalåm, NCAA Championships (6. plass). "
-            "National Collegiate All-Academic Ski Team."
+            "t.o.m. 2017. NCAA-mester storslalåm 2016; NCAA-lagmester med Utah "
+            "Ski Team 2017. National Collegiate All-Academic Ski Team."
         ),
         "urls": ["https://www.utah.edu", "https://utahutes.com/sports/alpine-skiing"],
     },
