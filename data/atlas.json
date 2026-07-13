@@ -51,7 +51,7 @@
       "properties": {
         "id": "P02",
         "kategori": "prosjekt",
-        "navn": "Øvre Vinstra trafostasjon – utvidelse",
+        "navn": "Øvre Vinstra transformatorstasjon – utvidelse",
         "sted": "Nord-Fron, Innlandet",
         "land": "Norge",
         "start": 2025,
@@ -61,7 +61,7 @@
         "oppdragsgiver": "Statnett SF",
         "arbeidsgiver": "Multiconsult Norge AS",
         "rolle": "Disiplinleder Geoteknikk",
-        "beskrivelse": "Ingeniørgeologisk og geoteknisk rapport (BP1/BP2) med planlegging og oppfølging/rapportering av grunnundersøkelser for utvidelse av trafostasjon (ca. 3 000 m²). Fyllingsstabilitet primær utfordring.",
+        "beskrivelse": "Ingeniørgeologisk og geoteknisk rapport (BP1/BP2) med planlegging og oppfølging/rapportering av grunnundersøkelser for utvidelse av transformatorstasjon (ca. 3 000 m²). Fyllingsstabilitet primær utfordring.",
         "urls": [
           "https://www.statnett.no/om-statnett/nyheter-og-pressemeldinger/nyhetsarkiv-2025/okt-behov-for-a-fornye-og-oppgradere-stromnettet-i-innlandet/",
           "https://www.statnett.no/globalassets/for-aktorer-i-kraftsystemet/planer-og-analyser/omradeplaner/innlandet/omradeplan-innlandet-2025.pdf"
@@ -473,7 +473,7 @@
       "properties": {
         "id": "P16",
         "kategori": "prosjekt",
-        "navn": "Eiker–Langerud–Hasle (Tegneby trafostasjon)",
+        "navn": "Eiker–Langerud–Hasle (Tegneby transformatorstasjon)",
         "sted": "Vestby, Akershus",
         "land": "Norge",
         "start": 2025,
@@ -784,7 +784,7 @@
       "properties": {
         "id": "F01",
         "kategori": "fødested",
-        "navn": "Lommedalen skisenter",
+        "navn": "Lommedalen, Bærum",
         "sted": "Lommedalen, Bærum",
         "land": "Norge",
         "start": null,
@@ -794,7 +794,7 @@
         "oppdragsgiver": null,
         "arbeidsgiver": null,
         "rolle": null,
-        "beskrivelse": "Fødested. Oppvekst i Lommedalen med tilhørighet i Lommedalens IL alpinklubb.",
+        "beskrivelse": "Født og oppvokst i Lommedalen i Bærum. Alpint i Lommedalens IL, med Lommedalen skisenter som hjemmebakke.",
         "urls": [],
         "logo": null,
         "needs_review": false,
@@ -3600,7 +3600,7 @@
       "properties": {
         "kategori": "omriss",
         "parent": "P02",
-        "navn": "Øvre Vinstra trafostasjon – utvidelse",
+        "navn": "Øvre Vinstra transformatorstasjon – utvidelse",
         "sektor": "energi",
         "kontekst": "profesjonell"
       }
@@ -4358,7 +4358,7 @@
       "properties": {
         "kategori": "omriss",
         "parent": "P16",
-        "navn": "Eiker–Langerud–Hasle (Tegneby trafostasjon)",
+        "navn": "Eiker–Langerud–Hasle (Tegneby transformatorstasjon)",
         "sektor": "energi",
         "kontekst": "profesjonell"
       }

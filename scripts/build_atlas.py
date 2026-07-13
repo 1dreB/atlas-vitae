@@ -34,7 +34,7 @@ OUT_PATH = HERE / "../data/atlas.json"
 # ---------------------------------------------------------------------------
 SEKTOR_PR_ID = {
     "P01": "bygg",        # Nye Rikshospitalet (sykehus)
-    "P02": "energi",      # Øvre Vinstra trafostasjon
+    "P02": "energi",      # Øvre Vinstra transformatorstasjon
     "P03": "energi",      # Nore transformatorstasjon
     "P04": "bygg",        # Skårerbyen BT 7/8 – rig (boligbygg)
     "P05": "samferdsel",  # E6 Moelv–Roterud
@@ -48,7 +48,7 @@ SEKTOR_PR_ID = {
     "P13": "geofare",     # Kvikkleireskred Kråkneset
     "P14": "bygg",        # Høn Landås – infrastruktur boligutbygging  (UAVKLART, jf. B4)
     "P15": "samferdsel",  # Little Cottonwood Canyon mobilitetsstudie
-    "P16": "energi",      # Eiker–Langerud–Hasle / Tegneby trafostasjon
+    "P16": "energi",      # Eiker–Langerud–Hasle / Tegneby transformatorstasjon
 }
 
 # Features der innholdet (rolle/arbeidsgiver/omfang) ikke er bekreftet av ENB.
@@ -170,7 +170,7 @@ PORTRETT_EKSTRAER = [
     {
         "id": "F01",
         "kategori": "fødested",
-        "navn": "Lommedalen skisenter",
+        "navn": "Lommedalen, Bærum",
         "sted": "Lommedalen, Bærum",
         "land": "Norge",
         "lon": 10.479088,
@@ -181,7 +181,7 @@ PORTRETT_EKSTRAER = [
         "arbeidsgiver": None,
         "rolle": None,
         "type_oppdrag": None,
-        "beskrivelse": "Fødested. Oppvekst i Lommedalen med tilhørighet i Lommedalens IL alpinklubb.",
+        "beskrivelse": "Født og oppvokst i Lommedalen i Bærum. Alpint i Lommedalens IL, med Lommedalen skisenter som hjemmebakke.",
         "urls": [],
     },
     {
