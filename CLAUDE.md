@@ -30,9 +30,13 @@ data/locations_fasit.geojson  (ENB-QA-et geometrifasit, 81 features) ┘
 - Kjør begge script etter endring; commit genererte filer.
 
 ## Visninger og symboler
-Tre visninger (VIEWS i index.html): **Sektor** (pins farget per domene),
-**Kategori** (diamant/kontor/graduation-hatt/scroll/stjerne/hus),
-**Kontekst** (profesjonell pin / akademisk scroll / håndverk betongbil).
+To-lags modell (ENB-beslutning 2026-07-13): et **fast basislag** (`view-base`,
+alltid synlig — fødested stjerne, utdanning gradhatt, bosted hus, arbeidsplass
+kontor, akademisk scroll [feltarbeid + P15], betongfag betongbil [AFB]) +
+**visninger som KUN endrer geoteknikk-prosjektene** (VIEWS i index.html):
+**Sektor** (default), **Oppdragstype** (livsløpsrekkefølge grunnus→FoU),
+**Arbeidsgiver** (Multiconsult/Cowi). GEO-/BASE-skillet defineres av
+`ER_GEO`-uttrykket (prosjekt ∧ ikke betongfag ∧ ikke rolle Student).
 Omriss-lag (fill+line) viser prosjektpolygoner/-linjer under symbolene.
 Alpint-laget bruker portsymboler per disiplin (ENB-spec, godkjent 2026-07-05):
 SL blå staur m/trekantflagg, GS rød port, SG blå port, utfor rød port m/langt
