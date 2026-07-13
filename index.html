@@ -158,7 +158,7 @@
   <div id="sidebar">
     <h1>Endre Bjertness</h1>
     <p class="subtitle">Atlas Vitae</p>
-    <p class="about">Geotekniker &amp; GIS — karrieren som kart</p>
+    <p class="about">MSc. geoteknikk</p>
     <div class="view-label">Visning</div>
     <div id="view-switcher"></div>
     <div id="legend"></div>
@@ -174,7 +174,7 @@
           <div id="ski-dim-switcher"></div>
           <div id="ski-chips"></div>
         </div>
-        <button id="heatmap-toggle" hidden>🔥 Treningsspor</button>
+        <button id="heatmap-toggle" hidden>🔥 Strava</button>
         <div id="heatmap-controls" hidden>
           <div id="heatmap-chips"></div>
         </div>
@@ -1015,11 +1015,11 @@
       if (cat.startsWith('_')) return;
       el.appendChild(row(c));
     });
-    // Faste lag — like i alle visninger.
+    // Livsløpet (fødested→utdanning→arbeid→bosted) — likt i alle visninger.
     const skille = document.createElement('div');
     skille.className = 'view-label';
     skille.style.margin = '10px 0 6px';
-    skille.textContent = 'Faste lag';
+    skille.textContent = 'Livsløp';
     el.appendChild(skille);
     Object.entries(BASE.cats).forEach(([cat, c]) => {
       if (cat.startsWith('_')) return;
@@ -1116,7 +1116,7 @@
     if (p.race_count)  meta += `<div class="popup-meta" style="color:#888">${p.race_count} renn</div>`;
     return `
       ${atlasLinkHtml()}
-      <div class="popup-kicker">Ekstrakurrikulært · Alpint</div>
+      <div class="popup-kicker">Sport og fritid · Alpint</div>
       <div class="popup-name">${p.name}</div>
       ${p.period_label ? `<div class="popup-period">${p.period_label}</div>` : ''}
       ${meta}
