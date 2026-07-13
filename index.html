@@ -272,11 +272,40 @@
   //  SYMBOLOGY / VIEWS — all symbolikk samlet her. Hver visning er ett lag.
   //  MIDLERTIDIGE former/farger — godkjennes/justeres i egne runder.
   // ══════════════════════════════════════════════════════════════════════════
-  // Symbol-lagene viser punkter; omriss (polygoner/linjer) har egne lag.
-  const CAREER_FILTER = ['all',
+  // Karrierepunktene deles i TO lag (ENB-beslutning 2026-07-13):
+  //  - GEO: geoteknikk-prosjektene (P-punkter minus AFB-betong og
+  //    studentprosjektet P15) — visningsvelgeren bytter symbologi KUN her.
+  //  - BASE: alt annet (fødested/utdanning/bosted/arbeidsplass, akademisk,
+  //    AFB-betong) — fast symbologi, alltid synlig, lik i alle visninger.
+  // Omriss (polygoner/linjer) har egne lag.
+  const ER_GEO = ['all',
+    ['==', ['get', 'kategori'], 'prosjekt'],
+    ['!=', ['coalesce', ['get', 'sektor'], ''], 'betongfag'],
+    ['!=', ['coalesce', ['get', 'rolle'], ''], 'Student']];
+  const GEO_FILTER = ['all',
     ['!=', ['get', 'type'], 'ski'],
-    ['!=', ['get', 'kategori'], 'omriss']];
+    ['!=', ['get', 'kategori'], 'omriss'],
+    ER_GEO];
+  const BASE_FILTER = ['all',
+    ['!=', ['get', 'type'], 'ski'],
+    ['!=', ['get', 'kategori'], 'omriss'],
+    ['!', ER_GEO]];
 
+  // Fast symbologi for basislaget (fra tidligere Kategori-/Kontekst-visninger).
+  const BASE = {
+    cats: {
+      'fødested':   { color: '#f5a623', shape: 'star',      label: 'Fødested', sort: 3 },
+      utdanning:    { color: '#8e44ad', shape: 'gradhatt',  label: 'Utdanning' },
+      bosted:       { color: '#e07b39', shape: 'house',     label: 'Bosted' },
+      arbeidsplass: { color: '#3a9068', shape: 'office',    label: 'Arbeidsplass' },
+      akademisk:    { color: '#16a085', shape: 'scroll',    label: 'Akademisk (felt/studier)' },
+      betongfag:    { color: '#8a8a8a', shape: 'betongbil', label: 'Betongfag (Arnesen Frøhaug)', sort: 1 },
+      _annet:       { color: '#b8b8b8', shape: 'circle',    label: 'Øvrig' },
+    },
+  };
+
+  // Visningene gjelder kun geoteknikk-prosjektene. Kategoriene i
+  // oppdragstype står i livsløpsrekkefølge (grunnundersøkelse → FoU).
   const VIEWS = {
     sektor: {
       label: 'Sektor',
@@ -284,38 +313,35 @@
       field: 'sektor',
       fallback: '_annet',
       cats: {
-        samferdsel: { color: '#c0392b', shape: 'pin',    label: 'Samferdsel' },
-        bygg:       { color: '#e08e0b', shape: 'pin',    label: 'Bygg' },
-        energi:     { color: '#2e86c1', shape: 'pin',    label: 'Energi' },
-        VA:         { color: '#16a085', shape: 'pin',    label: 'Vann og avløp' },
-        geofare:    { color: '#8e44ad', shape: 'pin',    label: 'Geofare' },
-        betongfag:  { color: '#9a9a9a', shape: 'circle', label: 'Betongfag (AFB)', sort: 1 },
-        _annet:     { color: '#b8b8b8', shape: 'circle', label: 'Øvrig (jobb/utdanning/bosted)' },
+        samferdsel: { color: '#c0392b', shape: 'pin', label: 'Samferdsel' },
+        bygg:       { color: '#e08e0b', shape: 'pin', label: 'Bygg' },
+        energi:     { color: '#2e86c1', shape: 'pin', label: 'Energi' },
+        VA:         { color: '#16a085', shape: 'pin', label: 'Vann og avløp' },
+        geofare:    { color: '#8e44ad', shape: 'pin', label: 'Geofare' },
+        _annet:     { color: '#b8b8b8', shape: 'circle', label: 'Øvrig' },
       },
     },
-    kategori: {
-      label: 'Kategori',
-      field: 'kategori',
+    oppdragstype: {
+      label: 'Oppdragstype',
+      field: 'oppdragstype',
       fallback: '_annet',
       cats: {
-        prosjekt:     { color: '#2e86c1', shape: 'diamond',  label: 'Oppdrag' },
-        arbeidsplass: { color: '#3a9068', shape: 'office',   label: 'Arbeidsplass' },
-        utdanning:    { color: '#8e44ad', shape: 'gradhatt', label: 'Utdanning' },
-        feltarbeid:   { color: '#16a085', shape: 'scroll',   label: 'Feltarbeid (akademisk)' },
-        'fødested':   { color: '#f5a623', shape: 'star',     label: 'Fødested', sort: 3 },
-        bosted:       { color: '#e07b39', shape: 'house',    label: 'Bosted' },
-        _annet:       { color: '#b8b8b8', shape: 'circle',   label: 'Øvrig' },
+        'Grunnundersøkelser':  { color: '#27ae60', shape: 'pin', label: 'Grunnundersøkelser' },
+        'Reguleringsplan':     { color: '#8e44ad', shape: 'pin', label: 'Reguleringsplan' },
+        'Forprosjekt':         { color: '#e08e0b', shape: 'pin', label: 'Forprosjekt' },
+        'Detaljprosjektering': { color: '#2e86c1', shape: 'pin', label: 'Detaljprosjektering' },
+        'FoU':                 { color: '#c0392b', shape: 'pin', label: 'FoU' },
+        _annet:                { color: '#b8b8b8', shape: 'circle', label: 'Øvrig' },
       },
     },
-    kontekst: {
-      label: 'Kontekst',
-      field: 'kontekst',
+    arbeidsgiver: {
+      label: 'Arbeidsgiver',
+      field: 'arbeidsgiver',
       fallback: '_annet',
       cats: {
-        profesjonell: { color: '#2e86c1', shape: 'pin',       label: 'Profesjonelle oppdrag' },
-        akademisk:    { color: '#8e44ad', shape: 'scroll',    label: 'Akademisk' },
-        'håndverk':   { color: '#6e6e6e', shape: 'betongbil', label: 'Håndverk (betong)', sort: 1 },
-        _annet:       { color: '#b8b8b8', shape: 'circle',    label: 'Øvrig' },
+        'Multiconsult Norge AS': { color: '#d22730', shape: 'pin', label: 'Multiconsult' },
+        'Cowi Norge AS':         { color: '#f2a900', shape: 'pin', label: 'Cowi' },
+        _annet:                  { color: '#b8b8b8', shape: 'circle', label: 'Øvrig' },
       },
     },
   };
@@ -598,13 +624,31 @@
           attachPopup('view-ski');
         }
 
-        // Ett symbol-lag pr. visning (alle skjult til å begynne med).
+        // Fast basislag — biografi, akademisk og betong. Alltid synlig,
+        // under prosjektlagene.
+        map.addLayer({
+          id: 'view-base',
+          type: 'symbol',
+          source: 'career',
+          filter: BASE_FILTER,
+          layout: {
+            'icon-image': baseIconExpr(),
+            'icon-size': CAREER_ICON_SIZE,
+            'symbol-sort-key': baseSortExpr(),
+            'icon-allow-overlap': true,
+            'icon-anchor': 'center',
+            'visibility': 'visible',
+          },
+        });
+        attachPopup('view-base');
+
+        // Ett symbol-lag pr. visning — gjelder KUN geoteknikk-prosjektene.
         Object.entries(VIEWS).forEach(([key, view]) => {
           map.addLayer({
             id: `view-${key}`,
             type: 'symbol',
             source: 'career',
-            filter: CAREER_FILTER,
+            filter: GEO_FILTER,
             layout: {
               'icon-image': iconExpr(key, view),
               'icon-size': CAREER_ICON_SIZE,
@@ -648,6 +692,28 @@
             ...stops, view.cats[view.fallback].sort ?? 0];
   }
 
+  // Basislaget: verdien utledes fra flere felt (kategori + sektor + rolle),
+  // så det trenger egne uttrykk i stedet for iconExpr/sortExpr.
+  function baseIconExpr() {
+    return ['case',
+      ['==', ['coalesce', ['get', 'sektor'], ''], 'betongfag'], iconId('base', 'betongfag'),
+      ['==', ['coalesce', ['get', 'rolle'], ''], 'Student'],    iconId('base', 'akademisk'),
+      ['==', ['get', 'kategori'], 'feltarbeid'],                iconId('base', 'akademisk'),
+      ['match', ['get', 'kategori'],
+        'fødested',     iconId('base', 'fødested'),
+        'utdanning',    iconId('base', 'utdanning'),
+        'bosted',       iconId('base', 'bosted'),
+        'arbeidsplass', iconId('base', 'arbeidsplass'),
+        iconId('base', '_annet')],
+    ];
+  }
+  function baseSortExpr() {
+    return ['case',
+      ['==', ['coalesce', ['get', 'sektor'], ''], 'betongfag'], 1,
+      ['==', ['get', 'kategori'], 'fødested'], 3,
+      2];
+  }
+
   // Bak alle ikon-bilder motoren trenger.
   async function buildIcons() {
     const jobs = [];
@@ -656,6 +722,11 @@
         const svg = symbolSvg(c.shape, c.color, darken(c.color));
         jobs.push(loadIcon(map, iconId(key, cat), svg));
       });
+    });
+    // Basislagets faste symboler.
+    Object.entries(BASE.cats).forEach(([cat, c]) => {
+      const svg = symbolSvg(c.shape, c.color, darken(c.color));
+      jobs.push(loadIcon(map, iconId('base', cat), svg));
     });
     // Ski: ett raster pr. (dimensjon, kategori) — farge pr. verdi, form pr. cat
     // (disiplinene har portsymboler; ellers fjell).
@@ -931,13 +1002,28 @@
     const view = VIEWS[activeView];
     const el = document.getElementById('legend');
     el.innerHTML = '';
-    Object.entries(view.cats).forEach(([cat, c]) => {
+    const row = (c) => {
       const item = document.createElement('div');
       item.className = 'legend-item';
       item.innerHTML =
         `<span class="legend-icon">${symbolSvg(c.shape, c.color, darken(c.color), 20)}</span>` +
         `<span>${c.label}</span>`;
-      el.appendChild(item);
+      return item;
+    };
+    // Visningens kategorier («_»-nøkler er tekniske fallbacks — vises ikke).
+    Object.entries(view.cats).forEach(([cat, c]) => {
+      if (cat.startsWith('_')) return;
+      el.appendChild(row(c));
+    });
+    // Faste lag — like i alle visninger.
+    const skille = document.createElement('div');
+    skille.className = 'view-label';
+    skille.style.margin = '10px 0 6px';
+    skille.textContent = 'Faste lag';
+    el.appendChild(skille);
+    Object.entries(BASE.cats).forEach(([cat, c]) => {
+      if (cat.startsWith('_')) return;
+      el.appendChild(row(c));
     });
   }
 
