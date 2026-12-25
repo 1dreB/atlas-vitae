@@ -17,7 +17,7 @@ Kartet rendrer `data/atlas.json` (generert — ALDRI håndrediger):
 
 ```
 Karriere/lag_geojson.py  ──►  Karriere/karriere_lokasjoner.geojson  ─┐
-   (P01–P17, A, U — håndskrevne felt + fasit-koordinater)            ├─► scripts/build_atlas.py ─► data/atlas.json
+   (P01–P18, A, U — håndskrevne felt + fasit-koordinater)            ├─► scripts/build_atlas.py ─► data/atlas.json
 data/locations_fasit.geojson  (ENB-QA-et geometrifasit, 81 features) ┘
    (omriss-polygoner/-linjer, AFB-/FF-prosjekter genereres herfra)
 ```
@@ -25,7 +25,8 @@ data/locations_fasit.geojson  (ENB-QA-et geometrifasit, 81 features) ┘
 - **Feltendringer** (navn, rolle, periode, beskrivelse): `Karriere/lag_geojson.py`.
 - **Geometri/koordinater**: `data/locations_fasit.geojson` er fasit (fra ENBs
   geojson.io-QA 2026-07-05). `build_atlas.py` henter delgeometrier (omriss)
-  og de syntetiserte prosjektene (AFB01–…, FF01/FF02, P17) derfra.
+  og de syntetiserte prosjektene (AFB01–…, FF01/FF02, FP01 Båstad) derfra. P-numrene eies av `Karriere/lag_geojson.py`;
+  prosjekter som bare finnes i fasiten får eget prefiks (AFB/FF/FP).
 - **Lenker/logoer/sektor/kontekst**: tabellene i `scripts/build_atlas.py`.
 - Kjør begge script etter endring; commit genererte filer.
 
@@ -70,8 +71,12 @@ punkt-heatmap (MapLibre `type: 'heatmap'`) bygget av egen Strava-bulk-eksport.
 - **Format:** kompakt `{grid_m, max_n, points:[[lon,lat,n],…]}` (~4× mindre enn
   GeoJSON); kartet bygger FeatureCollection i nettleseren. 60 m rutenett, hele
   verden ≈ 126k punkter / 2,4 MB (~0,6 MB gzip over nett).
-- **Personvern:** scriptet klipper bort alle punkter innenfor 400 m av bosted i
-  `atlas.json` + soner i `scripts/heatmap_config.json` (gitignored). Merk:
+- **Personvern:** repoet er offentlig. Bostedet vises som «Gjettum, Bærum» med
+  omtrentlig koordinat og forsvinner fra zoom 11; skriv aldri adresse eller
+  nøyaktig koordinat i noen fil her. Treningssporene klippes av soner i
+  `scripts/heatmap_config.json` (gitignored), der sentrum er forskjøvet fra
+  huset — et hull sentrert på huset avslører det. Scriptet stopper hvis
+  configen mangler eller ikke dekker. Merk:
   Strava-bulk-eksport gir originalsporene UTEN privacy-zone-filteret — vi må
   klippe selv.
 - Kartet laster `data/heatmap.json` valgfritt; mangler den, skjules knappen.

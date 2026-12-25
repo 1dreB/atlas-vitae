@@ -49,6 +49,8 @@ SEKTOR_PR_ID = {
     "P14": "bygg",        # Høn Landås – infrastruktur boligutbygging  (UAVKLART, jf. B4)
     "P15": "samferdsel",  # Little Cottonwood Canyon mobilitetsstudie
     "P16": "energi",      # Eiker–Langerud–Hasle / Tegneby transformatorstasjon
+    "P17": "samferdsel",  # E18 Vollevannet–Oddemarka sykkelstamvei
+    "P18": "samferdsel",  # Utdypning i Narvik Havn (Kystverket)
 }
 
 # Features der innholdet (rolle/arbeidsgiver/omfang) ikke er bekreftet av ENB.
@@ -65,7 +67,11 @@ OPPDRAGSTYPE_NORM = {
     "Detaljreguleringsplan med KU": "Reguleringsplan",
     "Grunnundersøkelser": "Grunnundersøkelser",
     "Forskning og utvikling": "FoU",
+    "Totalentreprise – detaljprosjektering": "Detaljprosjektering",
 }
+
+# Oppdrag uten type i kilden — vises som «Øvrig» til ENB har valgt type.
+UTEN_OPPDRAGSTYPE = {"P18"}
 
 # ---------------------------------------------------------------------------
 # Logo-slug pr. oppdragsgiver (assets/logos/<slug>.png — kan mangle, da fallback).
@@ -190,6 +196,7 @@ PORTRETT_EKSTRAER = [
         "navn": "Gjettum, Bærum",
         "sted": "Gjettum, Bærum",
         "land": "Norge",
+        # Bevisst omtrentlig (2 desimaler) — repoet er offentlig. Aldri nøyaktig.
         "lon": 10.53,
         "lat": 59.91,
         "start": 2022,
@@ -427,7 +434,7 @@ def fasit_features(spine_props_by_id):
                 "urls": ["https://doi.org/10.1016/j.enggeo.2023.107226"],
             })
         elif navn.startswith("Båstad"):
-            fid = "P17"
+            fid = "FP01"   # eget prefiks: P-numrene eies av Karriere-kilden
             pr = _tomt_prosjekt(fid, "Grunnundersøkelser Båstad – ny overvannsløsning", "profesjonell")
             pr.update({
                 "sted": "Båstad, Indre Østfold", "sektor": "VA",
@@ -473,7 +480,7 @@ def bygg() -> dict:
             "properties": props,
         })
 
-    # 3) Fasit-geometrier: nye prosjekter (AFB/FF/P17) + omriss (polygon/linje).
+    # 3) Fasit-geometrier: nye prosjekter (AFB/FF/FP) + omriss (polygon/linje).
     spine_by_id = {f["properties"]["id"]: f["properties"] for f in features}
     nye, omriss = fasit_features(spine_by_id)
     features.extend(nye)
@@ -489,7 +496,6 @@ def bygg() -> dict:
 
 def main():
     geojson = bygg()
-    OUT_PATH.write_text(json.dumps(geojson, ensure_ascii=False, indent=2), encoding="utf-8")
     feats = geojson["features"]
 
     # ── Oppsummering + verifisering ─────────────────────────────────────────
@@ -497,7 +503,6 @@ def main():
     kat = Counter(f["properties"]["kategori"] for f in feats)
     sek = Counter(f["properties"]["sektor"] for f in feats if f["properties"]["sektor"])
 
-    print(f"Skrev {len(feats)} features til {OUT_PATH.name}")
     print("  Kategori:", dict(kat))
     print("  Sektor:  ", dict(sek))
 
@@ -511,18 +516,26 @@ def main():
     # Verifiser at alle oppdrag har sektor + oppdragstype.
     mangler = [f["properties"]["id"] for f in punkter
                if f["properties"]["kategori"] == "prosjekt"
-               and (not f["properties"]["sektor"] or not f["properties"]["oppdragstype"])]
+               and (not f["properties"]["sektor"]
+                    or (not f["properties"]["oppdragstype"]
+                        and f["properties"]["id"] not in UTEN_OPPDRAGSTYPE))]
     assert not mangler, f"FEIL: oppdrag uten sektor/oppdragstype: {mangler}"
     print("  Alle oppdrag har sektor + oppdragstype ✓")
 
     # Alle omriss peker på en eksisterende forelder.
     ids = {f["properties"].get("id") for f in punkter}
+    doble = [i for i, n in Counter(f["properties"]["id"] for f in punkter).items() if n > 1]
+    assert not doble, f"FEIL: samme id brukt på flere steder: {doble}"
     foreldreløse = [f["properties"]["navn"] for f in feats
                     if f["properties"]["kategori"] == "omriss"
                     and f["properties"]["parent"] not in ids]
     assert not foreldreløse, f"FEIL: omriss uten forelder: {foreldreløse}"
     n_omriss = sum(1 for f in feats if f["properties"]["kategori"] == "omriss")
     print(f"  {n_omriss} omriss-geometrier, alle med gyldig forelder ✓")
+
+    # Skriv først når alle kontrollene har passert.
+    OUT_PATH.write_text(json.dumps(geojson, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Skrev {len(feats)} features til {OUT_PATH.name}")
 
 
 if __name__ == "__main__":

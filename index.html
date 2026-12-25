@@ -300,7 +300,11 @@
   const BASE_FILTER = ['all',
     ['!=', ['get', 'type'], 'ski'],
     ['!=', ['get', 'kategori'], 'omriss'],
+    ['!=', ['get', 'kategori'], 'bosted'],
     ['!', ER_GEO]];
+  // Bosted har eget lag som forsvinner når man zoomer inn (koordinaten i
+  // atlas.json er i tillegg bevisst omtrentlig).
+  const BOSTED_MAXZOOM = 11;
 
   // Fast symbologi for basislaget (fra tidligere Kategori-/Kontekst-visninger).
   const BASE = {
@@ -652,6 +656,20 @@
           },
         });
         attachPopup('view-base');
+        map.addLayer({
+          id: 'view-bosted',
+          type: 'symbol',
+          source: 'career',
+          maxzoom: BOSTED_MAXZOOM,
+          filter: ['==', ['get', 'kategori'], 'bosted'],
+          layout: {
+            'icon-image': baseIconExpr(),
+            'icon-size': CAREER_ICON_SIZE,
+            'icon-allow-overlap': true,
+            'icon-anchor': 'center',
+          },
+        });
+        attachPopup('view-bosted');
 
         // Ett symbol-lag pr. visning — gjelder KUN geoteknikk-prosjektene.
         Object.entries(VIEWS).forEach(([key, view]) => {

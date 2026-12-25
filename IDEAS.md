@@ -32,7 +32,7 @@ ENB QA-et `locations_merket.geojson` i geojson.io (opplastet 2026-07-05) →
 avstemt og konsolidert i **`data/locations_fasit.geojson`** (82 features).
 Alle 25 eksisterende P/A/U/F/B-koordinater rettet i kildene
 (`Karriere/lag_geojson.py` + `PORTRETT_EKSTRAER`); atlas + heatmap
-regenerert (klippesone følger nå Gjettum, Bærum).
+regenerert (klippesone følger bostedet).
 **Avklart 2026-07-05 (ENB):** Båstad = COWI for Statens vegvesen 2023
 (vegvesen.png hentet til assets/logos); forsøksfeltene = feltarbeid 2021,
 forsøkene fra 1960-tallet (akademisk); idx 28 = E6-strekningen (P05);
@@ -40,7 +40,7 @@ Oreveien = betong for AFB.
 **Avklart 2026-07-05 (runde 2):** idx 23 Tussebekken-dublett SLETTET;
 idx 4 NRH-delområde UTELATES fra atlaset. → QA-punktlisten er TOM.
 **✅ IMPLEMENTERT 2026-07-05 (commit af71066):** alle nye features er inne
-(29 omriss, 35 AFB-prosjekter, FF01/FF02, P17 Båstad), kontekst-visning,
+(29 omriss, 35 AFB-prosjekter, FF01/FF02, P17 Båstad [FP01 fra 25.12.2026]), kontekst-visning,
 portsymboler, graduation-hatt/scroll/betongbil, omriss-lag m/popup.
 **Gjenstår:** ENB visuell QA i nettleser → push til Pages.
 (everymap-porteringen av disiplinsymbolene er egen jobb — se toppnivå-IDEAS.)
@@ -56,7 +56,7 @@ fasit-oppslag med avstandsmåling. Kilde å rette i: `Karriere/lag_geojson.py`
 | **P06 Tangenvika jernbanebru** | Punktet ligger i Ringsaker (feil side av Mjøsa); Tangenvika er ved Espa, Stange (11.2648, 60.5844) | **34 km** |
 | **P11 Krødsherad samfunnshus** | Punktet ligger i Modum kommune; Krøderen (9.6397, 60.2543) / Noresund (9.6241, 60.1799) | **19–21 km** |
 | **P03 Nore trafostasjon** | Plassert på tettstedet Nore; stasjonen ligger ved Rødberg (8.9475, 60.2672) — bekreftet av ENB | **12 km** |
-| **B01 Bosted** | Skal være Gjettum, Bærum (10.53, 59.91, Blommenholm); punktet ligger ved Vøyenenga. NB: heatmap-klippesonen (400 m) følger dette punktet | **2,2 km** |
+| **B01 Bosted** | Skal være Gjettum, Bærum (vises bevisst omtrentlig); punktet ligger ved Vøyenenga | **2,2 km** |
 | P07 Refstad flerbrukshall | Punktet lander på Grünerløkka; Refstad er (10.8017, 59.9385) | 1,0 km |
 | F01 Lommedalen skisenter | Reverse sier Bærums Verk; Lommedalen sentrum 1,6 km unna. Avklar hva punktet skal peke på | 1,6 km |
 | P02 Øvre Vinstra trafo | 9 km nord for Vinstra sentrum, 3,7 km fra Kvam — stasjonen ligger trolig ved Kvam, så punktet KAN være riktig, men `sted: "Vinstra"` er misvisende. Verifiser mot konsesjonskart 🖥️ | verifiser |

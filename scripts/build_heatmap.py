@@ -14,9 +14,8 @@ activities/-mappe med .gpx / .tcx / .fit(.gz)-filer — vi finner dem rekursivt.
     en advarsel (pip install fitparse).
 
 PERSONVERN (kritisk): alle turer starter hjemmefra. Vi klipper bort alle punkter
-innenfor CLIP_RADIUS_M av hver bosted-koordinat i data/atlas.json, samt evt.
-ekstra soner i scripts/heatmap_config.json (gitignored). Slik peker ikke kartet
-på hvor du bor.
+innenfor sonene i scripts/heatmap_config.json (gitignored). Sonenes sentrum er
+forskjøvet fra stedene de skjermer, slik at hullet ikke peker på hvor du bor.
 
 Output: GeoJSON FeatureCollection av Point, hvert med property "n" = antall
 ganger du har vært i den rutenett-cellen (vekt for heatmap-tettheten).
@@ -44,7 +43,9 @@ OUT_PATH = HERE / "../data/heatmap.json"
 # 60 m hele verden: ~126k punkter, ~2,4 MB. FIT-parsing er treg (~12 min for
 # ~1000 aktiviteter), så vi cacher de parsede sporene i .tracks_cache.json.gz —
 # endrer du GRID_M/soner senere, bygges output på sekunder fra cachen.
-CLIP_RADIUS_M = 400      # personvern-radius rundt bosted/ekstra soner (meter)
+CLIP_RADIUS_M = 900      # standardradius for klippesoner (meter)
+MIN_MARGIN_M = 400       # skjermet punkt skal ligge minst så langt inne i sonen
+MIN_OFFSET_M = 200       # ... og minst så langt fra sonens sentrum
 GRID_M = 60              # rutenett-cellestørrelse (meter) — bestemmer oppløsning
 STEP_M = GRID_M          # interpoleringssteg langs sporet (meter)
 COORD_DECIMALS = 5       # ~1 m presisjon; holder filstørrelsen nede
@@ -210,18 +211,26 @@ def load_tracks(input_dir):
 
 # ── Personvern: hent klippesoner ─────────────────────────────────────────────
 def load_clip_zones():
-    zones = []  # (lon, lat, radius_m)
-    if ATLAS_PATH.exists():
-        atlas = json.loads(ATLAS_PATH.read_text())
-        for f in atlas.get("features", []):
-            pr = f.get("properties", {})
-            if pr.get("kategori") == "bosted" or pr.get("type") == "residence":
-                lon, lat = f["geometry"]["coordinates"][:2]
-                zones.append((lon, lat, CLIP_RADIUS_M))
-    if CONFIG_PATH.exists():
-        cfg = json.loads(CONFIG_PATH.read_text())
-        for z in cfg.get("clip_zones", []):
-            zones.append((z["lon"], z["lat"], z.get("radius_m", CLIP_RADIUS_M)))
+    """Klippesoner fra den lokale configen. Stopper hvis noe er udekket.
+
+    Bostedet i data/atlas.json er bevisst omtrentlig og brukes IKKE her. Sonens
+    sentrum skal være forskjøvet fra det skjermede punktet: er hullet i kartet
+    sentrert på huset, viser hullet hvor huset ligger.
+    """
+    if not CONFIG_PATH.exists():
+        sys.exit(f"STOPP: {CONFIG_PATH.name} mangler — uten den vises spor helt hjem.")
+    cfg = json.loads(CONFIG_PATH.read_text())
+    zones = [(z["lon"], z["lat"], z.get("radius_m", CLIP_RADIUS_M))
+             for z in cfg.get("clip_zones", [])]
+    punkt = cfg.get("skjermede_punkt", [])
+    if not punkt:
+        sys.exit("STOPP: ingen skjermede_punkt i configen.")
+    for i, p in enumerate(punkt, 1):
+        avst = [(meters_between(p["lon"], p["lat"], lo, la), r) for lo, la, r in zones]
+        if not any(d <= r - MIN_MARGIN_M for d, r in avst):
+            sys.exit(f"STOPP: skjermet punkt {i} ligger ikke minst {MIN_MARGIN_M} m inne i en sone.")
+        if any(d < MIN_OFFSET_M for d, r in avst):
+            sys.exit(f"STOPP: sone sentrert på skjermet punkt {i} — hullet avslører stedet.")
     return zones
 
 
@@ -329,8 +338,7 @@ def build():
     tracks = load_or_parse_tracks()
 
     zones = load_clip_zones()
-    print(f"  {len(zones)} personvernsone(r) (radius {CLIP_RADIUS_M} m) "
-          f"fra bosted + heatmap_config.json")
+    print(f"  {len(zones)} personvernsone(r) fra heatmap_config.json")
 
     grid, clipped = bin_tracks(tracks, zones)
     print(f"  klippet bort {clipped} punkter nær bosted/soner")

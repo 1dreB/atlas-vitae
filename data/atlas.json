@@ -497,6 +497,64 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          8.02,
+          58.163
+        ]
+      },
+      "properties": {
+        "id": "P17",
+        "kategori": "prosjekt",
+        "navn": "E18 Vollevannet–Oddemarka sykkelstamvei",
+        "sted": "Kristiansand, Agder",
+        "land": "Norge",
+        "start": 2026,
+        "slutt": null,
+        "sektor": "samferdsel",
+        "oppdragstype": "Detaljprosjektering",
+        "oppdragsgiver": "Risa Entreprenør AS",
+        "arbeidsgiver": "Multiconsult Norge AS",
+        "rolle": "Disiplinleder Geoteknikk",
+        "beskrivelse": "Ansvar for utfylling i Vollevannet og geoteknisk prosjektering av Vollebakken, inkl. stabilitetsvurderinger i kvikkleire.",
+        "urls": [],
+        "logo": null,
+        "needs_review": false,
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.405,
+          68.433
+        ]
+      },
+      "properties": {
+        "id": "P18",
+        "kategori": "prosjekt",
+        "navn": "Utdypning i Narvik Havn",
+        "sted": "Narvik, Nordland",
+        "land": "Norge",
+        "start": 2026,
+        "slutt": 2027,
+        "sektor": "samferdsel",
+        "oppdragstype": null,
+        "oppdragsgiver": "Kystverket",
+        "arbeidsgiver": "Multiconsult Norge AS",
+        "rolle": "Oppdragsleder",
+        "beskrivelse": "Oppdragsleder og kundekontakt: oppfølging av kunden og leveranse med rett kvalitet til rett tid. Stabilitetsvurderinger av sjøbunn ved graving mot peler for utdypning av kaiområde.",
+        "urls": [],
+        "logo": null,
+        "needs_review": false,
+        "kontekst": "profesjonell"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           10.680346,
           59.923241
         ]
@@ -513,7 +571,7 @@
         "oppdragstype": null,
         "oppdragsgiver": null,
         "arbeidsgiver": "Multiconsult Norge AS",
-        "rolle": "Geotekniker",
+        "rolle": "Seniorrådgiver geoteknikk",
         "beskrivelse": "Fast stilling, geoteknikk samferdsel og bygg.",
         "urls": [
           "https://www.multiconsult.no"
@@ -933,7 +991,7 @@
         ]
       },
       "properties": {
-        "id": "P17",
+        "id": "FP01",
         "kategori": "prosjekt",
         "navn": "Grunnundersøkelser Båstad – ny overvannsløsning",
         "sted": "Båstad, Indre Østfold",
@@ -3131,7 +3189,7 @@
       },
       "properties": {
         "kategori": "omriss",
-        "parent": "P17",
+        "parent": "FP01",
         "navn": "Grunnundersøkelser Båstad – ny overvannsløsning",
         "sektor": "VA",
         "kontekst": "profesjonell"
