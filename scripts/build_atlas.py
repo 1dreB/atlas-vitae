@@ -53,6 +53,34 @@ SEKTOR_PR_ID = {
     "P18": "samferdsel",  # Utdypning i Narvik Havn (Kystverket)
 }
 
+# Fagområde som skal frem i prosjektlista og på kortet. Eget felt fordi det verken
+# er sektor (hva som bygges) eller oppdragstype (fase/leveranse). ENB 25.12.2026.
+FAGOMRADE_PR_ID = {
+    "P18": "Kystgeoteknikk",
+}
+
+# Korte navn til kartet; i lista og på kortet brukes fullt navn.
+KORTNAVN_PR_ID = {
+    "P01": "Nye Rikshospitalet",
+    "P02": "Øvre Vinstra",
+    "P03": "Nore",
+    "P04": "Skårerbyen",
+    "P05": "E6 Moelv–Roterud",
+    "P06": "Tangenvika bru",
+    "P07": "Refstad",
+    "P08": "Sandvika–Fornebu",
+    "P09": "Tussebekken bru",
+    "P10": "Kirkebyveien bru",
+    "P11": "Krødsherad",
+    "P12": "MOVAR",
+    "P13": "Kråkneset",
+    "P14": "Høn Landås",
+    "P16": "Tegneby",
+    "P17": "E18 Kristiansand",
+    "P18": "Narvik Havn",
+    "FP01": "Båstad",
+}
+
 # Features der innholdet (rolle/arbeidsgiver/omfang) ikke er bekreftet av ENB.
 NEEDS_REVIEW_IDS = set()  # P16 bekreftet av ENB 2026-07-05
 
@@ -254,6 +282,7 @@ def kanonisk_properties(p: dict) -> dict:
         "slutt":         p.get("slutt"),
         "sektor":        SEKTOR_PR_ID.get(fid) if er_prosjekt else None,
         "oppdragstype":  oppdragstype,
+        "fagomrade":     FAGOMRADE_PR_ID.get(fid),
         "oppdragsgiver": p.get("oppdragsgiver"),
         "arbeidsgiver":  p.get("arbeidsgiver"),
         "rolle":         p.get("rolle"),
@@ -484,6 +513,10 @@ def bygg() -> dict:
     spine_by_id = {f["properties"]["id"]: f["properties"] for f in features}
     nye, omriss = fasit_features(spine_by_id)
     features.extend(nye)
+    for f in features:
+        kort = KORTNAVN_PR_ID.get(f["properties"]["id"])
+        if kort:
+            f["properties"]["kortnavn"] = kort
     features.extend(omriss)
 
     return {
@@ -521,6 +554,14 @@ def main():
                         and f["properties"]["id"] not in UTEN_OPPDRAGSTYPE))]
     assert not mangler, f"FEIL: oppdrag uten sektor/oppdragstype: {mangler}"
     print("  Alle oppdrag har sektor + oppdragstype ✓")
+
+    # Oppdragene i prosjektlista (samme utvalg som ER_GEO i index.html) har kortnavn.
+    uten_kortnavn = [f["properties"]["id"] for f in punkter
+                     if f["properties"]["kategori"] == "prosjekt"
+                     and f["properties"]["sektor"] != "betongfag"
+                     and f["properties"]["rolle"] != "Student"
+                     and not f["properties"].get("kortnavn")]
+    assert not uten_kortnavn, f"FEIL: oppdrag uten kortnavn: {uten_kortnavn}"
 
     # Alle omriss peker på en eksisterende forelder.
     ids = {f["properties"].get("id") for f in punkter}

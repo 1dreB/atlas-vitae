@@ -1,6 +1,6 @@
 """Bygg atlas_bundle.html — selvstendig én-fils-versjon av kartet.
 
-Baker atlas.json, ski.json og heatmap.json inn i HTML-en slik at fila kan
+Baker atlas.json, ski.json, heatmap.json og kartstil.json inn i HTML-en slik at fila kan
 åpnes rett fra disk (ingen lokal server). Kart-fliser og MapLibre hentes
 fortsatt fra nett (CDN/OpenFreeMap), så internett kreves.
 
@@ -37,6 +37,7 @@ datablokk = (
     f"  const __SKI = {inline_json('ski.json')};\n"
     f"  const __HEATMAP = {inline_json('heatmap.json')};\n"
     f"  window.__LOGOS = {json.dumps(logos_datauri())};\n"
+    f"  window.__KARTSTIL = {inline_json('kartstil.json')};\n"
     "</script>\n  <script>"
 )
 

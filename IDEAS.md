@@ -39,7 +39,7 @@ forsøkene fra 1960-tallet (akademisk); idx 28 = E6-strekningen (P05);
 Oreveien = betong for AFB.
 **Avklart 2026-07-05 (runde 2):** idx 23 Tussebekken-dublett SLETTET;
 idx 4 NRH-delområde UTELATES fra atlaset. → QA-punktlisten er TOM.
-**✅ IMPLEMENTERT 2026-07-05 (commit af71066):** alle nye features er inne
+**✅ IMPLEMENTERT 2026-07-05 (commit 0a74047):** alle nye features er inne
 (29 omriss, 35 AFB-prosjekter, FF01/FF02, P17 Båstad [FP01 fra 25.12.2026]), kontekst-visning,
 portsymboler, graduation-hatt/scroll/betongbil, omriss-lag m/popup.
 **Gjenstår:** ENB visuell QA i nettleser → push til Pages.

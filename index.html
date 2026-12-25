@@ -7,192 +7,205 @@
   <link href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css" rel="stylesheet">
   <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
   <style>
+    :root {
+      --ink: #1d2830; --ink2: #54626c; --ink3: #6f7b84;
+      --line: #dfe4e7; --bg: #fff; --hover: #f3f5f6; --valgt: #e9eff3; --accent: #1f4e6b;
+      --kant: 24px;
+    }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Helvetica Neue', Arial, sans-serif; }
-
-    #map { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
-
-    #sidebar {
-      position: absolute;
-      top: 20px; left: 20px;
-      width: 230px;
-      background: rgba(255,255,255,0.96);
-      border-radius: 10px;
-      padding: 18px 18px 16px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-      z-index: 1;
-      max-height: calc(100vh - 40px);
-      overflow-y: auto;
+    [hidden] { display: none !important; }
+    body {
+      font: 14px/1.45 Inter, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink); height: 100vh; height: 100dvh;
+      display: grid; grid-template-columns: 340px 1fr; grid-template-rows: minmax(0, 1fr);
     }
-    #sidebar h1 { font-size: 1.05em; font-weight: 700; color: #1a1a2e; }
-    #sidebar .subtitle {
-      font-size: 0.72em; color: #999;
-      text-transform: uppercase; letter-spacing: 0.1em;
-      margin-top: 2px; margin-bottom: 4px;
-    }
-    #sidebar .about {
-      font-size: 0.75em; color: #666; line-height: 1.4;
-      margin-bottom: 14px;
-    }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
-    /* ── Visningsvelger ──────────────────────────────────────────────────── */
-    .view-label {
-      font-size: 0.66em; text-transform: uppercase; letter-spacing: 0.09em;
-      color: #aaa; margin-bottom: 6px;
+    /* ── Sidepanel ───────────────────────────────────────────────────────── */
+    #panel {
+      background: var(--bg); border-right: 1px solid var(--line);
+      display: flex; flex-direction: column; min-height: 0; z-index: 2;
     }
-    #view-switcher { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
-    .view-btn {
-      font-size: 0.78em; padding: 5px 10px;
-      border: 1px solid #d8d8d8; border-radius: 14px;
-      background: #fff; color: #555; cursor: pointer;
-      transition: all 0.12s; user-select: none;
+    #panel header { padding: 22px var(--kant) 16px; }
+    h1 { font-size: 21px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+    #panel header p { color: var(--ink2); margin-top: 3px; }
+    #verktoy { padding: 0 var(--kant) 14px; border-bottom: 1px solid var(--line); }
+
+    .seg { display: flex; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+    .seg button {
+      flex: 1; padding: 6px 4px; font-size: 12.5px; text-align: center;
+      color: var(--ink2); border-right: 1px solid var(--line);
     }
-    .view-btn:hover { border-color: #999; }
-    .view-btn.active { background: #1a1a2e; color: #fff; border-color: #1a1a2e; }
+    .seg button:last-child { border: 0; }
+    .seg button:hover { background: var(--hover); }
+    .seg button[aria-pressed=true] { background: var(--ink); color: #fff; }
 
-    /* ── Legende ─────────────────────────────────────────────────────────── */
-    #legend { border-top: 1px solid #eee; padding-top: 12px; }
-    .legend-item {
-      display: flex; align-items: center; gap: 9px;
-      margin-bottom: 4px;
-      font-size: 0.83em; color: #333;
-      padding: 3px 4px; border-radius: 5px;
+    /* Forklaring: kategoriene er også av/på-filter. */
+    #forklaring { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; margin-top: 12px; }
+    #forklaring button { display: flex; align-items: center; gap: 8px; padding: 3px 0; font-size: 13px; }
+    #forklaring button[aria-pressed=false] { opacity: .4; text-decoration: line-through; }
+    #forklaring small { color: var(--ink3); margin-left: auto; font-size: 12px; font-variant-numeric: tabular-nums; }
+    .prikk { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+    #livslop {
+      display: flex; flex-wrap: wrap; gap: 5px 13px; margin-top: 10px; padding-top: 10px;
+      border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink2);
     }
-    .legend-icon { width: 20px; height: 20px; flex-shrink: 0; text-align: center; }
+    #livslop span { display: flex; align-items: center; gap: 5px; }
+    #livslop svg { width: 16px; height: 16px; }
+    #livslop .prikk { width: 6px; height: 6px; margin: 0 2px; }
 
-    /* ── Ekstrakurrikulært-knapp ─────────────────────────────────────────── */
-    #ski-toggle {
-      margin-top: 14px; width: 100%;
-      font-size: 0.8em; padding: 8px 10px;
-      border: 1px solid #c0392b; border-radius: 7px;
-      background: #fff; color: #c0392b; cursor: pointer;
-      transition: all 0.12s; user-select: none;
+    /* ── Prosjektliste ───────────────────────────────────────────────────── */
+    #rull { overflow-y: auto; flex: 1 0 0; min-height: 130px; padding: 4px 0 18px; }
+    #liste h2 {
+      font-size: 12.5px; font-weight: 600; color: var(--ink2);
+      padding: 16px var(--kant) 5px; display: flex; justify-content: space-between;
     }
-    #ski-toggle:hover { background: #fdf0ee; }
-    #ski-toggle.active { background: #c0392b; color: #fff; }
-
-    #heatmap-toggle {
-      margin-top: 8px; width: 100%;
-      font-size: 0.8em; padding: 8px 10px;
-      border: 1px solid #e8730c; border-radius: 7px;
-      background: #fff; color: #e8730c; cursor: pointer;
-      transition: all 0.12s; user-select: none;
+    #liste h2 span { font-weight: 400; color: var(--ink3); }
+    .rad {
+      display: grid; grid-template-columns: 11px 1fr; gap: 0 11px;
+      width: 100%; padding: 7px var(--kant); align-items: start;
     }
-    #heatmap-toggle:hover { background: #fdf4ec; }
-    #heatmap-toggle.active { background: #e8730c; color: #fff; }
-    #heatmap-toggle[hidden] { display: none; }
+    .rad .prikk { margin-top: 5px; }
+    .rad:hover { background: var(--hover); }
+    .rad[aria-current=true] { background: var(--valgt); }
+    .rad:focus-visible { outline-offset: -2px; }
+    .rad b { font-weight: 500; display: block; line-height: 1.35; }
+    .rad i { font-style: normal; color: var(--ink3); font-size: 12.5px; }
+    #liste .tomt { padding: 16px var(--kant); color: var(--ink2); }
+    #personvern { margin: 22px var(--kant) 0; font-size: 11.5px; color: var(--ink3); line-height: 1.5; }
+    #personvern a { color: inherit; }
 
-    #basemap-switcher, #flyto-switcher { display: flex; flex-wrap: wrap; gap: 5px; }
-
+    /* ── Sport og fritid ─────────────────────────────────────────────────── */
+    #sport { border-top: 1px solid var(--line); flex: 0 1 auto; min-height: 43px; max-height: 55%; overflow-y: auto; }
     #sport-header {
-      margin-top: 14px; width: 100%; text-align: left;
-      font-size: 0.66em; text-transform: uppercase; letter-spacing: 0.09em;
-      color: #aaa; background: none; border: none; cursor: pointer;
-      padding: 2px 0;
+      width: 100%; padding: 11px var(--kant); font-size: 13px; color: var(--ink2);
+      display: flex; justify-content: space-between; position: sticky; top: 0; background: var(--bg);
     }
-    #sport-header:hover { color: #666; }
-    #heatmap-controls[hidden] { display: none; }
-    #heatmap-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
-    #sport-kilder {
-      margin-top: 10px; font-size: 0.62em; color: #b5b5b5;
-      letter-spacing: 0.03em;
+    #sport-header:hover { background: var(--hover); }
+    #sport-body { padding: 0 var(--kant) 14px; }
+    #ski-controls, #heatmap-controls { margin-top: 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .chip {
+      display: flex; align-items: center; gap: 6px; font-size: 12px; padding: 3px 8px;
+      border: 1px solid var(--line); border-radius: 4px; color: var(--ink);
     }
-    #personvern {
-      margin-top: 16px; font-size: 0.62em; color: #b5b5b5;
-      line-height: 1.5; letter-spacing: 0.03em;
-    }
-    #personvern a { color: #999; text-decoration: underline; }
+    .chip:hover { background: var(--hover); }
+    .chip[aria-pressed=false] { color: var(--ink3); border-style: dashed; }
+    .chip[aria-pressed=false] svg { opacity: .3; }
+    .chip svg { width: 15px; height: 15px; flex: none; }
+    #sport-kilder { margin-top: 10px; font-size: 11.5px; color: var(--ink3); }
 
-    /* ── Ski: dimensjonsbryter + filter-chips ────────────────────────────── */
-    #ski-controls[hidden] { display: none; }
-    #ski-dim-switcher { display: flex; gap: 5px; margin: 10px 0 8px; }
-    #ski-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
-    .ski-chip {
-      display: flex; align-items: center; gap: 6px;
-      font-size: 0.72em; padding: 4px 8px;
-      border: 1px solid #d8d8d8; border-radius: 12px;
-      background: #fff; color: #999; cursor: pointer;
-      user-select: none; transition: all 0.12s;
+    /* ── Kart ────────────────────────────────────────────────────────────── */
+    main { position: relative; min-width: 0; min-height: 0; }
+    #map { position: absolute; inset: 0; }
+    #topplinje {
+      position: absolute; z-index: 1; top: 14px; left: 14px; right: 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; pointer-events: none;
     }
-    .ski-chip:hover { border-color: #999; }
-    .ski-chip.on { color: #333; border-color: #bbb; background: #fafafa; }
-    .ski-chip:not(.on) .ski-chip-icon { opacity: 0.3; }
-    .ski-chip-icon { width: 16px; height: 16px; flex-shrink: 0; display: flex; }
-    .ski-chip-icon svg { width: 16px; height: 16px; }
+    .flyt {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 5px;
+      display: flex; overflow: hidden; pointer-events: auto;
+    }
+    .flyt button { padding: 6px 12px; font-size: 12.5px; color: var(--ink2); border-right: 1px solid var(--line); }
+    .flyt button:last-child { border: 0; }
+    .flyt button:hover { background: var(--hover); }
+    .flyt button[aria-pressed=true] { color: var(--ink); font-weight: 600; background: var(--valgt); }
+
+    /* ── Kort for valgt sted ─────────────────────────────────────────────── */
+    #kort {
+      position: absolute; z-index: 2; right: 14px; bottom: 40px;
+      width: 330px; max-width: calc(100% - 28px); max-height: calc(100% - 100px); overflow-y: auto;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+      padding: 18px 20px; box-shadow: 0 2px 10px rgba(29,40,48,.10);
+    }
+    #kort .topp { display: flex; gap: 12px; align-items: flex-start; padding-right: 16px; }
+    #kort img { width: 30px; height: 30px; object-fit: contain; margin-left: auto; flex: none; }
+    #kort h2 { font-size: 16px; font-weight: 600; line-height: 1.3; }
+    #kort .under { color: var(--ink2); margin-top: 2px; }
+    #kort dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; margin-top: 12px; font-size: 13px; }
+    #kort dt { color: var(--ink3); }
+    #kort p { margin-top: 12px; font-size: 13.5px; }
+    #kort a { color: var(--accent); font-size: 13px; display: inline-block; margin: 10px 14px 0 0; }
+    #lukk { position: absolute; top: 6px; right: 8px; padding: 2px 8px; color: var(--ink3); font-size: 17px; }
+    #lukk:hover { color: var(--ink); }
 
     #error-msg {
-      position: absolute; top: 50%; left: 50%;
-      transform: translate(-50%,-50%);
-      background: #fff3cd; border: 1px solid #ffc107;
-      border-radius: 8px; padding: 20px 24px;
-      font-size: 0.9em; color: #664d03;
-      text-align: center; z-index: 10;
-      display: none;
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      background: #fff3cd; border: 1px solid #ffc107; border-radius: 6px;
+      padding: 20px 24px; color: #664d03; text-align: center; z-index: 10; display: none;
     }
     #error-msg code { background: #eee; padding: 2px 6px; border-radius: 3px; }
 
-    .maplibregl-popup-content {
-      border-radius: 8px; padding: 13px 16px;
-      font-family: 'Helvetica Neue', Arial, sans-serif;
-      min-width: 180px; max-width: 270px;
-      box-shadow: 0 3px 14px rgba(0,0,0,0.18);
+    /* Mobil: kartet øverst, panelet under. */
+    @media (max-width: 760px) {
+      :root { --kant: 18px; }
+      body { grid-template-columns: 1fr; grid-template-rows: 50vh minmax(0, 1fr); grid-template-rows: 50dvh minmax(0, 1fr); }
+      main { order: -1; }
+      #panel { border-right: 0; border-top: 1px solid var(--line); display: block; overflow-y: auto; }
+      #panel header { padding: 14px var(--kant) 10px; }
+      #rull { overflow: visible; }
+      #sport { max-height: none; overflow: visible; }
+      #sport-header { position: static; padding-top: 14px; padding-bottom: 14px; }
+      .rad { padding-top: 9px; padding-bottom: 9px; }
+      #topplinje { top: 10px; left: 10px; right: 10px; gap: 6px; }
+      .flyt button { padding: 6px 8px; font-size: 12px; }
+      /* Kortet legger seg over lista, så punktet på kartet er synlig. */
+      #kort {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 3;
+        width: auto; max-width: none; max-height: 50vh; max-height: 50dvh;
+        border-width: 1px 0 0; border-radius: 0; padding: 16px var(--kant) 20px;
+      }
     }
-    .popup-kicker { font-size: 0.66em; text-transform: uppercase; letter-spacing: 0.1em; color: #999; margin-bottom: 4px; }
-    .popup-name { font-size: 0.98em; font-weight: 700; color: #1a1a2e; margin-bottom: 3px; }
-    .popup-period { font-size: 0.78em; color: #666; margin-bottom: 5px; }
-    .popup-meta { font-size: 0.78em; color: #555; margin-bottom: 3px; }
-    .popup-desc { font-size: 0.8em; color: #444; line-height: 1.45; margin-top: 5px; }
-    .popup-atlas-link {
-      display: block; margin-bottom: 8px;
-      font-size: 0.72em; color: #4f86c6;
-      text-decoration: none; letter-spacing: 0.03em;
-    }
-    .popup-atlas-link:hover { text-decoration: underline; }
-    .popup-oppdragsgiver { display: flex; align-items: center; gap: 6px; }
-    .popup-logo { width: 18px; height: 18px; object-fit: contain; border-radius: 3px; }
-    .popup-urls { margin-top: 8px; }
-    .popup-urls a {
-      display: inline-block; margin-right: 6px;
-      font-size: 0.72em; color: #4f86c6; text-decoration: none;
-    }
-    .popup-urls a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <div id="map"></div>
-  <div id="sidebar">
-    <h1>Endre Bjertness</h1>
-    <p class="subtitle">Atlas Vitae</p>
-    <p class="about">MSc. geoteknikk</p>
-    <div class="view-label">Visning</div>
-    <div id="view-switcher"></div>
-    <div id="legend"></div>
-    <div class="view-label" style="margin-top:14px">Fly til</div>
-    <div id="flyto-switcher"></div>
-    <div class="view-label" style="margin-top:14px">Bakgrunn</div>
-    <div id="basemap-switcher"></div>
-    <div id="sport-section">
-      <button id="sport-header">Sport og fritid <span id="sport-pil">▸</span></button>
+  <aside id="panel">
+    <header>
+      <h1>Endre Bjertness</h1>
+      <p>Seniorrådgiver, MSc. geoteknikk</p>
+    </header>
+    <div id="verktoy">
+      <div class="seg" id="view-switcher" role="group" aria-label="Fargelegg prosjektene etter"></div>
+      <div id="forklaring" role="group" aria-label="Vis eller skjul kategorier"></div>
+      <div id="livslop"></div>
+    </div>
+    <div id="rull">
+      <div id="liste"></div>
+      <div id="personvern">
+        Personvern: anonym, cookieless besøksstatistikk via
+        <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>
+        — ingen IP lagres. Hosting via GitHub Pages
+        (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">personvernerklæring</a>).
+        Kartbildene hentes fra OpenFreeMap og AWS, og fra Kartverket eller Esri når du velger dem.
+      </div>
+    </div>
+    <div id="sport">
+      <button id="sport-header" aria-expanded="false" aria-controls="sport-body">Sport og fritid <span id="sport-pil">▸</span></button>
       <div id="sport-body" hidden>
-        <button id="ski-toggle">⛰ Alpint</button>
-        <div id="ski-controls" hidden>
-          <div id="ski-dim-switcher"></div>
-          <div id="ski-chips"></div>
+        <div class="seg">
+          <button id="ski-toggle" aria-pressed="false">Alpint</button>
+          <button id="heatmap-toggle" aria-pressed="false" hidden>Strava</button>
         </div>
-        <button id="heatmap-toggle" hidden>🔥 Strava</button>
+        <div id="ski-controls" hidden>
+          <div class="seg" id="ski-dim-switcher"></div>
+          <div class="chips" id="ski-chips"></div>
+        </div>
         <div id="heatmap-controls" hidden>
-          <div id="heatmap-chips"></div>
+          <div class="chips" id="heatmap-chips"></div>
         </div>
         <div id="sport-kilder">Kilder: FIS · RMISA/EISA · Strava (egen bulk-eksport)</div>
       </div>
     </div>
-    <div id="personvern">
-      Personvern: anonym, cookieless besøksstatistikk via
-      <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>
-      — ingen IP lagres. Hosting via GitHub Pages
-      (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">personvernerklæring</a>).
+  </aside>
+  <main>
+    <div id="map"></div>
+    <div id="topplinje">
+      <div class="flyt" id="flyto-switcher" role="group" aria-label="Fly til"></div>
+      <div class="flyt" id="basemap-switcher" role="group" aria-label="Bakgrunn"></div>
     </div>
-  </div>
+    <section id="kort" aria-live="polite" hidden></section>
+  </main>
   <div id="error-msg">
     <strong>Kan ikke laste data lokalt.</strong><br>
     Kjør en lokal server:<br>
@@ -202,21 +215,18 @@
 
   <script>
   const ATLAS_URL = 'https://1dreb.github.io/atlas-vitae/';
-  // Selvlenken i popupene finnes for offline-bundlen (atlas_bundle.html) —
+  // Selvlenken på kortet finnes for offline-bundlen (atlas_bundle.html) —
   // på selve live-siten er den støy og skjules. file:// gir host '' → vises.
   const ON_ATLAS = location.host === new URL(ATLAS_URL).host;
-  const atlasLinkHtml = () => ON_ATLAS ? '' :
-    `<a class="popup-atlas-link" href="${ATLAS_URL}" target="_blank" rel="noopener">🗺 Atlas Vitae — Endre Bjertness</a>`;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"]/g,
+    c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // ══════════════════════════════════════════════════════════════════════════
   //  SHAPES — SVG-path-funksjoner (20×20 viewBox). (fill, stroke) → innmat.
   //  MIDLERTIDIG sett; finpusses i egne symbolikk-runder.
   // ══════════════════════════════════════════════════════════════════════════
   const SHAPES = {
-    pin: (f, s) =>
-      `<path d="M10,1.5 C5.6,1.5 2,5 2,9.3 C2,14 10,18.5 10,18.5 C10,18.5 18,14 18,9.3 C18,5 14.4,1.5 10,1.5 Z" fill="${f}" stroke="${s}" stroke-width="1.1"/>` +
-      `<circle cx="10" cy="9" r="3" fill="${s}" opacity="0.55"/>`,
-
     circle: (f, s) =>
       `<circle cx="10" cy="10" r="7" fill="${f}" stroke="${s}" stroke-width="1.2"/>`,
 
@@ -280,33 +290,36 @@
 
 
   // ══════════════════════════════════════════════════════════════════════════
-  //  SYMBOLOGY / VIEWS — all symbolikk samlet her. Hver visning er ett lag.
-  //  MIDLERTIDIGE former/farger — godkjennes/justeres i egne runder.
+  //  SYMBOLOGY / VIEWS — all symbolikk samlet her.
   // ══════════════════════════════════════════════════════════════════════════
-  // Karrierepunktene deles i TO lag (ENB-beslutning 2026-07-13):
+  // Karrierepunktene deles i lag (ENB-beslutning 2026-07-13, justert 2026-12-25):
   //  - GEO: geoteknikk-prosjektene (P-punkter minus AFB-betong og
-  //    studentprosjektet P15) — visningsvelgeren bytter symbologi KUN her.
-  //  - BASE: alt annet (fødested/utdanning/bosted/arbeidsplass, akademisk,
-  //    AFB-betong) — fast symbologi, alltid synlig, lik i alle visninger.
+  //    studentprosjektet P15) — sirkler; visningsvelgeren bytter farge KUN her.
+  //  - BASE: livsløpet (fødested/utdanning/arbeidsplass, akademisk) — faste
+  //    symboler, alltid synlige. Bosted har eget lag (skjules ved nær zoom).
+  //  - BETONG: AFB-prosjektene — prikker, og biler der det er plass (K4).
   // Omriss (polygoner/linjer) har egne lag.
+  const ER_BETONG = ['==', ['coalesce', ['get', 'sektor'], ''], 'betongfag'];
   const ER_GEO = ['all',
     ['==', ['get', 'kategori'], 'prosjekt'],
-    ['!=', ['coalesce', ['get', 'sektor'], ''], 'betongfag'],
+    ['!', ER_BETONG],
     ['!=', ['coalesce', ['get', 'rolle'], ''], 'Student']];
-  const GEO_FILTER = ['all',
-    ['!=', ['get', 'type'], 'ski'],
-    ['!=', ['get', 'kategori'], 'omriss'],
-    ER_GEO];
+  // Samme regel for prosjektlista (JS-siden av ER_GEO).
+  const erGeo = p => p.kategori === 'prosjekt' && p.sektor !== 'betongfag' && p.rolle !== 'Student';
+  const erBetong = p => p.kategori === 'prosjekt' && p.sektor === 'betongfag';
+  const BETONG_FILTER = ['all', ['==', ['get', 'kategori'], 'prosjekt'], ER_BETONG];
   const BASE_FILTER = ['all',
-    ['!=', ['get', 'type'], 'ski'],
     ['!=', ['get', 'kategori'], 'omriss'],
     ['!=', ['get', 'kategori'], 'bosted'],
+    ['!', BETONG_FILTER],
     ['!', ER_GEO]];
   // Bosted har eget lag som forsvinner når man zoomer inn (koordinaten i
   // atlas.json er i tillegg bevisst omtrentlig).
   const BOSTED_MAXZOOM = 11;
+  // Betongbilene vises fra denne zoomen, og bare der de ikke kolliderer (K4).
+  const BETONGBIL_MINZOOM = 10;
 
-  // Fast symbologi for basislaget (fra tidligere Kategori-/Kontekst-visninger).
+  // Fast symbologi for livsløpet.
   const BASE = {
     cats: {
       'fødested':   { color: '#f5a623', shape: 'star',      label: 'Fødested', sort: 3 },
@@ -314,49 +327,40 @@
       bosted:       { color: '#e07b39', shape: 'house',     label: 'Bosted' },
       arbeidsplass: { color: '#3a9068', shape: 'office',    label: 'Arbeidsplass' },
       akademisk:    { color: '#16a085', shape: 'scroll',    label: 'Akademisk (felt/studier)' },
-      betongfag:    { color: '#8a8a8a', shape: 'betongbil', label: 'Betongfag (Arnesen Frøhaug)', sort: 1 },
       _annet:       { color: '#b8b8b8', shape: 'circle',    label: 'Øvrig' },
     },
   };
+  const BETONG = { prikk: '#8b969d', bil: '#66727a' };
+  const ANNET = '#8b969d';
 
-  // Visningene gjelder kun geoteknikk-prosjektene. Kategoriene i
-  // oppdragstype står i livsløpsrekkefølge (grunnundersøkelse → FoU).
+  // Fargene i sektor-visningen er kontrollert for fargesvaksyn, alle par (K3).
   const VIEWS = {
     sektor: {
-      label: 'Sektor',
-      default: true,
-      field: 'sektor',
-      fallback: '_annet',
+      label: 'Sektor', default: true, field: 'sektor',
       cats: {
-        samferdsel: { color: '#c0392b', shape: 'pin', label: 'Samferdsel' },
-        bygg:       { color: '#e08e0b', shape: 'pin', label: 'Bygg' },
-        energi:     { color: '#2e86c1', shape: 'pin', label: 'Energi' },
-        VA:         { color: '#16a085', shape: 'pin', label: 'Vann og avløp' },
-        geofare:    { color: '#8e44ad', shape: 'pin', label: 'Geofare' },
-        _annet:     { color: '#b8b8b8', shape: 'circle', label: 'Øvrig' },
+        samferdsel: { color: '#e0603a', label: 'Samferdsel' },
+        bygg:       { color: '#e0a800', label: 'Bygg' },
+        energi:     { color: '#2a78d6', label: 'Energi' },
+        VA:         { color: '#159a72', label: 'Vann og avløp' },
+        geofare:    { color: '#7b3fa0', label: 'Geofare' },
       },
     },
+    // Livsløpsrekkefølge (grunnundersøkelse → FoU).
     oppdragstype: {
-      label: 'Oppdragstype',
-      field: 'oppdragstype',
-      fallback: '_annet',
+      label: 'Oppdragstype', field: 'oppdragstype',
       cats: {
-        'Grunnundersøkelser':  { color: '#27ae60', shape: 'pin', label: 'Grunnundersøkelser' },
-        'Reguleringsplan':     { color: '#8e44ad', shape: 'pin', label: 'Reguleringsplan' },
-        'Forprosjekt':         { color: '#e08e0b', shape: 'pin', label: 'Forprosjekt' },
-        'Detaljprosjektering': { color: '#2e86c1', shape: 'pin', label: 'Detaljprosjektering' },
-        'FoU':                 { color: '#c0392b', shape: 'pin', label: 'FoU' },
-        _annet:                { color: '#b8b8b8', shape: 'circle', label: 'Øvrig' },
+        'Grunnundersøkelser':  { color: '#159a72', label: 'Grunnunders.' },
+        'Reguleringsplan':     { color: '#7b3fa0', label: 'Reguleringsplan' },
+        'Forprosjekt':         { color: '#e0a800', label: 'Forprosjekt' },
+        'Detaljprosjektering': { color: '#2a78d6', label: 'Detaljprosjekt' },
+        'FoU':                 { color: '#e0603a', label: 'FoU' },
       },
     },
     arbeidsgiver: {
-      label: 'Arbeidsgiver',
-      field: 'arbeidsgiver',
-      fallback: '_annet',
+      label: 'Arbeidsgiver', field: 'arbeidsgiver',
       cats: {
-        'Multiconsult Norge AS': { color: '#d22730', shape: 'pin', label: 'Multiconsult' },
-        'Cowi Norge AS':         { color: '#f2a900', shape: 'pin', label: 'Cowi' },
-        _annet:                  { color: '#b8b8b8', shape: 'circle', label: 'Øvrig' },
+        'Multiconsult Norge AS': { color: '#1f4e6b', label: 'Multiconsult' },
+        'Cowi Norge AS':         { color: '#e0603a', label: 'Cowi' },
       },
     },
   };
@@ -436,31 +440,31 @@
   }
 
   // ── Bakgrunnskart (raster-lag som legges OVER vektorstilen, under egne lag).
-  //    Vektor = OpenFreeMap Liberty (default, ingen raster synlig).
+  //    Lys = data/kartstil.json, bygget av scripts/build_kartstil.py (K1).
   const BASEMAPS = {
-    vektor:    { label: 'Vektor' },
-    topo:      { label: 'Topo (Kartverket)',
-                 tiles: 'https://cache.kartverket.no/v1/wmts/1.0.0/topo/default/webmercator/{z}/{y}/{x}.png',
-                 attribution: '© Kartverket' },
-    satellitt: { label: 'Satellitt',
-                 tiles: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-                 attribution: '© Esri, Maxar' },
+    lys:     { label: 'Lys' },
+    graatone: { label: 'Kartverket',
+               tiles: 'https://cache.kartverket.no/v1/wmts/1.0.0/topograatone/default/webmercator/{z}/{y}/{x}.png',
+               attribution: '© Kartverket' },
+    flyfoto: { label: 'Flyfoto',
+               tiles: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+               attribution: '© Esri, Maxar' },
   };
-  let activeBasemap = 'vektor';
+  let activeBasemap = 'lys';
 
-  // ── Fly til-utsnitt (rene handlingsknapper i sidepanelet) ─────────────────
+  // ── Fly til-utsnitt (rene handlingsknapper) ───────────────────────────────
   // USA dekker hele kontinentet med vilje: venuene spenner Utah/Rockies OG
   // østkysten (EISA).
+  const NORGE = [[4.5, 57.6], [24.5, 70.4]];      // startutsnitt: Kristiansand–Alta
   const FLYTO = {
-    ostlandet: { label: 'Østlandet', center: [10.5, 59.85],  zoom: 8   },
-    norge:     { label: 'Norge',     center: [12, 61],       zoom: 4.2 },   // = startutsnittet
+    norge:     { label: 'Norge',     bounds: NORGE },
+    ostlandet: { label: 'Østlandet', center: [10.6, 59.95],  zoom: 7.9 },
     usa:       { label: 'USA',       center: [-100.5, 40.5], zoom: 3.5 },
     alpene:    { label: 'Alpene',    center: [10.5, 46.5],   zoom: 5.5 },
   };
 
-  // Symbolstørrelse skaleres med zoom — mindre stabling på lands-/verdensutsnitt,
-  // dagens størrelse fra ~z9.
-  const CAREER_ICON_SIZE = ['interpolate', ['linear'], ['zoom'],
+  // Symbolstørrelse skaleres med zoom — mindre stabling på lands-/verdensutsnitt.
+  const BASE_ICON_SIZE = ['interpolate', ['linear'], ['zoom'],
     3, 0.5, 6, 0.65, 9, 0.8, 13, 0.95];
   const SKI_ICON_SIZE = ['interpolate', ['linear'], ['zoom'],
     3, 0.42, 6, 0.55, 9, 0.7, 13, 0.85];
@@ -478,20 +482,30 @@
     return makeSvg(SHAPES[shape], fill, stroke, size);
   }
 
-  function loadIcon(map, id, svg) {
+  // Betongbil med hvit kant, så den skiller seg fra veiene under.
+  function betongbilSvg() {
+    const raw = RAW_ICONS.betongbil;
+    const [, , b, h] = raw.viewBox.split(' ').map(Number);
+    const k = 27 / b;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="48" viewBox="0 0 32 24">` +
+      `<g transform="translate(2.5,${12 - h * k / 2}) scale(${k})">` +
+      `<path d="${raw.d}" fill="#fff" stroke="#fff" stroke-width="42" stroke-linejoin="round"/>` +
+      `<path d="${raw.d}" fill="${BETONG.bil}"/></g></svg>`;
+  }
+
+  function loadIcon(map, id, svg, opts) {
     return new Promise((resolve) => {
       const img = new Image();   // størrelse styres av SVG-ens width/height
-      img.onload = () => { if (!map.hasImage(id)) map.addImage(id, img); resolve(); };
+      img.onload = () => { if (!map.hasImage(id)) map.addImage(id, img, opts); resolve(); };
       img.onerror = () => resolve();            // tål manglende ikon
       img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     });
   }
 
-  // Ikon-id pr. visning+kategori, f.eks. "sektor--energi".
-  const iconId = (viewKey, cat) => `${viewKey}--${cat}`;
+  // Ikon-id pr. gruppe+kategori, f.eks. "base--utdanning".
+  const iconId = (gruppe, cat) => `${gruppe}--${cat}`;
 
-  // ── Labels for popup ──────────────────────────────────────────────────────
-  const KAT_KICKER = {
+  const KAT_NAVN = {
     prosjekt: 'Oppdrag', arbeidsplass: 'Arbeidsplass', utdanning: 'Utdanning',
     'fødested': 'Fødested', bosted: 'Bosted', feltarbeid: 'Feltarbeid',
     omriss: 'Prosjektområde',
@@ -502,204 +516,245 @@
   // ══════════════════════════════════════════════════════════════════════════
   const map = new maplibregl.Map({
     container: 'map',
-    style: 'https://tiles.openfreemap.org/styles/liberty',
-    center: [12, 61],
-    zoom: 4.2,
+    style: window.__KARTSTIL || './data/kartstil.json',
+    bounds: NORGE,
+    fitBoundsOptions: { padding: 20 },
+    attributionControl: false,
+    dragRotate: false,
+    pitchWithRotate: false,
   });
-  map.addControl(new maplibregl.NavigationControl(), 'top-right');
+  map.touchZoomRotate.disableRotation();
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-left');
+  map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
+  map.addControl(new maplibregl.AttributionControl(), 'bottom-right');
 
-  let activeView = Object.keys(VIEWS).find(k => VIEWS[k].default) || Object.keys(VIEWS)[0];
+  let activeView = Object.keys(VIEWS).find(k => VIEWS[k].default);
+  const skjult = new Set();   // kategorier slått av i forklaringen (gjeldende visning)
+  let valgtId = null;
+  let steder = new Map();     // id → feature fra atlas.json
+  let prosjekter = [];        // geoteknikk-prosjektene, til lista
   let skiOn = false;
   let heatmapOn = false;
   let activeSkiDim = Object.keys(SKI_DIM).find(k => SKI_DIM[k].default) || Object.keys(SKI_DIM)[0];
   const selectedSki = {};   // dim → Set av valgte (PÅ) verdier; fylles i initSkiState()
 
   // ── Last data ─────────────────────────────────────────────────────────────
+  // Lytt på 'load' med en gang: kartet kan bli ferdig før dataene er hentet.
+  const kartKlart = new Promise(resolve => map.on('load', resolve));
+  // I smale kart starter kildeteksten sammenslått; ellers dekker den zoomknappene.
+  kartKlart.then(() => document.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'));
   const skiPromise = fetch('./data/ski.json').then(r => r.ok ? r.json() : null).catch(() => null);
   // Heatmap (Strava-treningsspor) — valgfritt; bygges av scripts/build_heatmap.py.
-  const heatmapPromise = fetch('./data/heatmap.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  // Fila er stor og hentes derfor først når noen slår på laget.
+  const hentHeatmap = () => fetch('./data/heatmap.json').then(r => r.ok ? r.json() : null).catch(() => null);
 
   fetch('./data/atlas.json')
     .then(r => { if (!r.ok) throw new Error(r.statusText); return r.json(); })
     .then(async atlasData => {
+      atlasData.features.forEach(f => { if (f.properties.id) steder.set(f.properties.id, f); });
+      prosjekter = atlasData.features.filter(f => erGeo(f.properties));
+      byggPanel();                       // lista virker før kartet er ferdig lastet
       const skiData = await skiPromise;
-      const heatmapData = await heatmapPromise;
-      map.on('load', async () => {
-        if (skiData) prepSkiData(skiData);  // FØR buildIcons (disiplin-komboer)
-        await buildIcons();
-
-        // Raster-bakgrunner (skjult til valgt) — over vektorstilen, under egne lag.
-        Object.entries(BASEMAPS).forEach(([key, bm]) => {
-          if (!bm.tiles) return;
-          map.addSource(`basemap-${key}`, {
-            type: 'raster', tiles: [bm.tiles], tileSize: 256,
-            attribution: bm.attribution,
-          });
-          map.addLayer({
-            id: `basemap-${key}`, type: 'raster', source: `basemap-${key}`,
-            layout: { visibility: 'none' },
-          });
-        });
-
-        map.addSource('career', { type: 'geojson', data: atlasData });
-        if (skiData) {
-          initSkiState();
-          map.addSource('ski', { type: 'geojson', data: skiData });
-        }
-
-        // Heatmap-lag FØRST → markører tegnes oppå glødene.
-        // Kompakt format fra build_heatmap.py: { points: [[lon,lat,n], …] }.
-        // Vi bygger GeoJSON her i nettleseren (mye mindre fil enn rå Feature-objekter).
-        const heatmapModes = (heatmapData && heatmapData.modes) || null;
-        const heatmapFC = heatmapData && heatmapData.points ? {
-          type: 'FeatureCollection',
-          features: heatmapData.points.map(p => ({
-            type: 'Feature',
-            geometry: { type: 'Point', coordinates: [p[0], p[1]] },
-            properties: { n: p[2], m: heatmapModes ? heatmapModes[p[3]] : 'alle' },
-          })),
-        } : null;
-        if (heatmapModes) initHeatmapState(heatmapModes);
-        if (heatmapFC) {
-          map.addSource('heatmap', { type: 'geojson', data: heatmapFC });
-          map.addLayer({
-            id: 'view-heatmap',
-            type: 'heatmap',
-            source: 'heatmap',
-            layout: { 'visibility': 'none' },
-            paint: {
-              // Vekt fra antall passeringer (property "n"). Kraftig høyreskjev
-              // fordeling (median ~7, maks ~5000). Lav startvekt slik at
-              // enkeltturer forblir svake og hyppig brukte traséer GLØR —
-              // ellers er klynger og enkeltspor ulesbare på lav zoom.
-              'heatmap-weight': ['interpolate', ['linear'], ['get', 'n'],
-                1, 0.04, 7, 0.15, 34, 0.45, 100, 0.75, 300, 1],
-              // Flat intensitet — unngår utblåsing i tette områder.
-              'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 4, 1, 14, 1.4],
-              // Radius holdes LAV gjennom z4–z12 (mange punkter synlige → overdraw-
-              // kost) og vokser først ved z14+ der få punkter gjenstår. Synlig
-              // allerede ved lav zoom, men uten å kvele GPU-en over tette Oslo.
-              'heatmap-radius': ['interpolate', ['linear'], ['zoom'],
-                4, 6, 8, 6, 11, 7, 14, 11, 17, 22],
-              'heatmap-opacity': 0.82,
-              'heatmap-color': ['interpolate', ['linear'], ['heatmap-density'],
-                0,    'rgba(0,0,0,0)',
-                0.2,  'rgba(150,40,90,0.5)',
-                0.4,  'rgb(200,50,60)',
-                0.6,  'rgb(240,90,30)',
-                0.8,  'rgb(250,160,40)',
-                1,    'rgb(255,235,160)'],
-            },
-          });
-        }
-
-        // Omriss (prosjektpolygoner/-linjer fra ENBs geojson-fasit) — tegnes
-        // under symbolene, farget etter sektor, synlige i alle visninger.
-        const OMRISS_COLOR = ['match', ['coalesce', ['get', 'sektor'], ''],
-          'samferdsel', '#c0392b', 'bygg', '#e08e0b', 'energi', '#2e86c1',
-          'VA', '#16a085', 'geofare', '#8e44ad', '#8a8a8a'];
-        // «Svevende» omriss: cirka-geometrier → dus fylling + glødende, uskarp
-        // kant (line-blur) i stedet for skarpe streker. Hjørner rundes av
-        // (Chaikin) i build_atlas.py.
-        map.addLayer({
-          id: 'omriss-fill',
-          type: 'fill',
-          source: 'career',
-          filter: ['all', ['==', ['get', 'kategori'], 'omriss'],
-                          ['==', ['geometry-type'], 'Polygon']],
-          paint: { 'fill-color': OMRISS_COLOR, 'fill-opacity': 0.13 },
-        });
-        map.addLayer({
-          id: 'omriss-line',
-          type: 'line',
-          source: 'career',
-          filter: ['==', ['get', 'kategori'], 'omriss'],
-          paint: { 'line-color': OMRISS_COLOR, 'line-width': 5,
-                   'line-blur': 4, 'line-opacity': 0.55 },
-        });
-        attachPopup('omriss-fill');
-        attachPopup('omriss-line');
-
-        // Ski-lag (Ekstrakurrikulært) — av som default. Legges FØR
-        // karrierelagene slik at karrierepunkter tegnes ØVER ski-symbolene
-        // (f.eks. Utah, der utdanning/arbeid deler område med mange venuer).
-        if (skiData) {
-          map.addLayer({
-            id: 'view-ski',
-            type: 'symbol',
-            source: 'ski',
-            layout: {
-              'icon-image': skiIconExpr(),
-              'icon-size': SKI_ICON_SIZE,
-              'icon-allow-overlap': true,
-              'icon-anchor': 'center',
-              'visibility': 'none',
-            },
-          });
-          attachPopup('view-ski');
-        }
-
-        // Fast basislag — biografi, akademisk og betong. Alltid synlig,
-        // under prosjektlagene.
-        map.addLayer({
-          id: 'view-base',
-          type: 'symbol',
-          source: 'career',
-          filter: BASE_FILTER,
-          layout: {
-            'icon-image': baseIconExpr(),
-            'icon-size': CAREER_ICON_SIZE,
-            'symbol-sort-key': baseSortExpr(),
-            'icon-allow-overlap': true,
-            'icon-anchor': 'center',
-            'visibility': 'visible',
-          },
-        });
-        attachPopup('view-base');
-        map.addLayer({
-          id: 'view-bosted',
-          type: 'symbol',
-          source: 'career',
-          maxzoom: BOSTED_MAXZOOM,
-          filter: ['==', ['get', 'kategori'], 'bosted'],
-          layout: {
-            'icon-image': baseIconExpr(),
-            'icon-size': CAREER_ICON_SIZE,
-            'icon-allow-overlap': true,
-            'icon-anchor': 'center',
-          },
-        });
-        attachPopup('view-bosted');
-
-        // Ett symbol-lag pr. visning — gjelder KUN geoteknikk-prosjektene.
-        Object.entries(VIEWS).forEach(([key, view]) => {
-          map.addLayer({
-            id: `view-${key}`,
-            type: 'symbol',
-            source: 'career',
-            filter: GEO_FILTER,
-            layout: {
-              'icon-image': iconExpr(key, view),
-              'icon-size': CAREER_ICON_SIZE,
-              'symbol-sort-key': sortExpr(view),
-              'icon-allow-overlap': true,
-              'icon-anchor': 'center',
-              'visibility': key === activeView ? 'visible' : 'none',
-            },
-          });
-          attachPopup(`view-${key}`);
-        });
-
-        if (heatmapFC) document.getElementById('heatmap-toggle').hidden = false;
-
-        buildSwitcher();
-        renderLegend();
-        if (skiData) { buildSkiDimSwitcher(); renderSkiChips(); }
-      });
+      await kartKlart;
+      if (skiData) prepSkiData(skiData);  // FØR buildIcons (disiplin-komboer)
+      await buildIcons();
+      byggLag(atlasData, skiData);
+      if (skiData) { buildSkiDimSwitcher(); renderSkiChips(); }
+      $('heatmap-toggle').hidden = false;
     })
-    .catch(() => { document.getElementById('error-msg').style.display = 'block'; });
+    .catch(e => { console.error(e); $('error-msg').style.display = 'block'; });
 
-  // icon-image-uttrykk: match på visningens felt → bakt ikon-id, med fallback.
+  function byggLag(atlasData, skiData) {
+    // Raster-bakgrunner (skjult til valgt) — over vektorstilen, under egne lag.
+    Object.entries(BASEMAPS).forEach(([key, bm]) => {
+      if (!bm.tiles) return;
+      map.addSource(`basemap-${key}`, {
+        type: 'raster', tiles: [bm.tiles], tileSize: 256, maxzoom: 18,
+        attribution: bm.attribution,
+      });
+      map.addLayer({
+        id: `basemap-${key}`, type: 'raster', source: `basemap-${key}`,
+        layout: { visibility: key === activeBasemap ? 'visible' : 'none' },
+      });
+    });
+
+    map.addSource('career', { type: 'geojson', data: atlasData });
+
+    // Omriss (prosjektpolygoner/-linjer fra ENBs geojson-fasit) — under
+    // symbolene, farget etter sektor, synlige i alle visninger.
+    // «Svevende»: cirka-geometrier → dus fylling + uskarp kant. Hjørner rundes
+    // av (Chaikin) i build_atlas.py.
+    const OMRISS_COLOR = fargeUttrykk('sektor');
+    map.addLayer({
+      id: 'omriss-fill', type: 'fill', source: 'career',
+      filter: ['all', ['==', ['get', 'kategori'], 'omriss'],
+                      ['==', ['geometry-type'], 'Polygon']],
+      paint: { 'fill-color': OMRISS_COLOR, 'fill-opacity': 0.13 },
+    });
+    map.addLayer({
+      id: 'omriss-line', type: 'line', source: 'career',
+      filter: ['==', ['get', 'kategori'], 'omriss'],
+      paint: { 'line-color': OMRISS_COLOR, 'line-width': 5,
+               'line-blur': 4, 'line-opacity': 0.55 },
+    });
+
+    // Ski-lag — av som default. Under karrierelagene, så karrierepunktene
+    // tegnes over ski-symbolene (f.eks. Utah).
+    if (skiData) {
+      initSkiState();
+      map.addSource('ski', { type: 'geojson', data: skiData });
+      map.addLayer({
+        id: 'view-ski', type: 'symbol', source: 'ski',
+        layout: {
+          'icon-image': skiIconExpr(), 'icon-size': SKI_ICON_SIZE,
+          'icon-allow-overlap': true, 'visibility': skiOn ? 'visible' : 'none',
+        },
+      });
+    }
+
+    // Betong: prikker alltid, biler når det er plass (K4).
+    map.addLayer({
+      id: 'betong', type: 'circle', source: 'career', filter: BETONG_FILTER,
+      paint: {
+        'circle-color': BETONG.prikk,
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 1.2, 8, 2.6, 12, 5],
+        'circle-stroke-color': '#fff',
+        'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 6, 0, 9, 1],
+      },
+    });
+
+    // Livsløpet — faste symboler, alltid synlige.
+    const baseLayout = {
+      'icon-image': baseIconExpr(), 'icon-size': BASE_ICON_SIZE,
+      'symbol-sort-key': ['match', ['get', 'kategori'], 'fødested', 3, 2],
+      'icon-allow-overlap': true,
+    };
+    map.addLayer({ id: 'view-base', type: 'symbol', source: 'career',
+                   filter: BASE_FILTER, layout: baseLayout });
+    map.addLayer({
+      id: 'betong-bil', type: 'symbol', source: 'career',
+      minzoom: BETONGBIL_MINZOOM, filter: BETONG_FILTER,
+      layout: {
+        'icon-image': 'betongbil',
+        'icon-size': ['interpolate', ['linear'], ['zoom'], 10, 0.8, 13, 1.05],
+        'icon-allow-overlap': false, 'icon-ignore-placement': false, 'icon-padding': 3,
+      },
+    });
+    map.addLayer({ id: 'view-bosted', type: 'symbol', source: 'career',
+                   maxzoom: BOSTED_MAXZOOM,
+                   filter: ['==', ['get', 'kategori'], 'bosted'], layout: baseLayout });
+
+    // Geoteknikk-prosjektene (K2): sirkler, med ring rundt den valgte.
+    map.addLayer({
+      id: 'geo', type: 'circle', source: 'career', filter: geoFilter(),
+      paint: {
+        'circle-color': fargeUttrykk(activeView),
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 5, 8, 7.5, 12, 9],
+        'circle-stroke-color': '#fff', 'circle-stroke-width': 1.8,
+      },
+    });
+    map.addLayer({
+      id: 'valgt', type: 'circle', source: 'career',
+      filter: ['==', ['get', 'id'], valgtId || ''],
+      paint: {
+        'circle-color': 'rgba(0,0,0,0)',
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 8.5, 8, 11, 12, 13],
+        'circle-stroke-color': '#1d2830', 'circle-stroke-width': 2,
+      },
+    });
+    map.addLayer({
+      id: 'geo-navn', type: 'symbol', source: 'career', minzoom: 7.6, filter: geoFilter(),
+      layout: {
+        'text-field': ['get', 'kortnavn'], 'text-font': ['Noto Sans Bold'], 'text-size': 12,
+        'text-variable-anchor': ['left', 'right', 'top', 'bottom'],
+        'text-radial-offset': 0.95, 'text-justify': 'auto', 'text-max-width': 12,
+      },
+      paint: { 'text-color': '#1d2830', 'text-halo-color': 'rgba(255,255,255,.92)', 'text-halo-width': 1.6 },
+    });
+
+    // Klikk: øverste lag vinner; omriss bare når ingenting annet er truffet.
+    const KLIKKBARE = ['geo', 'view-bosted', 'betong-bil', 'view-base', 'betong',
+                       'view-ski', 'omriss-fill', 'omriss-line'].filter(l => map.getLayer(l));
+    const treff = pkt => {
+      const r = 4;                       // litt slingringsmonn for små prikker
+      const boks = [[pkt.x - r, pkt.y - r], [pkt.x + r, pkt.y + r]];
+      const alle = map.queryRenderedFeatures(boks, { layers: KLIKKBARE });
+      return KLIKKBARE.map(l => alle.find(f => f.layer.id === l)).find(Boolean);
+    };
+    map.on('click', e => {
+      const f = treff(e.point);
+      if (f) velg(f.properties); else lukkKort();
+    });
+    map.on('mousemove', e => { map.getCanvas().style.cursor = treff(e.point) ? 'pointer' : ''; });
+  }
+
+  // Heatmap-laget legges under omriss og markører.
+  // Kompakt format fra build_heatmap.py: { points: [[lon,lat,n], …] }; vi bygger
+  // GeoJSON her i nettleseren (mye mindre fil enn rå Feature-objekter).
+  function byggHeatmap(heatmapData) {
+    const heatmapModes = heatmapData.modes || null;
+    if (heatmapModes) initHeatmapState(heatmapModes);
+    map.addSource('heatmap', { type: 'geojson', data: {
+      type: 'FeatureCollection',
+      features: heatmapData.points.map(p => ({
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [p[0], p[1]] },
+        properties: { n: p[2], m: heatmapModes ? heatmapModes[p[3]] : 'alle' },
+      })),
+    } });
+    map.addLayer({
+      id: 'view-heatmap', type: 'heatmap', source: 'heatmap',
+      layout: { 'visibility': 'none' },
+      paint: {
+        // Vekt fra antall passeringer (property "n"). Kraftig høyreskjev
+        // fordeling (median ~7, maks ~5000). Lav startvekt slik at
+        // enkeltturer forblir svake og hyppig brukte traséer GLØR —
+        // ellers er klynger og enkeltspor ulesbare på lav zoom.
+        'heatmap-weight': ['interpolate', ['linear'], ['get', 'n'],
+          1, 0.04, 7, 0.15, 34, 0.45, 100, 0.75, 300, 1],
+        // Flat intensitet — unngår utblåsing i tette områder.
+        'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 4, 1, 14, 1.4],
+        // Radius holdes LAV gjennom z4–z12 (mange punkter synlige → overdraw-
+        // kost) og vokser først ved z14+ der få punkter gjenstår. Synlig
+        // allerede ved lav zoom, men uten å kvele GPU-en over tette Oslo.
+        'heatmap-radius': ['interpolate', ['linear'], ['zoom'],
+          4, 6, 8, 6, 11, 7, 14, 11, 17, 22],
+        'heatmap-opacity': 0.82,
+        'heatmap-color': ['interpolate', ['linear'], ['heatmap-density'],
+          0,    'rgba(0,0,0,0)',
+          0.2,  'rgba(150,40,90,0.5)',
+          0.4,  'rgb(200,50,60)',
+          0.6,  'rgb(240,90,30)',
+          0.8,  'rgb(250,160,40)',
+          1,    'rgb(255,235,160)'],
+      },
+    }, 'omriss-fill');
+  }
+
+  // ── Uttrykk ───────────────────────────────────────────────────────────────
+  // Farge pr. kategori i en visning, grå for det som ikke er med.
+  function fargeUttrykk(key) {
+    const v = VIEWS[key];
+    return ['match', ['coalesce', ['get', v.field], ''],
+      ...Object.entries(v.cats).flatMap(([cat, c]) => [cat, c.color]), ANNET];
+  }
+  const katAv = p => {
+    const v = p[VIEWS[activeView].field];
+    return VIEWS[activeView].cats[v] ? v : '_annet';
+  };
+  const fargeAv = p => VIEWS[activeView].cats[katAv(p)]?.color || ANNET;
+
+  // Prosjektlaget minus kategoriene som er slått av i forklaringen.
+  function geoFilter() {
+    const v = VIEWS[activeView];
+    const verdi = ['coalesce', ['get', v.field], ''];
+    const av = [...skjult].filter(c => c !== '_annet');
+    const f = ['all', ER_GEO, ['!', ['in', verdi, ['literal', av]]]];
+    if (skjult.has('_annet')) f.push(['in', verdi, ['literal', Object.keys(v.cats)]]);
+    return f;
+  }
+
+  // icon-image for ski: match på feltet → bakt ikon-id, med fallback.
   function iconExpr(key, view) {
     const stops = [];
     Object.keys(view.cats).forEach(cat => {
@@ -709,23 +764,9 @@
     return ['match', ['coalesce', ['get', view.field], view.fallback], ...stops, iconId(key, view.fallback)];
   }
 
-  // symbol-sort-key: HØYERE nøkkel tegnes øverst (med icon-allow-overlap: true).
-  // Grå kategorier (sort: 1) legger seg under vanlige (2); fallback nederst (0).
-  function sortExpr(view) {
-    const stops = [];
-    Object.entries(view.cats).forEach(([cat, c]) => {
-      if (cat === view.fallback) return;
-      stops.push(cat, c.sort ?? 2);
-    });
-    return ['match', ['coalesce', ['get', view.field], view.fallback],
-            ...stops, view.cats[view.fallback].sort ?? 0];
-  }
-
-  // Basislaget: verdien utledes fra flere felt (kategori + sektor + rolle),
-  // så det trenger egne uttrykk i stedet for iconExpr/sortExpr.
+  // Livsløpet: verdien utledes fra flere felt (kategori + rolle).
   function baseIconExpr() {
     return ['case',
-      ['==', ['coalesce', ['get', 'sektor'], ''], 'betongfag'], iconId('base', 'betongfag'),
       ['==', ['coalesce', ['get', 'rolle'], ''], 'Student'],    iconId('base', 'akademisk'),
       ['==', ['get', 'kategori'], 'feltarbeid'],                iconId('base', 'akademisk'),
       ['match', ['get', 'kategori'],
@@ -736,23 +777,10 @@
         iconId('base', '_annet')],
     ];
   }
-  function baseSortExpr() {
-    return ['case',
-      ['==', ['coalesce', ['get', 'sektor'], ''], 'betongfag'], 1,
-      ['==', ['get', 'kategori'], 'fødested'], 3,
-      2];
-  }
 
   // Bak alle ikon-bilder motoren trenger.
   async function buildIcons() {
-    const jobs = [];
-    Object.entries(VIEWS).forEach(([key, view]) => {
-      Object.entries(view.cats).forEach(([cat, c]) => {
-        const svg = symbolSvg(c.shape, c.color, darken(c.color));
-        jobs.push(loadIcon(map, iconId(key, cat), svg));
-      });
-    });
-    // Basislagets faste symboler.
+    const jobs = [loadIcon(map, 'betongbil', betongbilSvg(), { pixelRatio: 2 })];
     Object.entries(BASE.cats).forEach(([cat, c]) => {
       const svg = symbolSvg(c.shape, c.color, darken(c.color));
       jobs.push(loadIcon(map, iconId('base', cat), svg));
@@ -828,24 +856,11 @@
     });
   }
 
-  // ══════════════════════════════════════════════════════════════════════════
-  //  Visningsbytte
-  // ══════════════════════════════════════════════════════════════════════════
-  function setView(key) {
-    activeView = key;
-    Object.keys(VIEWS).forEach(k => {
-      map.setLayoutProperty(`view-${k}`, 'visibility', k === key ? 'visible' : 'none');
-    });
-    document.querySelectorAll('#view-switcher .view-btn').forEach(b =>
-      b.classList.toggle('active', b.dataset.view === key));
-    renderLegend();
-  }
-
   function toggleSki() {
     if (!map.getLayer('view-ski')) return;
     skiOn = !skiOn;
     map.setLayoutProperty('view-ski', 'visibility', skiOn ? 'visible' : 'none');
-    document.getElementById('ski-toggle').classList.toggle('active', skiOn);
+    $('ski-toggle').setAttribute('aria-pressed', skiOn);
     document.getElementById('ski-controls').hidden = !skiOn;
   }
 
@@ -875,22 +890,12 @@
   }
   function setSkiDim(key) {
     activeSkiDim = key;
-    document.querySelectorAll('#ski-dim-switcher .view-btn').forEach(b =>
-      b.classList.toggle('active', b.dataset.dim === key));
     applySki();
     renderSkiChips();
   }
   function buildSkiDimSwitcher() {
-    const el = document.getElementById('ski-dim-switcher');
-    el.innerHTML = '';
-    Object.entries(SKI_DIM).forEach(([key, dim]) => {
-      const b = document.createElement('button');
-      b.className = 'view-btn' + (key === activeSkiDim ? ' active' : '');
-      b.dataset.dim = key;
-      b.textContent = dim.label;
-      b.addEventListener('click', () => setSkiDim(key));
-      el.appendChild(b);
-    });
+    knapperad($('ski-dim-switcher'), Object.entries(SKI_DIM).map(([k, dim]) => [k, dim.label]),
+      () => activeSkiDim, setSkiDim);
   }
   function renderSkiChips() {
     const dim = SKI_DIM[activeSkiDim];
@@ -900,14 +905,14 @@
       if (cat === dim.fallback) return;
       const on = selectedSki[activeSkiDim].has(cat);
       const chip = document.createElement('button');
-      chip.className = 'ski-chip' + (on ? ' on' : '');
+      chip.className = 'chip';
+      chip.setAttribute('aria-pressed', on);
       chip.innerHTML =
-        `<span class="ski-chip-icon">${symbolSvg(c.shape || SKI_SHAPE, c.color, darken(c.color), 16)}</span>` +
-        `<span>${c.label}</span>`;
+        `${symbolSvg(c.shape || SKI_SHAPE, c.color, darken(c.color), 16)}<span>${c.label}</span>`;
       chip.addEventListener('click', () => {
         const s = selectedSki[activeSkiDim];
         s.has(cat) ? s.delete(cat) : s.add(cat);
-        chip.classList.toggle('on');
+        chip.setAttribute('aria-pressed', s.has(cat));
         applySki();
       });
       el.appendChild(chip);
@@ -916,8 +921,8 @@
 
   // ── Treningsspor: modus-filter (løping/landevei/terrengsykling/ski/annet) ──
   const HEATMAP_LABELS = {
-    'løping': '🏃 Løping', 'landevei': '🚴 Landevei',
-    'terrengsykling': '🚵 Terrengsykling', 'ski': '⛷ Ski', 'annet': '✨ Annet',
+    'løping': 'Løping', 'landevei': 'Landevei',
+    'terrengsykling': 'Terrengsykling', 'ski': 'Ski', 'annet': 'Annet',
   };
   let heatmapModesAlle = null;      // [modusnavn] fra heatmap.json (null = gammelt format)
   const selectedHeatmap = new Set();
@@ -940,22 +945,32 @@
     el.innerHTML = '';
     heatmapModesAlle.forEach(m => {
       const chip = document.createElement('button');
-      chip.className = 'ski-chip' + (selectedHeatmap.has(m) ? ' on' : '');
+      chip.className = 'chip';
+      chip.setAttribute('aria-pressed', selectedHeatmap.has(m));
       chip.textContent = HEATMAP_LABELS[m] || m;
       chip.addEventListener('click', () => {
         selectedHeatmap.has(m) ? selectedHeatmap.delete(m) : selectedHeatmap.add(m);
-        chip.classList.toggle('on');
+        chip.setAttribute('aria-pressed', selectedHeatmap.has(m));
         applyHeatmapFilter();
       });
       el.appendChild(chip);
     });
   }
 
-  function toggleHeatmap() {
-    if (!map.getLayer('view-heatmap')) return;
+  async function toggleHeatmap() {
+    const knapp = $('heatmap-toggle');
+    if (!map.getLayer('view-heatmap')) {
+      knapp.disabled = true;
+      knapp.textContent = 'Laster …';
+      const data = await hentHeatmap();
+      knapp.disabled = false;
+      knapp.textContent = 'Strava';
+      if (!data || !data.points) { knapp.hidden = true; return; }   // laget finnes ikke
+      byggHeatmap(data);
+    }
     heatmapOn = !heatmapOn;
     map.setLayoutProperty('view-heatmap', 'visibility', heatmapOn ? 'visible' : 'none');
-    document.getElementById('heatmap-toggle').classList.toggle('active', heatmapOn);
+    knapp.setAttribute('aria-pressed', heatmapOn);
     document.getElementById('heatmap-controls').hidden = !heatmapOn || !heatmapModesAlle;
     if (heatmapOn) renderHeatmapChips();
   }
@@ -964,10 +979,40 @@
   function toggleSportSection() {
     const body = document.getElementById('sport-body');
     body.hidden = !body.hidden;
-    document.getElementById('sport-pil').textContent = body.hidden ? '▸' : '▾';
+    $('sport-pil').textContent = body.hidden ? '▸' : '▾';
+    $('sport-header').setAttribute('aria-expanded', !body.hidden);
   }
 
-  // ── Bakgrunnskart-bytte ────────────────────────────────────────────────────
+  // ══════════════════════════════════════════════════════════════════════════
+  //  Visninger, filter og prosjektliste
+  // ══════════════════════════════════════════════════════════════════════════
+  // Knapperad. `aktiv` gir valgt nøkkel (utelates for rene handlingsknapper).
+  function knapperad(el, valg, aktiv, vedKlikk) {
+    el.innerHTML = '';
+    const merk = () => aktiv && [...el.children].forEach((b, i) =>
+      b.setAttribute('aria-pressed', valg[i][0] === aktiv()));
+    valg.forEach(([key, label]) => {
+      const b = document.createElement('button');
+      b.textContent = label;
+      b.addEventListener('click', () => { vedKlikk(key); merk(); });
+      el.appendChild(b);
+    });
+    merk();
+  }
+
+  function setView(key) {
+    activeView = key;
+    skjult.clear();
+    if (map.getLayer('geo')) map.setPaintProperty('geo', 'circle-color', fargeUttrykk(key));
+    oppdaterProsjekter();
+  }
+
+  function oppdaterProsjekter() {
+    ['geo', 'geo-navn'].forEach(l => { if (map.getLayer(l)) map.setFilter(l, geoFilter()); });
+    tegnForklaring();
+    tegnListe();
+  }
+
   function setBasemap(key) {
     activeBasemap = key;
     Object.keys(BASEMAPS).forEach(k => {
@@ -975,123 +1020,56 @@
         map.setLayoutProperty(`basemap-${k}`, 'visibility', k === key ? 'visible' : 'none');
       }
     });
-    document.querySelectorAll('#basemap-switcher .view-btn').forEach(b =>
-      b.classList.toggle('active', b.dataset.basemap === key));
   }
 
-  function buildBasemapSwitcher() {
-    const el = document.getElementById('basemap-switcher');
+  function flyTil(key) {
+    const f = FLYTO[key];
+    if (f.bounds) map.fitBounds(f.bounds, { padding: 20, duration: 2000 });
+    else map.flyTo({ center: f.center, zoom: f.zoom, duration: 2500 });
+  }
+
+  function byggPanel() {
+    const valg = o => Object.entries(o).map(([k, v]) => [k, v.label]);
+    knapperad($('view-switcher'), valg(VIEWS), () => activeView, setView);
+    knapperad($('flyto-switcher'), valg(FLYTO), null, flyTil);
+    knapperad($('basemap-switcher'), valg(BASEMAPS), () => activeBasemap, setBasemap);
+    $('ski-toggle').addEventListener('click', toggleSki);
+    $('heatmap-toggle').addEventListener('click', toggleHeatmap);
+    $('sport-header').addEventListener('click', toggleSportSection);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lukkKort(); });
+    tegnLivslop();
+    oppdaterProsjekter();
+  }
+
+  function tegnForklaring() {
+    const antall = {};
+    prosjekter.forEach(f => { const k = katAv(f.properties); antall[k] = (antall[k] || 0) + 1; });
+    const el = $('forklaring');
     el.innerHTML = '';
-    Object.entries(BASEMAPS).forEach(([key, bm]) => {
-      const b = document.createElement('button');
-      b.className = 'view-btn' + (key === activeBasemap ? ' active' : '');
-      b.dataset.basemap = key;
-      b.textContent = bm.label;
-      b.addEventListener('click', () => setBasemap(key));
-      el.appendChild(b);
-    });
+    [...Object.entries(VIEWS[activeView].cats), ['_annet', { color: ANNET, label: 'Øvrig' }]]
+      .filter(([cat]) => antall[cat])
+      .forEach(([cat, c]) => {
+        const b = document.createElement('button');
+        b.setAttribute('aria-pressed', !skjult.has(cat));
+        b.innerHTML = `<span class="prikk" style="background:${c.color}"></span>${esc(c.label)}<small>${antall[cat]}</small>`;
+        b.addEventListener('click', () => {
+          skjult.has(cat) ? skjult.delete(cat) : skjult.add(cat);
+          oppdaterProsjekter();
+        });
+        el.appendChild(b);
+      });
   }
 
-  // Fly til-knapper — rene handlingsknapper (ingen aktiv-tilstand).
-  function buildFlytoSwitcher() {
-    const el = document.getElementById('flyto-switcher');
-    el.innerHTML = '';
-    Object.values(FLYTO).forEach(f => {
-      const b = document.createElement('button');
-      b.className = 'view-btn';
-      b.textContent = f.label;
-      b.addEventListener('click', () =>
-        map.flyTo({ center: f.center, zoom: f.zoom, duration: 2500, essential: true }));
-      el.appendChild(b);
-    });
-  }
-
-  // ══════════════════════════════════════════════════════════════════════════
-  //  UI: switcher, legende
-  // ══════════════════════════════════════════════════════════════════════════
-  function buildSwitcher() {
-    const el = document.getElementById('view-switcher');
-    el.innerHTML = '';
-    Object.entries(VIEWS).forEach(([key, view]) => {
-      const b = document.createElement('button');
-      b.className = 'view-btn' + (key === activeView ? ' active' : '');
-      b.dataset.view = key;
-      b.textContent = view.label;
-      b.addEventListener('click', () => setView(key));
-      el.appendChild(b);
-    });
-    document.getElementById('ski-toggle').addEventListener('click', toggleSki);
-    document.getElementById('heatmap-toggle').addEventListener('click', toggleHeatmap);
-    document.getElementById('sport-header').addEventListener('click', toggleSportSection);
-    buildFlytoSwitcher();
-    buildBasemapSwitcher();
-  }
-
-  function renderLegend() {
-    const view = VIEWS[activeView];
-    const el = document.getElementById('legend');
-    el.innerHTML = '';
-    const row = (c) => {
-      const item = document.createElement('div');
-      item.className = 'legend-item';
-      item.innerHTML =
-        `<span class="legend-icon">${symbolSvg(c.shape, c.color, darken(c.color), 20)}</span>` +
-        `<span>${c.label}</span>`;
-      return item;
-    };
-    // Visningens kategorier («_»-nøkler er tekniske fallbacks — vises ikke).
-    Object.entries(view.cats).forEach(([cat, c]) => {
-      if (cat.startsWith('_')) return;
-      el.appendChild(row(c));
-    });
-    // Livsløpet (fødested→utdanning→arbeid→bosted) — likt i alle visninger.
-    const skille = document.createElement('div');
-    skille.className = 'view-label';
-    skille.style.margin = '10px 0 6px';
-    skille.textContent = 'Livsløp';
-    el.appendChild(skille);
-    Object.entries(BASE.cats).forEach(([cat, c]) => {
-      if (cat.startsWith('_')) return;
-      el.appendChild(row(c));
-    });
-  }
-
-  // ══════════════════════════════════════════════════════════════════════════
-  //  Popup
-  // ══════════════════════════════════════════════════════════════════════════
-  function attachPopup(layerId) {
-    map.on('click', layerId, e => {
-      const f = e.features[0];
-      const p = f.properties;
-      // Punkter forankres i punktet; polygoner/linjer der brukeren klikket.
-      const coords = f.geometry.type === 'Point'
-        ? f.geometry.coordinates.slice() : e.lngLat;
-      const html = p.type === 'ski' ? popupSki(p)
-                 : p.kategori === 'omriss' ? popupOmriss(p)
-                 : popupCareer(p);
-      new maplibregl.Popup({ offset: 16, closeButton: false })
-        .setLngLat(coords)
-        .setHTML(html)
-        .addTo(map);
-    });
-    map.on('mouseenter', layerId, () => { map.getCanvas().style.cursor = 'pointer'; });
-    map.on('mouseleave', layerId, () => { map.getCanvas().style.cursor = ''; });
-  }
-
-  function popupOmriss(p) {
-    return `
-      ${atlasLinkHtml()}
-      <div class="popup-kicker">Prosjektområde${p.sektor ? ' · ' + p.sektor : ''}</div>
-      <div class="popup-name">${p.navn}</div>
-    `;
-  }
-
-  // Oppdragsgiver-logo i popup. Bundle-varianten injiserer __LOGOS (data-URI-er);
-  // ellers hentes fra assets/logos/. Faller stille bort om fila mangler.
-  function logoImg(slug) {
-    if (!slug) return '';
-    const src = (window.__LOGOS && window.__LOGOS[slug]) || `./assets/logos/${slug}.png`;
-    return `<img class="popup-logo" src="${src}" alt="" onerror="this.remove()">`;
+  // Livsløpet er likt i alle visninger.
+  function tegnLivslop() {
+    const betong = [...steder.values()].filter(f => erBetong(f.properties));
+    const aar = betong.flatMap(f => [f.properties.start, f.properties.slutt]).filter(Boolean);
+    $('livslop').innerHTML = Object.entries(BASE.cats)
+      .filter(([cat]) => !cat.startsWith('_'))
+      .map(([, c]) => `<span>${symbolSvg(c.shape, c.color, darken(c.color), 16)}${esc(c.label)}</span>`)
+      .join('') +
+      `<span><i class="prikk" style="background:${BETONG.prikk}"></i>${symbolSvg('betongbil', BETONG.bil, '', 16)}` +
+      `Betongarbeid ${Math.min(...aar)}–${Math.max(...aar)} (${betong.length})</span>`;
   }
 
   function period(p) {
@@ -1101,55 +1079,118 @@
     return a === b ? `${a}` : `${a}–${b}`;
   }
 
-  function urlsHtml(raw) {
-    try {
-      const arr = typeof raw === 'string' ? JSON.parse(raw) : (raw || []);
-      if (!arr.length) return '';
-      return '<div class="popup-urls">' +
-        arr.map(u => `<a href="${u}" target="_blank" rel="noopener">${new URL(u).hostname.replace('www.','')}</a>`).join('') +
-        '</div>';
-    } catch (_) { return ''; }
+  // Oppdragene gruppert på arbeidsgiver, nyeste først (K6).
+  function tegnListe() {
+    const el = $('liste');
+    el.innerHTML = '';
+    const grupper = new Map();
+    prosjekter.filter(f => !skjult.has(katAv(f.properties))).forEach(f => {
+      const g = (f.properties.arbeidsgiver || 'Øvrig').replace(' Norge AS', '');
+      grupper.set(g, [...(grupper.get(g) || []), f]);
+    });
+    const start = f => f.properties.start || 0;
+    const nyest = fs => Math.max(...fs.map(start));
+    [...grupper].sort((a, b) => nyest(b[1]) - nyest(a[1])).forEach(([navn, fs]) => {
+      const h = document.createElement('h2');
+      h.innerHTML = `${esc(navn)}<span>${fs.length} oppdrag</span>`;
+      el.appendChild(h);
+      fs.sort((a, b) => start(b) - start(a)).forEach(f => {
+        const p = f.properties;
+        const b = document.createElement('button');
+        b.className = 'rad';
+        b.dataset.id = p.id;
+        b.setAttribute('aria-current', p.id === valgtId);
+        b.innerHTML = `<span class="prikk" style="background:${fargeAv(p)}"></span><span><b>${esc(p.navn)}</b>` +
+          `<i>${[period(p), p.rolle, p.fagomrade].filter(Boolean).map(esc).join(' · ')}</i></span>`;
+        b.addEventListener('click', () => velg(p, f.geometry.coordinates));
+        el.appendChild(b);
+      });
+    });
+    if (!grupper.size) el.innerHTML = '<div class="tomt">Alle kategoriene er slått av.</div>';
   }
 
-  function popupCareer(p) {
-    const per = period(p);
-    let meta = '';
-    if (p.kategori === 'prosjekt') {
-      if (p.oppdragsgiver) meta += `<div class="popup-meta popup-oppdragsgiver">${logoImg(p.logo)}<span>${p.oppdragsgiver}</span></div>`;
-      if (p.oppdragstype)  meta += `<div class="popup-meta">🛠 ${p.oppdragstype}</div>`;
-      if (p.rolle)         meta += `<div class="popup-meta">👤 ${p.rolle}</div>`;
-      if (p.arbeidsgiver)  meta += `<div class="popup-meta" style="color:#888">${p.arbeidsgiver}</div>`;
-    } else if (p.kategori === 'arbeidsplass') {
-      if (p.rolle)        meta += `<div class="popup-meta">👤 ${p.rolle}</div>`;
-      if (p.arbeidsgiver) meta += `<div class="popup-meta" style="color:#888">${p.arbeidsgiver}</div>`;
-    } else if (p.kategori === 'utdanning') {
-      if (p.arbeidsgiver) meta += `<div class="popup-meta">🎓 ${p.arbeidsgiver}</div>`;
-      if (p.rolle)        meta += `<div class="popup-meta" style="color:#888">${p.rolle}</div>`;
+  // ══════════════════════════════════════════════════════════════════════════
+  //  Kort for valgt sted
+  // ══════════════════════════════════════════════════════════════════════════
+  // Velges fra kartet (uten flyTil) eller fra lista (med).
+  function velg(p, flyTilPunkt) {
+    p = steder.get(p.id)?.properties || p;
+    valgtId = p.id || null;
+    merkValgt();
+    $('kort').innerHTML = '<button id="lukk" aria-label="Lukk">×</button>' +
+      (p.type === 'ski' ? kortSki(p) : p.kategori === 'omriss' ? kortOmriss(p) : kortSted(p));
+    $('kort').hidden = false;
+    $('kort').scrollTop = 0;
+    $('lukk').addEventListener('click', lukkKort);
+    if (flyTilPunkt) {
+      map.flyTo({ center: flyTilPunkt, zoom: Math.max(map.getZoom(), 10.5), speed: 1.6 });
     }
-    return `
-      ${atlasLinkHtml()}
-      <div class="popup-kicker">${KAT_KICKER[p.kategori] || p.kategori}${p.sektor ? ' · ' + p.sektor : ''}</div>
-      <div class="popup-name">${p.navn}</div>
-      ${per ? `<div class="popup-period">${per}</div>` : ''}
-      ${meta}
-      ${p.beskrivelse ? `<div class="popup-desc">${p.beskrivelse}</div>` : ''}
-      ${urlsHtml(p.urls)}
-    `;
   }
 
-  function popupSki(p) {
-    let meta = '';
-    if (p.place)       meta += `<div class="popup-meta">🌍 ${p.place}</div>`;
-    if (p.best_result) meta += `<div class="popup-meta">🏆 ${p.best_result}</div>`;
-    if (p.disciplines) meta += `<div class="popup-meta">⛷ ${p.disciplines}</div>`;
-    if (p.race_count)  meta += `<div class="popup-meta" style="color:#888">${p.race_count} renn</div>`;
-    return `
-      ${atlasLinkHtml()}
-      <div class="popup-kicker">Sport og fritid · Alpint</div>
-      <div class="popup-name">${p.name}</div>
-      ${p.period_label ? `<div class="popup-period">${p.period_label}</div>` : ''}
-      ${meta}
-    `;
+  function lukkKort() {
+    if ($('kort').hidden) return;
+    $('kort').hidden = true;
+    valgtId = null;
+    merkValgt();
+  }
+
+  function merkValgt() {
+    if (map.getLayer('valgt')) map.setFilter('valgt', ['==', ['get', 'id'], valgtId || '']);
+    document.querySelectorAll('.rad').forEach(b => b.setAttribute('aria-current', b.dataset.id === valgtId));
+  }
+
+  // Logo på kortet. Bundle-varianten injiserer __LOGOS (data-URI-er); ellers
+  // hentes fra assets/logos/. Faller stille bort om fila mangler.
+  function logoImg(slug) {
+    if (!slug) return '';
+    const src = (window.__LOGOS && window.__LOGOS[slug]) || `./assets/logos/${slug}.png`;
+    return `<img src="${src}" alt="" onerror="this.remove()">`;
+  }
+
+  function kortHtml({ navn, under, logo, rader = [], tekst, urls = [] }) {
+    return `<div class="topp"><div><h2>${esc(navn)}</h2>${under ? `<div class="under">${esc(under)}</div>` : ''}</div>${logoImg(logo)}</div>` +
+      `<dl>${rader.filter(r => r[1]).map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>` +
+      (tekst ? `<p>${esc(tekst)}</p>` : '') +
+      urls.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace('www.', ''))}</a>`).join('') +
+      (ON_ATLAS ? '' : `<a href="${ATLAS_URL}" target="_blank" rel="noopener">Atlas Vitae på nett</a>`);
+  }
+
+  function kortSted(p) {
+    const prosjekt = p.kategori === 'prosjekt';
+    return kortHtml({
+      navn: p.navn,
+      under: p.rolle || KAT_NAVN[p.kategori],
+      logo: p.logo,
+      rader: [
+        ['Periode', period(p)],
+        ['Fagområde', p.fagomrade],
+        ['Oppdragsgiver', p.oppdragsgiver],
+        ['Oppdragstype', prosjekt ? p.oppdragstype : null],
+        [p.kategori === 'utdanning' ? 'Studiested' : 'Arbeidsgiver',
+          p.arbeidsgiver === p.navn ? null : p.arbeidsgiver],
+        ['Sted', p.sted === p.navn ? null : p.sted],
+      ],
+      tekst: p.beskrivelse,
+      urls: p.urls || [],
+    });
+  }
+
+  function kortOmriss(p) {
+    return kortHtml({
+      navn: p.navn, under: KAT_NAVN.omriss,
+      rader: [['Sektor', VIEWS.sektor.cats[p.sektor]?.label]],
+    });
+  }
+
+  function kortSki(p) {
+    return kortHtml({
+      navn: p.name, under: 'Alpint',
+      rader: [
+        ['Periode', p.period_label], ['Sted', p.place],
+        ['Beste resultat', p.best_result], ['Disipliner', p.disciplines],
+        ['Antall renn', p.race_count],
+      ],
+    });
   }
   </script>
   <!-- GoatCounter — cookieless, ingen IP lagret (GDPR-vennlig besøksstatistikk) -->

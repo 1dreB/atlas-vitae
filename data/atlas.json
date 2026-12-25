@@ -27,6 +27,7 @@
         "slutt": null,
         "sektor": "bygg",
         "oppdragstype": "Detaljprosjektering",
+        "fagomrade": null,
         "oppdragsgiver": "Sykehusbygg HF",
         "arbeidsgiver": "Multiconsult Norge AS",
         "rolle": "Prosjektingeniør Geoteknikk",
@@ -36,7 +37,8 @@
         ],
         "logo": "sykehusbygg",
         "needs_review": false,
-        "kontekst": "profesjonell"
+        "kontekst": "profesjonell",
+        "kortnavn": "Nye Rikshospitalet"
       }
     },
     {
@@ -58,6 +60,7 @@
         "slutt": 2026,
         "sektor": "energi",
         "oppdragstype": "Detaljprosjektering",
+        "fagomrade": null,
         "oppdragsgiver": "Statnett SF",
         "arbeidsgiver": "Multiconsult Norge AS",
         "rolle": "Disiplinleder Geoteknikk",
@@ -68,7 +71,8 @@
         ],
         "logo": "statnett",
         "needs_review": false,
-        "kontekst": "profesjonell"
+        "kontekst": "profesjonell",
+        "kortnavn": "Øvre Vinstra"
       }
     },
     {
@@ -90,6 +94,7 @@
         "slutt": 2026,
         "sektor": "energi",
         "oppdragstype": "Forprosjekt",
+        "fagomrade": null,
         "oppdragsgiver": "Statnett SF",
         "arbeidsgiver": "Multiconsult Norge AS",
         "rolle": "Disiplinleder Geoteknikk",
@@ -99,7 +104,8 @@
         ],
         "logo": "statnett",
         "needs_review": false,
-        "kontekst": "profesjonell"
+        "kontekst": "profesjonell",
+        "kortnavn": "Nore"
       }
     },
     {
@@ -121,6 +127,7 @@
         "slutt": 2025,
         "sektor": "bygg",
         "oppdragstype": "Detaljprosjektering",
+        "fagomrade": null,
         "oppdragsgiver": "Veidekke Bygg AS",
         "arbeidsgiver": "Multiconsult Norge AS",
         "rolle": "Geoteknisk rådgiver",
@@ -130,7 +137,8 @@
         ],
         "logo": "veidekke",
         "needs_review": false,
-        "kontekst": "profesjonell"
+        "kontekst": "profesjonell",
+        "kortnavn": "Skårerbyen"
       }
     },
     {
@@ -152,6 +160,7 @@
         "slutt": 2023,
         "sektor": "samferdsel",
         "oppdragstype": "Reguleringsplan",
+        "fagomrade": null,
         "oppdragsgiver": "Nye Veier AS",
         "arbeidsgiver": "Cowi Norge AS",
         "rolle": "Saksbehandler Geoteknikk",
@@ -162,7 +171,8 @@
         ],
         "logo": "nye-veier",
         "needs_review": false,
-        "kontekst": "profesjonell"
+        "kontekst": "profesjonell",
+        "kortnavn": "E6 Moelv–Roterud"
       }
     },
     {
@@ -184,6 +194,7 @@
         "slutt": 2022,
         "sektor": "samferdsel",
         "oppdragstype": "Detaljprosjektering",
+        "fagomrade": null,
         "oppdragsgiver": "Bane NOR SF",
         "arbeidsgiver": "Cowi Norge AS",
         "rolle": "Saksbehandler Geoteknikk",
@@ -193,7 +204,8 @@
         ],
         "logo": "banenor",
         "needs_review": false,
-        "kontekst": "profesjonell"
+        "kontekst": "profesjonell",
+        "kortnavn": "Tangenvika bru"
       }
     },
     {
@@ -215,6 +227,7 @@
         "slutt": 2022,
         "sektor": "bygg",
         "oppdragstype": "Detaljprosjektering",
+        "fagomrade": null,
         "oppdragsgiver": "Oslobygg KF",
         "arbeidsgiver": "Cowi Norge AS",
         "rolle": "Geoteknisk saksbehandler",
@@ -222,7 +235,8 @@
         "urls": [],
         "logo": "oslobygg",
         "needs_review": false,
-        "kontekst": "profesjonell"
+        "kontekst": "profesjonell",
+        "kortnavn": "Refstad"
       }
     },
     {
@@ -244,6 +258,7 @@
         "slutt": 2022,
         "sektor": "VA",
         "oppdragstype": "Detaljprosjektering",
+        "fagomrade": null,
         "oppdragsgiver": "Bærum kommune",
         "arbeidsgiver": "Cowi Norge AS",
         "rolle": "Saksbehandler Geoteknikk",
@@ -251,7 +266,8 @@
         "urls": [],
         "logo": "baerum-kommune",
         "needs_review": false,
-        "kontekst": "profesjonell"
+        "kontekst": "profesjonell",
+        "kortnavn": "Sandvika–Fornebu"
       }
     },
     {
@@ -273,6 +289,7 @@
         "slutt": 2021,
         "sektor": "samferdsel",
         "oppdragstype": "Detaljprosjektering",
+        "fagomrade": null,
         "oppdragsgiver": "Nordre Follo kommune",
         "arbeidsgiver": "Cowi Norge AS",
         "rolle": "Saksbehandler Geoteknikk",
@@ -280,7 +297,8 @@
         "urls": [],
         "logo": "nordre-follo",
         "needs_review": false,
-        "kontekst": "profesjonell"
+        "kontekst": "profesjonell",
+        "kortnavn": "Tussebekken bru"
       }
     },
     {
@@ -302,6 +320,7 @@
         "slutt": 2021,
         "sektor": "samferdsel",
         "oppdragstype": "Detaljprosjektering",
+        "fagomrade": null,
         "oppdragsgiver": "Bærum kommune",
         "arbeidsgiver": "Cowi Norge AS",
         "rolle": "Saksbehandler Geoteknikk",
@@ -309,7 +328,8 @@
         "urls": [],
         "logo": "baerum-kommune",
         "needs_review": false,
-        "kontekst": "profesjonell"
+        "kontekst": "profesjonell",
+        "kortnavn": "Kirkebyveien bru"
       }
     },
     {
@@ -331,6 +351,7 @@
         "slutt": 2021,
         "sektor": "bygg",
         "oppdragstype": "Grunnundersøkelser",
+        "fagomrade": null,
         "oppdragsgiver": "Krødsherad kommune",
         "arbeidsgiver": "Cowi Norge AS",
         "rolle": "Grunnboring hjelpemannskap i felt",
@@ -338,7 +359,8 @@
         "urls": [],
         "logo": "krodsherad",
         "needs_review": false,
-        "kontekst": "profesjonell"
+        "kontekst": "profesjonell",
+        "kortnavn": "Krødsherad"
       }
     },
     {
@@ -360,6 +382,7 @@
         "slutt": 2021,
         "sektor": "VA",
         "oppdragstype": "Grunnundersøkelser",
+        "fagomrade": null,
         "oppdragsgiver": "MOVAR IKS",
         "arbeidsgiver": "Cowi Norge AS",
         "rolle": "Saksbehandler Geoteknikk",
@@ -367,7 +390,8 @@
         "urls": [],
         "logo": "movar",
         "needs_review": false,
-        "kontekst": "profesjonell"
+        "kontekst": "profesjonell",
+        "kortnavn": "MOVAR"
       }
     },
     {
@@ -389,6 +413,7 @@
         "slutt": 2020,
         "sektor": "geofare",
         "oppdragstype": "FoU",
+        "fagomrade": null,
         "oppdragsgiver": "Faggruppe Kvikkleireskredet på Kråkneset",
         "arbeidsgiver": "Multiconsult Norge AS",
         "rolle": "Analytiker",
@@ -398,7 +423,8 @@
         ],
         "logo": null,
         "needs_review": false,
-        "kontekst": "akademisk"
+        "kontekst": "akademisk",
+        "kortnavn": "Kråkneset"
       }
     },
     {
@@ -420,6 +446,7 @@
         "slutt": 2020,
         "sektor": "bygg",
         "oppdragstype": "Detaljprosjektering",
+        "fagomrade": null,
         "oppdragsgiver": "Selvaag Bolig Landås AS",
         "arbeidsgiver": "Multiconsult Norge AS",
         "rolle": "Sommerstudent Geoteknikk",
@@ -427,7 +454,8 @@
         "urls": [],
         "logo": "selvaag",
         "needs_review": false,
-        "kontekst": "profesjonell"
+        "kontekst": "profesjonell",
+        "kortnavn": "Høn Landås"
       }
     },
     {
@@ -449,6 +477,7 @@
         "slutt": 2018,
         "sektor": "samferdsel",
         "oppdragstype": "Forprosjekt",
+        "fagomrade": null,
         "oppdragsgiver": "Utah Department of Transportation (UDOT)",
         "arbeidsgiver": "University of Utah",
         "rolle": "Student",
@@ -480,6 +509,7 @@
         "slutt": null,
         "sektor": "energi",
         "oppdragstype": "Grunnundersøkelser",
+        "fagomrade": null,
         "oppdragsgiver": "Statnett SF",
         "arbeidsgiver": "Multiconsult Norge AS",
         "rolle": "Disiplinleder Geoteknikk (stasjon)",
@@ -489,7 +519,8 @@
         ],
         "logo": "statnett",
         "needs_review": false,
-        "kontekst": "profesjonell"
+        "kontekst": "profesjonell",
+        "kortnavn": "Tegneby"
       }
     },
     {
@@ -511,6 +542,7 @@
         "slutt": null,
         "sektor": "samferdsel",
         "oppdragstype": "Detaljprosjektering",
+        "fagomrade": null,
         "oppdragsgiver": "Risa Entreprenør AS",
         "arbeidsgiver": "Multiconsult Norge AS",
         "rolle": "Disiplinleder Geoteknikk",
@@ -518,7 +550,8 @@
         "urls": [],
         "logo": null,
         "needs_review": false,
-        "kontekst": "profesjonell"
+        "kontekst": "profesjonell",
+        "kortnavn": "E18 Kristiansand"
       }
     },
     {
@@ -540,6 +573,7 @@
         "slutt": 2027,
         "sektor": "samferdsel",
         "oppdragstype": null,
+        "fagomrade": "Kystgeoteknikk",
         "oppdragsgiver": "Kystverket",
         "arbeidsgiver": "Multiconsult Norge AS",
         "rolle": "Oppdragsleder",
@@ -547,7 +581,8 @@
         "urls": [],
         "logo": null,
         "needs_review": false,
-        "kontekst": "profesjonell"
+        "kontekst": "profesjonell",
+        "kortnavn": "Narvik Havn"
       }
     },
     {
@@ -569,6 +604,7 @@
         "slutt": null,
         "sektor": null,
         "oppdragstype": null,
+        "fagomrade": null,
         "oppdragsgiver": null,
         "arbeidsgiver": "Multiconsult Norge AS",
         "rolle": "Seniorrådgiver geoteknikk",
@@ -600,6 +636,7 @@
         "slutt": 2023,
         "sektor": null,
         "oppdragstype": null,
+        "fagomrade": null,
         "oppdragsgiver": null,
         "arbeidsgiver": "Cowi Norge AS",
         "rolle": "Geotekniker",
@@ -631,6 +668,7 @@
         "slutt": 2021,
         "sektor": null,
         "oppdragstype": null,
+        "fagomrade": null,
         "oppdragsgiver": null,
         "arbeidsgiver": "Heming Alpin",
         "rolle": "Alpintrener, deltid",
@@ -662,6 +700,7 @@
         "slutt": 2020,
         "sektor": null,
         "oppdragstype": null,
+        "fagomrade": null,
         "oppdragsgiver": null,
         "arbeidsgiver": "Multiconsult Norge AS",
         "rolle": "Sommervikar Geoteknikk Samferdsel",
@@ -693,6 +732,7 @@
         "slutt": 2019,
         "sektor": null,
         "oppdragstype": null,
+        "fagomrade": null,
         "oppdragsgiver": null,
         "arbeidsgiver": "Arnesen Frøhaug Betongentreprenør",
         "rolle": "Betongarbeider",
@@ -724,6 +764,7 @@
         "slutt": 2018,
         "sektor": null,
         "oppdragstype": null,
+        "fagomrade": null,
         "oppdragsgiver": null,
         "arbeidsgiver": "Utah Ski Team",
         "rolle": "Assistenttrener alpint",
@@ -755,6 +796,7 @@
         "slutt": 2021,
         "sektor": null,
         "oppdragstype": null,
+        "fagomrade": null,
         "oppdragsgiver": null,
         "arbeidsgiver": "NTNU",
         "rolle": "Masterstudent",
@@ -786,6 +828,7 @@
         "slutt": 2018,
         "sektor": null,
         "oppdragstype": null,
+        "fagomrade": null,
         "oppdragsgiver": null,
         "arbeidsgiver": "University of Utah",
         "rolle": "Bachelorstudent",
@@ -818,6 +861,7 @@
         "slutt": 2012,
         "sektor": null,
         "oppdragstype": null,
+        "fagomrade": null,
         "oppdragsgiver": null,
         "arbeidsgiver": "Dønski VGS",
         "rolle": "Elev",
@@ -1007,7 +1051,8 @@
         "urls": [],
         "logo": "vegvesen",
         "needs_review": false,
-        "kontekst": "profesjonell"
+        "kontekst": "profesjonell",
+        "kortnavn": "Båstad"
       }
     },
     {
