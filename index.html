@@ -526,7 +526,8 @@
   map.touchZoomRotate.disableRotation();
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-left');
   map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
-  map.addControl(new maplibregl.AttributionControl(), 'bottom-right');
+  // Kildeteksten står åpen, men er sammenslått i smale kart (dekker zoomknappene).
+  map.addControl(new maplibregl.AttributionControl({ compact: $('map').clientWidth <= 640 }), 'bottom-right');
 
   let activeView = Object.keys(VIEWS).find(k => VIEWS[k].default);
   const skjult = new Set();   // kategorier slått av i forklaringen (gjeldende visning)
@@ -541,7 +542,6 @@
   // ── Last data ─────────────────────────────────────────────────────────────
   // Lytt på 'load' med en gang: kartet kan bli ferdig før dataene er hentet.
   const kartKlart = new Promise(resolve => map.on('load', resolve));
-  // I smale kart starter kildeteksten sammenslått; ellers dekker den zoomknappene.
   kartKlart.then(() => document.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'));
   const skiPromise = fetch('./data/ski.json').then(r => r.ok ? r.json() : null).catch(() => null);
   // Heatmap (Strava-treningsspor) — valgfritt; bygges av scripts/build_heatmap.py.
