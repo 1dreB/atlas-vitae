@@ -39,6 +39,9 @@
     }
     .seg button:last-child { border: 0; }
     .seg button:hover { background: var(--hover); }
+    #view-switcher { display: grid; grid-template-columns: 1fr 1fr; }
+    #view-switcher button:nth-child(2n) { border-right: 0; }
+    #view-switcher button:nth-child(n+3) { border-top: 1px solid var(--line); }
     .seg button[aria-pressed=true] { background: var(--ink); color: #fff; }
 
     /* Forklaring: kategoriene er også av/på-filter. */
@@ -70,6 +73,16 @@
     .rad:hover { background: var(--hover); }
     .rad[aria-current=true] { background: var(--valgt); }
     .rad:focus-visible { outline-offset: -2px; }
+    .med-merker .rad { grid-template-columns: 28px 1fr; }
+    .merke {
+      width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 6px; background: #fff;
+      display: flex; align-items: center; justify-content: center; margin-top: 3px;
+      font-size: 10.5px; font-weight: 600; color: var(--ink2);
+    }
+    .merke img { width: 20px; height: 20px; object-fit: contain; }
+    .merke.hel { border: 0; overflow: hidden; }
+    .merke.hel img { width: 100%; height: 100%; }
+    #forklaring p { grid-column: 1 / -1; font-size: 12.5px; color: var(--ink2); }
     .rad b { font-weight: 500; display: block; line-height: 1.35; }
     .rad i { font-style: normal; color: var(--ink3); font-size: 12.5px; }
     #liste .tomt { padding: 16px var(--kant); color: var(--ink2); }
@@ -363,6 +376,12 @@
         'Cowi Norge AS':         { color: '#e0603a', label: 'Cowi' },
       },
     },
+    // Merker i stedet for farger: logoen, eller initialer der logoen krever
+    // samtykke (INITIALER_PR_OPPDRAGSGIVER i build_atlas.py). Prikk der merket
+    // ikke får plass, som for betongbilene (K4).
+    oppdragsgiver: {
+      label: 'Oppdragsgiver', field: 'oppdragsgiver', merker: true, farge: '#54626c', cats: {},
+    },
   };
 
   // Ski er ikke en «visning» men et eget på/av-lag (Sport og fritid → Alpint).
@@ -500,6 +519,37 @@
       img.onerror = () => resolve();            // tål manglende ikon
       img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     });
+  }
+
+  // Oppdragsgiverens merke til kartet: hvit brikke med logo eller initialer.
+  // Logoer laget som appikon med egen bakgrunn fyller hele brikken.
+  const HELE_LOGOER = new Set(['statnett', 'selvaag', 'movar']);
+  const MERKE_PX = 30;
+  async function lagMerke(map, p) {
+    const id = `merke--${p.logo || p.initialer}`, k = 3, s = MERKE_PX;
+    const c = Object.assign(document.createElement('canvas'), { width: s * k, height: s * k });
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.scale(k, k);
+    g.beginPath();
+    g.roundRect(.75, .75, s - 1.5, s - 1.5, 6);
+    g.fillStyle = '#fff'; g.fill();
+    if (p.logo) {
+      const img = new Image();
+      img.src = logoSrc(p.logo);
+      try { await img.decode(); } catch { return; }      // uten bilde står prikken igjen
+      const bredde = HELE_LOGOER.has(p.logo) ? s : 21;
+      const m = bredde / Math.max(img.width, img.height), b = img.width * m, h = img.height * m;
+      g.imageSmoothingQuality = 'high';
+      g.save(); g.clip();
+      g.drawImage(img, (s - b) / 2, (s - h) / 2, b, h);
+      g.restore();
+    } else {
+      g.font = `600 ${p.initialer.length > 2 ? 10.5 : 12}px "Segoe UI", system-ui, sans-serif`;
+      g.fillStyle = '#3d4a53'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(p.initialer, s / 2, s / 2 + .5);
+    }
+    g.strokeStyle = '#8b969d'; g.lineWidth = 1; g.stroke();
+    if (!map.hasImage(id)) map.addImage(id, g.getImageData(0, 0, s * k, s * k), { pixelRatio: k });
   }
 
   // Ikon-id pr. gruppe+kategori, f.eks. "base--utdanning".
@@ -658,7 +708,7 @@
       filter: ['==', ['get', 'id'], valgtId || ''],
       paint: {
         'circle-color': 'rgba(0,0,0,0)',
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 8.5, 8, 11, 12, 13],
+        'circle-radius': VALGT_RADIUS,
         'circle-stroke-color': '#1d2830', 'circle-stroke-width': 2,
       },
     });
@@ -667,13 +717,25 @@
       layout: {
         'text-field': ['get', 'kortnavn'], 'text-font': ['Noto Sans Bold'], 'text-size': 12,
         'text-variable-anchor': ['left', 'right', 'top', 'bottom'],
-        'text-radial-offset': 0.95, 'text-justify': 'auto', 'text-max-width': 12,
+        'text-radial-offset': NAVN_AVSTAND, 'text-justify': 'auto', 'text-max-width': 12,
       },
       paint: { 'text-color': '#1d2830', 'text-halo-color': 'rgba(255,255,255,.92)', 'text-halo-width': 1.6 },
     });
 
+    // Oppdragsgivernes merker ligger øverst, så de får plass før navnene. Der to
+    // kolliderer, vinner det nyeste oppdraget.
+    map.addLayer({
+      id: 'geo-merke', type: 'symbol', source: 'career', filter: geoFilter(),
+      layout: {
+        'icon-image': ['concat', 'merke--', ['coalesce', ['get', 'logo'], ['get', 'initialer'], '']],
+        'icon-size': ['interpolate', ['linear'], ['zoom'], 4, .8, 9, 1],
+        'icon-padding': 1, 'symbol-sort-key': ['-', 0, ['coalesce', ['get', 'start'], 0]],
+      },
+    });
+    visMerker();
+
     // Klikk: øverste lag vinner; omriss bare når ingenting annet er truffet.
-    const KLIKKBARE = ['geo', 'view-bosted', 'betong-bil', 'view-base', 'betong',
+    const KLIKKBARE = ['geo-merke', 'geo', 'view-bosted', 'betong-bil', 'view-base', 'betong',
                        'view-ski', 'omriss-fill', 'omriss-line'].filter(l => map.getLayer(l));
     const treff = pkt => {
       const r = 4;                       // litt slingringsmonn for små prikker
@@ -735,6 +797,7 @@
   // Farge pr. kategori i en visning, grå for det som ikke er med.
   function fargeUttrykk(key) {
     const v = VIEWS[key];
+    if (v.merker) return v.farge;
     return ['match', ['coalesce', ['get', v.field], ''],
       ...Object.entries(v.cats).flatMap(([cat, c]) => [cat, c.color]), ANNET];
   }
@@ -780,7 +843,8 @@
 
   // Bak alle ikon-bilder motoren trenger.
   async function buildIcons() {
-    const jobs = [loadIcon(map, 'betongbil', betongbilSvg(), { pixelRatio: 2 })];
+    const jobs = [loadIcon(map, 'betongbil', betongbilSvg(), { pixelRatio: 2 }),
+                  ...prosjekter.map(f => lagMerke(map, f.properties))];
     Object.entries(BASE.cats).forEach(([cat, c]) => {
       const svg = symbolSvg(c.shape, c.color, darken(c.color));
       jobs.push(loadIcon(map, iconId('base', cat), svg));
@@ -1003,12 +1067,25 @@
   function setView(key) {
     activeView = key;
     skjult.clear();
-    if (map.getLayer('geo')) map.setPaintProperty('geo', 'circle-color', fargeUttrykk(key));
+    if (map.getLayer('geo')) {
+      map.setPaintProperty('geo', 'circle-color', fargeUttrykk(key));
+      visMerker();
+    }
     oppdaterProsjekter();
   }
 
+  // Merkene er større enn prikkene: ringen og navnene flyttes ut.
+  const VALGT_RADIUS = ['interpolate', ['linear'], ['zoom'], 4, 8.5, 8, 11, 12, 13];
+  const NAVN_AVSTAND = 0.95;
+  function visMerker() {
+    const paa = !!VIEWS[activeView].merker;
+    map.setLayoutProperty('geo-merke', 'visibility', paa ? 'visible' : 'none');
+    map.setLayoutProperty('geo-navn', 'text-radial-offset', paa ? 1.95 : NAVN_AVSTAND);
+    map.setPaintProperty('valgt', 'circle-radius', paa ? 21 : VALGT_RADIUS);
+  }
+
   function oppdaterProsjekter() {
-    ['geo', 'geo-navn'].forEach(l => { if (map.getLayer(l)) map.setFilter(l, geoFilter()); });
+    ['geo', 'geo-navn', 'geo-merke'].forEach(l => { if (map.getLayer(l)) map.setFilter(l, geoFilter()); });
     tegnForklaring();
     tegnListe();
   }
@@ -1042,6 +1119,11 @@
   }
 
   function tegnForklaring() {
+    if (VIEWS[activeView].merker) {
+      $('forklaring').innerHTML = '<p>Logoene tilhører oppdragsgiverne og viser bare hvem ' +
+        'oppdraget ble gjort for. De andre står med initialer.</p>';
+      return;
+    }
     const antall = {};
     prosjekter.forEach(f => { const k = katAv(f.properties); antall[k] = (antall[k] || 0) + 1; });
     const el = $('forklaring');
@@ -1082,7 +1164,9 @@
   // Oppdragene gruppert på arbeidsgiver, nyeste først (K6).
   function tegnListe() {
     const el = $('liste');
+    const merker = !!VIEWS[activeView].merker;
     el.innerHTML = '';
+    el.classList.toggle('med-merker', merker);
     const grupper = new Map();
     prosjekter.filter(f => !skjult.has(katAv(f.properties))).forEach(f => {
       const g = (f.properties.arbeidsgiver || 'Øvrig').replace(' Norge AS', '');
@@ -1100,8 +1184,11 @@
         b.className = 'rad';
         b.dataset.id = p.id;
         b.setAttribute('aria-current', p.id === valgtId);
-        b.innerHTML = `<span class="prikk" style="background:${fargeAv(p)}"></span><span><b>${esc(p.navn)}</b>` +
-          `<i>${[period(p), p.rolle, p.fagomrade].filter(Boolean).map(esc).join(' · ')}</i></span>`;
+        const under = merker ? [p.oppdragsgiver, period(p)] : [period(p), p.rolle, p.fagomrade];
+        b.innerHTML = (merker
+          ? `<span class="merke${HELE_LOGOER.has(p.logo) ? ' hel' : ''}">${logoImg(p.logo) || esc(p.initialer)}</span>`
+          : `<span class="prikk" style="background:${fargeAv(p)}"></span>`) +
+          `<span><b>${esc(p.navn)}</b><i>${under.filter(Boolean).map(esc).join(' · ')}</i></span>`;
         b.addEventListener('click', () => velg(p, f.geometry.coordinates));
         el.appendChild(b);
       });
@@ -1141,10 +1228,9 @@
 
   // Logo på kortet. Bundle-varianten injiserer __LOGOS (data-URI-er); ellers
   // hentes fra assets/logos/. Faller stille bort om fila mangler.
+  const logoSrc = slug => (window.__LOGOS && window.__LOGOS[slug]) || `./assets/logos/${slug}.png`;
   function logoImg(slug) {
-    if (!slug) return '';
-    const src = (window.__LOGOS && window.__LOGOS[slug]) || `./assets/logos/${slug}.png`;
-    return `<img src="${src}" alt="" onerror="this.remove()">`;
+    return slug ? `<img src="${logoSrc(slug)}" alt="" onerror="this.remove()">` : '';
   }
 
   function kortHtml({ navn, under, logo, rader = [], tekst, urls = [] }) {

@@ -233,10 +233,11 @@
         "rolle": "Geoteknisk saksbehandler",
         "beskrivelse": "Ny flerbrukshall på Refstad, Oslo.",
         "urls": [],
-        "logo": "oslobygg",
+        "logo": null,
         "needs_review": false,
         "kontekst": "profesjonell",
-        "kortnavn": "Refstad"
+        "kortnavn": "Refstad",
+        "initialer": "OB"
       }
     },
     {
@@ -264,10 +265,11 @@
         "rolle": "Saksbehandler Geoteknikk",
         "beskrivelse": "Geoteknisk prosjektering av ny kommunal vannledning.",
         "urls": [],
-        "logo": "baerum-kommune",
+        "logo": null,
         "needs_review": false,
         "kontekst": "profesjonell",
-        "kortnavn": "Sandvika–Fornebu"
+        "kortnavn": "Sandvika–Fornebu",
+        "initialer": "BK"
       }
     },
     {
@@ -295,10 +297,11 @@
         "rolle": "Saksbehandler Geoteknikk",
         "beskrivelse": "Geoteknisk prosjektering ny bru over Tussebekken.",
         "urls": [],
-        "logo": "nordre-follo",
+        "logo": null,
         "needs_review": false,
         "kontekst": "profesjonell",
-        "kortnavn": "Tussebekken bru"
+        "kortnavn": "Tussebekken bru",
+        "initialer": "NF"
       }
     },
     {
@@ -326,10 +329,11 @@
         "rolle": "Saksbehandler Geoteknikk",
         "beskrivelse": "Geoteknisk prosjektering ny bru i Kirkebyveien, inkl. utredning av områdeskredfare.",
         "urls": [],
-        "logo": "baerum-kommune",
+        "logo": null,
         "needs_review": false,
         "kontekst": "profesjonell",
-        "kortnavn": "Kirkebyveien bru"
+        "kortnavn": "Kirkebyveien bru",
+        "initialer": "BK"
       }
     },
     {
@@ -357,10 +361,11 @@
         "rolle": "Grunnboring hjelpemannskap i felt",
         "beskrivelse": "Feltarbeid grunnboring for nytt samfunnshus.",
         "urls": [],
-        "logo": "krodsherad",
+        "logo": null,
         "needs_review": false,
         "kontekst": "profesjonell",
-        "kortnavn": "Krødsherad"
+        "kortnavn": "Krødsherad",
+        "initialer": "KK"
       }
     },
     {
@@ -424,7 +429,8 @@
         "logo": null,
         "needs_review": false,
         "kontekst": "akademisk",
-        "kortnavn": "Kråkneset"
+        "kortnavn": "Kråkneset",
+        "initialer": "FG"
       }
     },
     {
@@ -548,7 +554,7 @@
         "rolle": "Disiplinleder Geoteknikk",
         "beskrivelse": "Ansvar for utfylling i Vollevannet og geoteknisk prosjektering av Vollebakken, inkl. stabilitetsvurderinger i kvikkleire.",
         "urls": [],
-        "logo": null,
+        "logo": "risa",
         "needs_review": false,
         "kontekst": "profesjonell",
         "kortnavn": "E18 Kristiansand"
@@ -582,7 +588,8 @@
         "logo": null,
         "needs_review": false,
         "kontekst": "profesjonell",
-        "kortnavn": "Narvik Havn"
+        "kortnavn": "Narvik Havn",
+        "initialer": "KYV"
       }
     },
     {
@@ -1049,10 +1056,11 @@
         "rolle": null,
         "beskrivelse": null,
         "urls": [],
-        "logo": "vegvesen",
+        "logo": null,
         "needs_review": false,
         "kontekst": "profesjonell",
-        "kortnavn": "Båstad"
+        "kortnavn": "Båstad",
+        "initialer": "SVV"
       }
     },
     {

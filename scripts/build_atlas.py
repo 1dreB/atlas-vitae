@@ -27,6 +27,7 @@ HERE = Path(__file__).resolve().parent
 KARRIERE_SRC = HERE / "../../Karriere/karriere_lokasjoner.geojson"
 FASIT_SRC = HERE / "../data/locations_fasit.geojson"   # ENB-QA-et geometri-fasit
 OUT_PATH = HERE / "../data/atlas.json"
+LOGO_DIR = HERE / "../assets/logos"
 
 # ---------------------------------------------------------------------------
 # Sektor pr. oppdrag (B4 — bekreftes av ENB).
@@ -102,7 +103,9 @@ OPPDRAGSTYPE_NORM = {
 UTEN_OPPDRAGSTYPE = {"P18"}
 
 # ---------------------------------------------------------------------------
-# Logo-slug pr. oppdragsgiver (assets/logos/<slug>.png — kan mangle, da fallback).
+# Logo-slug pr. oppdragsgiver (assets/logos/<slug>.png).
+#   Varemerkeloven § 5 c: et merke kan brukes for å vise til innehaveren, i
+#   samsvar med god forretningsskikk. Logoene gjengis uendret.
 # ---------------------------------------------------------------------------
 LOGO_PR_OPPDRAGSGIVER = {
     "Sykehusbygg HF": "sykehusbygg",
@@ -110,14 +113,27 @@ LOGO_PR_OPPDRAGSGIVER = {
     "Veidekke Bygg AS": "veidekke",
     "Nye Veier AS": "nye-veier",
     "Bane NOR SF": "banenor",
-    "Oslobygg KF": "oslobygg",
-    "Bærum kommune": "baerum-kommune",
-    "Nordre Follo kommune": "nordre-follo",
-    "Krødsherad kommune": "krodsherad",
     "MOVAR IKS": "movar",
+    "Risa Entreprenør AS": "risa",
     "Selvaag Bolig Landås AS": "selvaag",
     "Utah Department of Transportation (UDOT)": "udot",
-    "Faggruppe Kvikkleireskredet på Kråkneset": None,
+}
+
+# Initialer der logoen ikke brukes. Kommunevåpen og statlige merker er vernet av
+# straffeloven § 165 b og krever hjemmel eller samtykke (kontrollert 27.12.2026):
+#   Nordre Follo  profilhåndboken 1.9: bare kommunal virksomhet, formannskapet kan dispensere
+#   Oslo          designmanualen: Oslologoen ikke uten samtykke; byvåpenet minst 12 mm
+#   Vegvesenet    logosiden viser til § 165; Kystverket: minst 100 px bred på skjerm
+#   Bærum         spør Kommunikasjonsenheten; Krødsherad: fant ingen regler
+# Når samtykket er på plass: flytt oppdragsgiveren opp i LOGO_PR_OPPDRAGSGIVER.
+INITIALER_PR_OPPDRAGSGIVER = {
+    "Oslobygg KF": "OB",
+    "Bærum kommune": "BK",
+    "Nordre Follo kommune": "NF",
+    "Krødsherad kommune": "KK",
+    "Statens vegvesen": "SVV",
+    "Kystverket": "KYV",
+    "Faggruppe Kvikkleireskredet på Kråkneset": "FG",
 }
 
 # ---------------------------------------------------------------------------
@@ -469,7 +485,7 @@ def fasit_features(spine_props_by_id):
                 "sted": "Båstad, Indre Østfold", "sektor": "VA",
                 "oppdragstype": "Grunnundersøkelser",
                 "oppdragsgiver": "Statens vegvesen", "arbeidsgiver": "Cowi Norge AS",
-                "start": 2023, "slutt": 2023, "logo": "vegvesen",
+                "start": 2023, "slutt": 2023,
             })
         else:
             continue  # B01/A05-fasit o.l. er allerede i spinen
@@ -517,6 +533,9 @@ def bygg() -> dict:
         kort = KORTNAVN_PR_ID.get(f["properties"]["id"])
         if kort:
             f["properties"]["kortnavn"] = kort
+        initialer = INITIALER_PR_OPPDRAGSGIVER.get(f["properties"].get("oppdragsgiver"))
+        if initialer:
+            f["properties"]["initialer"] = initialer
     features.extend(omriss)
 
     return {
@@ -555,13 +574,19 @@ def main():
     assert not mangler, f"FEIL: oppdrag uten sektor/oppdragstype: {mangler}"
     print("  Alle oppdrag har sektor + oppdragstype ✓")
 
-    # Oppdragene i prosjektlista (samme utvalg som ER_GEO i index.html) har kortnavn.
-    uten_kortnavn = [f["properties"]["id"] for f in punkter
-                     if f["properties"]["kategori"] == "prosjekt"
-                     and f["properties"]["sektor"] != "betongfag"
-                     and f["properties"]["rolle"] != "Student"
-                     and not f["properties"].get("kortnavn")]
+    # Oppdragene i prosjektlista (samme utvalg som ER_GEO i index.html) har
+    # kortnavn, og enten logo eller initialer for oppdragsgiveren.
+    oppdrag = [f["properties"] for f in punkter
+               if f["properties"]["kategori"] == "prosjekt"
+               and f["properties"]["sektor"] != "betongfag"
+               and f["properties"]["rolle"] != "Student"]
+    uten_kortnavn = [p["id"] for p in oppdrag if not p.get("kortnavn")]
     assert not uten_kortnavn, f"FEIL: oppdrag uten kortnavn: {uten_kortnavn}"
+    feil_merke = [p["id"] for p in oppdrag if bool(p["logo"]) == bool(p.get("initialer"))]
+    assert not feil_merke, f"FEIL: oppdrag skal ha enten logo eller initialer: {feil_merke}"
+    uten_fil = sorted({p["logo"] for p in oppdrag if p["logo"]
+                       and not (LOGO_DIR / f"{p['logo']}.png").exists()})
+    assert not uten_fil, f"FEIL: logofil mangler: {uten_fil}"
 
     # Alle omriss peker på en eksisterende forelder.
     ids = {f["properties"].get("id") for f in punkter}

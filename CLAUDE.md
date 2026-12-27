@@ -39,7 +39,8 @@ alltid synlig — fødested stjerne, utdanning gradhatt, bosted hus, arbeidsplas
 kontor, akademisk scroll [feltarbeid + P15], betongfag betongbil [AFB]) +
 **visninger som KUN endrer fargen på geoteknikk-prosjektene** (VIEWS i index.html):
 **Sektor** (default), **Oppdragstype** (livsløpsrekkefølge grunnus→FoU),
-**Arbeidsgiver** (Multiconsult/Cowi). GEO-/BASE-skillet defineres av
+**Arbeidsgiver** (Multiconsult/Cowi). I tillegg **Oppdragsgiver** (forslag
+27.12.2026, venter på ENB): merker i stedet for farger, se «Logoer». GEO-/BASE-skillet defineres av
 `ER_GEO`-uttrykket (prosjekt ∧ ikke betongfag ∧ ikke rolle Student).
 Omriss-lag (fill+line) viser prosjektpolygoner/-linjer under symbolene.
 
@@ -58,6 +59,14 @@ flagg, kombi utforport + blå skråstilt staur.
 Geometriske symboler er inline SVG-path-funksjoner (`SHAPES`); UXWing-ikonene
 (betongbil/gradhatt/scroll) er innebygd som `RAW_ICONS` (enkelt-path, farges
 via fill). Kildene/mockups ligger i `../skills/map-icons/`.
+
+## Logoer (visningen Oppdragsgiver og kortene)
+- Virksomheter: logoen gjengis uendret fra virksomhetens egen nettside, bare for å
+  vise hvem oppdragsgiveren var (varemerkeloven § 5 c).
+- **Kommunevåpen og statlige merker vises ikke uten samtykke** (straffeloven § 165 b);
+  de står med initialer. Hvem det gjelder og hva reglene deres sier, står ved
+  `INITIALER_PR_OPPDRAGSGIVER` i `scripts/build_atlas.py`. Får ENB samtykke: legg
+  offisiell fil i `assets/logos/` og flytt oppdragsgiveren til `LOGO_PR_OPPDRAGSGIVER`.
 
 ## GitHub Pages
 Repo: `github.com/1dreB/atlas-vitae` (public — kreves for Pages på gratis plan)

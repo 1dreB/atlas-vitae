@@ -28,6 +28,7 @@ ORGS = {  # slug -> domene. Slugs = LOGO_PR_OPPDRAGSGIVER i build_atlas.py + arb
     "nordre-follo": "nordrefollo.kommune.no",
     "krodsherad": "krodsherad.kommune.no",
     "movar": "movar.no",
+    "risa": "risa.no",
     "selvaag": "selvaagbolig.no",
     "udot": "udot.utah.gov",
     "multiconsult": "multiconsult.no",
