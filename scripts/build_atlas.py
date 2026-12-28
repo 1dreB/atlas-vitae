@@ -114,7 +114,7 @@ LOGO_PR_OPPDRAGSGIVER = {
     "Nye Veier AS": "nye-veier",
     "Bane NOR SF": "banenor",
     "MOVAR IKS": "movar",
-    "Risa Entreprenør AS": "risa",
+    "Risa AS": "risa",
     "Selvaag Bolig Landås AS": "selvaag",
     "Utah Department of Transportation (UDOT)": "udot",
 }

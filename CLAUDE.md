@@ -39,8 +39,8 @@ alltid synlig — fødested stjerne, utdanning gradhatt, bosted hus, arbeidsplas
 kontor, akademisk scroll [feltarbeid + P15], betongfag betongbil [AFB]) +
 **visninger som KUN endrer fargen på geoteknikk-prosjektene** (VIEWS i index.html):
 **Sektor** (default), **Oppdragstype** (livsløpsrekkefølge grunnus→FoU),
-**Arbeidsgiver** (Multiconsult/Cowi). I tillegg **Oppdragsgiver** (forslag
-27.12.2026, venter på ENB): merker i stedet for farger, se «Logoer». GEO-/BASE-skillet defineres av
+**Arbeidsgiver** (Multiconsult/Cowi). I tillegg **Oppdragsgiver** (vedtatt av
+ENB 28.12.2026): merker i stedet for farger, se «Logoer». GEO-/BASE-skillet defineres av
 `ER_GEO`-uttrykket (prosjekt ∧ ikke betongfag ∧ ikke rolle Student).
 Omriss-lag (fill+line) viser prosjektpolygoner/-linjer under symbolene.
 
