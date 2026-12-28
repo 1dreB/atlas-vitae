@@ -120,11 +120,12 @@ LOGO_PR_OPPDRAGSGIVER = {
 }
 
 # Initialer der logoen ikke brukes. Kommunevåpen og statlige merker er vernet av
-# straffeloven § 165 b og krever hjemmel eller samtykke (kontrollert 27.12.2026):
+# straffeloven § 165 b og krever hjemmel eller samtykke (kontrollert 28.12.2026):
 #   Nordre Follo  profilhåndboken 1.9: bare kommunal virksomhet, formannskapet kan dispensere
 #   Oslo          designmanualen: Oslologoen ikke uten samtykke; byvåpenet minst 12 mm
 #   Vegvesenet    logosiden viser til § 165; Kystverket: minst 100 px bred på skjerm
-#   Bærum         spør Kommunikasjonsenheten; Krødsherad: fant ingen regler
+#   Bærum         profilhåndboken 2021: våpenet «skal KUN brukes» av kommunen, alltid frittstående
+#   Krødsherad    profilmanualen 2023 sier ikke noe om andres bruk; spør kommunikasjonsteamet
 # Når samtykket er på plass: flytt oppdragsgiveren opp i LOGO_PR_OPPDRAGSGIVER.
 INITIALER_PR_OPPDRAGSGIVER = {
     "Oslobygg KF": "OB",
